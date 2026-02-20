@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2011 rel. 3 sp1 (x64) (http://www.altova.com) by Erik Petersen (International Game Technology) -->
+<xs:schema xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:igtMediaDisplay="http://g2s.igt.com/mediaDisplay/v1.0.0" xmlns:igtLicensing="http://g2s.igt.com/licensing/v1.0.0" xmlns:igtTourn="http://g2s.igt.com/tournament/v1.0.0" xmlns:cg="http://g2s.igt.com/CBG/v1.0.0" xmlns:igtPC="http://g2s.igt.com/playerContext/v1.0.0" xmlns:gtkST="http://www.gtech.com/g2s/schemas/storage" xmlns:igtSC="http://g2s.igt.com/smartCard/v1.0.0" xmlns:GtkCO="http://www.gamingstandards.com/g2s/schemas/v1.0.3/GtkCO" xmlns:g2sGL="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sGL" xmlns:tleIP="http://www.gamingstandards.com/g2s/schemas/v1.0.3/tleIP" xmlns:spiCH="http://www.gamingstandards.com/g2s/schemas/v1.0.3/spiCH" xmlns:g2sHW="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtHW" xmlns:g2sSP="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSP" xmlns:g2sMP="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtMP" xmlns:g2sADR="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" xmlns:igtGs="http://g2s.igt.com/gameSet/v1.0.0" xmlns:igtPSMD="http://www.gamingstandards.com/igt/schemas/psmdConfig" xmlns:igtSPCConfig="http://www.gamingstandards.com/igt/schemas/spcConfig" xmlns:igtEBP="http://www.gamingstandards.com/igt/schemas/EBP" xmlns:g2sGT="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtGT" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" elementFormDefault="qualified" attributeFormDefault="qualified" version="v1.8.12">
+	<xs:include schemaLocation="g2sEventHandler.xsd"/>
+	<xs:import namespace="http://g2s.igt.com/mediaDisplay/v1.0.0" schemaLocation="igtMediaDisplay.xsd"/>
+	<xs:import namespace="http://g2s.igt.com/licensing/v1.0.0" schemaLocation="igtLicensing.xsd"/>
+	<xs:import namespace="http://g2s.igt.com/tournament/v1.0.0" schemaLocation="igtTournament.xsd"/>
+	<xs:import namespace="http://g2s.igt.com/CBG/v1.0.0" schemaLocation="igtCBG.xsd" id="G2Scg1"/>
+	<xs:import namespace="http://g2s.igt.com/playerContext/v1.0.0" schemaLocation="igtPlayerContext.xsd"/>
+	<xs:import namespace="http://www.gtech.com/g2s/schemas/storage" schemaLocation="gtkStorage.xsd"/>
+	<xs:import namespace="http://g2s.igt.com/smartCard/v1.0.0" schemaLocation="igtSmartCard.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/GtkCO" schemaLocation="gtkCashout.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sGL" schemaLocation="g2sGameLink.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/tleIP" schemaLocation="tleInformedPlayer.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/spiCH" schemaLocation="g2sChooser.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtHW" schemaLocation="g2sHardware.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSP" schemaLocation="g2sSPC.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtMP" schemaLocation="g2sMystery.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" schemaLocation="g2sImportExtADR.xsd"/>
+	<xs:import namespace="http://g2s.igt.com/gameSet/v1.0.0" schemaLocation="igtGameSet.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/igt/schemas/spcConfig" schemaLocation="igtSPCConfig.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/igt/schemas/EBP" schemaLocation="igtEBP.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtGT" schemaLocation="g2sGameTheme.xsd"/>
+	<!--Message-Level Attribute Groups.-->
+	<xs:attributeGroup name="p_point2point">
+		<xs:annotation>
+			<xs:documentation>Header/Ack Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="hostId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="egmId" type="g2s:t_egmId" use="required"/>
+		<xs:attribute name="dateTimeSent" type="xs:dateTime" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_multicast">
+		<xs:annotation>
+			<xs:documentation>Multicast Header Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="hostId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="multicastId" type="g2s:t_multicastId" use="required"/>
+		<xs:attribute name="dateTimeSent" type="xs:dateTime" use="required"/>
+	</xs:attributeGroup>
+	<!--Message-Level Complex Data Types.-->
+	<xs:complexType name="c_point2point">
+		<xs:annotation>
+			<xs:documentation>Point-to-point Message Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:choice maxOccurs="unbounded">
+			<xs:element ref="g2s:communications"/>
+			<xs:element ref="g2s:cabinet"/>
+			<xs:element ref="g2s:eventHandler"/>
+			<xs:element ref="g2s:meters"/>
+			<xs:element ref="g2s:gamePlay"/>
+			<xs:element ref="g2s:commConfig"/>
+			<xs:element ref="g2s:optionConfig"/>
+			<xs:element ref="g2s:download"/>
+			<xs:element ref="g2s:handpay"/>
+			<xs:element ref="g2s:coinAcceptor"/>
+			<xs:element ref="g2s:noteAcceptor"/>
+			<xs:element ref="g2s:hopper"/>
+			<xs:element ref="g2s:noteDispenser"/>
+			<xs:element ref="g2s:printer"/>
+			<xs:element ref="g2s:progressive"/>
+			<xs:element ref="g2s:idReader"/>
+			<xs:element ref="g2s:bonus"/>
+			<xs:element ref="g2s:player"/>
+			<xs:element ref="g2s:voucher"/>
+			<xs:element ref="g2s:wat"/>
+			<xs:element ref="g2s:gat"/>
+			<xs:element ref="g2s:central"/>
+			<xs:element ref="igtMediaDisplay:mediaDisplay" id="removeMeG2SMess1"/>
+			<xs:element ref="igtLicensing:licensing" id="removeMeG2SMess2"/>
+			<xs:element ref="igtTourn:tournament" id="removeMeG2SMess3"/>
+			<xs:element ref="igtPC:playerContext" id="removeMeG2SMess4"/>
+			<xs:element ref="gtkST:storage" id="removeMeG2SMess5"/>
+			<xs:element ref="cg:cbg" id="removeMeG2SMess6"/>
+			<xs:element ref="igtSC:smartCard" id="removeMeG2SMess7"/>
+			<xs:element ref="GtkCO:cashout" id="removeMeG2SMess8"/>
+			<xs:element ref="g2sGL:gameLink" id="removeMeG2SMess9"/>
+			<xs:element ref="tleIP:informedPlayer" id="removeMeG2SMess10"/>
+			<xs:element ref="spiCH:chooser" id="removeMeG2SMess11"/>
+			<xs:element ref="g2sHW:hardware" id="removeMeG2SMess12"/>
+			<xs:element ref="g2sSP:spc" id="removeMeG2SMess13"/>
+			<xs:element ref="g2sMP:mystery" id="removeMeG2SMess14"/>
+			<xs:element ref="g2sADR:adr" id="removeMeG2SMess15"/>
+			<xs:element ref="igtGs:gameSet" id="removeMeG2SMess16"/>
+			<xs:element ref="igtSPCConfig:spcConfig" id="removeMeG2SMess17"/>
+			<xs:element ref="igtEBP:ebp" id="removeMeG2SMess18"/>
+			<xs:element ref="g2sGT:gameTheme" id="removeMeG2SMess19"/>
+			<xs:any namespace="##other" processContents="lax"/>
+		</xs:choice>
+		<xs:attributeGroup ref="g2s:p_point2point"/>
+	</xs:complexType>
+	<xs:complexType name="c_point2pointAck">
+		<xs:annotation>
+			<xs:documentation>Point-to-point Acknowledgement Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:attributeGroup ref="g2s:p_point2point"/>
+		<xs:attributeGroup ref="g2s:p_error"/>
+	</xs:complexType>
+	<xs:complexType name="c_multicast">
+		<xs:annotation>
+			<xs:documentation>Multicast Message Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:choice maxOccurs="unbounded">
+			<xs:element ref="g2s:noteAcceptorMulticast"/>
+			<xs:element ref="g2s:progressiveMulticast"/>
+			<xs:element ref="g2s:bonusMulticast"/>
+			<xs:element ref="g2s:playerMulticast"/>
+			<xs:any namespace="##other" processContents="lax"/>
+		</xs:choice>
+		<xs:attributeGroup ref="g2s:p_multicast"/>
+	</xs:complexType>
+	<!--G2S Message-Level Elements.-->
+	<xs:element name="g2sBody" type="g2s:c_point2point">
+		<xs:annotation>
+			<xs:documentation>G2S Point-To-Point Message Element.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="g2sAck" type="g2s:c_point2pointAck">
+		<xs:annotation>
+			<xs:documentation>G2S Point-To-Point Acknowledgement.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="g2sMulticast" type="g2s:c_multicast">
+		<xs:annotation>
+			<xs:documentation>G2S Multicast Message Element.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<!--G2S Root Message Element.-->
+	<xs:complexType name="c_message">
+		<xs:annotation>
+			<xs:documentation>G2S Message Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:choice>
+			<xs:element ref="g2s:g2sBody"/>
+			<xs:element ref="g2s:g2sAck"/>
+			<xs:element ref="g2s:g2sMulticast"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:element name="g2sMessage" type="g2s:c_message">
+		<xs:annotation>
+			<xs:documentation>G2S Root Message Element.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+</xs:schema>

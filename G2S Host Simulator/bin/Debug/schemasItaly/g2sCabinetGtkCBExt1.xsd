@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp2 (http://www.altova.com) by Justin White (SPIELO / GTECH) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:GtkCBExt1="http://www.gamingstandards.com/g2s/schemas/v1.0.3/cabinet/Ext1" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/cabinet/Ext1" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<!--cabinet Extension-->
+	<!--Class-Extended Simple Data Types-->
+	<xs:simpleType name="t_egmMacAddress">
+		<xs:annotation>
+			<xs:documentation>EGM Mac Address identifier</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_egmSerNumber">
+		<xs:annotation>
+			<xs:documentation>Property-Assigned EGM Serial Number Identifier</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<!--Class-Extendede Attribute Groups-->
+	<xs:attributeGroup name="p_cabinetProfileCBExt1">
+		<xs:annotation>
+			<xs:documentation>Cabinet-Extended Configuration Parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="egmMac" type="GtkCBExt1:t_egmMacAddress" use="required"/>
+		<xs:attribute name="egmSerNum" type="GtkCBExt1:t_egmSerNumber" use="optional" default=""/>
+	</xs:attributeGroup>
+</xs:schema>

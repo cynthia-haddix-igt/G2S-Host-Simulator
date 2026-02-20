@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:g2sPTB="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sPTB" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sPTB" elementFormDefault="qualified" attributeFormDefault="qualified" version="2012-08-30 v2e">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!--Class-specific Attribute Groups.-->
+	<xs:attributeGroup name="p_gamePlayProfileExtPTB">
+		<xs:annotation>
+			<xs:documentation>gamePlayProfile Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="maxNumberOfLines" use="optional" default="0">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="maxCreditsPerLine" use="optional" default="0">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_winLevelItemExtPTB">
+		<xs:annotation>
+			<xs:documentation>winLevelItem Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="winLevelCredits" use="optional" default="0">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="minProgCredits" use="optional" default="0">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="winLevelOdds" use="optional" default="0">
+			<xs:simpleType>
+				<xs:restriction base="xs:long">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_recallLogExtPTB">
+		<xs:annotation>
+			<xs:documentation>recallLog Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="numberOfLines" use="optional" default="0">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="betPerLine" type="g2s:t_meterValue" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--End of Extension.-->
+</xs:schema>

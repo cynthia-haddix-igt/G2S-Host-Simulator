@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2sSP="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSP" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:g2s1="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" xmlns:igtRemoteAdjust="http://www.gamingstandards.com/igt/schemas/SPCRemoteAdjust" xmlns:igtSPCAlias="http://www.gamingstandards.com/igt/schemas/SPCAlias" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSP" elementFormDefault="qualified" attributeFormDefault="qualified" version="2012-10-19 v2h">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" schemaLocation="g2sIncludeGlobalExt1.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/igt/schemas/SPCAlias" schemaLocation="g2sImportSPCLevelAlias.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/igt/schemas/SPCRemoteAdjust" schemaLocation="g2sImportSPCRemoteAdjustment.xsd"/>
+	<!--Class-specific Simple Data Types.-->
+	<xs:simpleType name="t_spcStates">
+		<xs:annotation>
+			<xs:documentation>SPC Transaction Statuses - Not Extensible.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_spcHit"/>
+			<xs:enumeration value="G2S_spcReset"/>
+			<xs:enumeration value="G2S_spcAck"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_controllerTypesBase">
+		<xs:annotation>
+			<xs:documentation>SPC Controller Type Base</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_standaloneProg"/>
+			<xs:enumeration value="G2S_standaloneMyst"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_controllerTypes">
+		<xs:annotation>
+			<xs:documentation>SPC Controller Types - Extensible</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="g2sSP:t_controllerTypesBase g2s:t_extensibleList igtRemoteAdjust:t_controllerTypesExt"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_contribPercent">
+		<xs:annotation>
+			<xs:documentation>SPC contribution percentage data type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Class-specific Attribute Groups.-->
+	<xs:attributeGroup name="p_spcLevelStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Level Status Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="levelId" type="g2s:t_levelId" use="required"/>
+		<xs:attribute name="currentLevelAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="currentOverflowAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="currentStartupAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="totalStartupAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="totalAdjustAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="totalContribAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="totalHitAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="totalPaidAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_spcProfile">
+		<xs:annotation>
+			<xs:documentation>SPC Profile Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="minLogEntries" use="optional" default="35">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="timeToLive" type="g2s:t_timeToLive" use="optional" default="30000"/>
+		<xs:attribute name="controllerType" type="g2sSP:t_controllerTypes" use="optional" default="G2S_standaloneProg"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_spcLevelProfile">
+		<xs:annotation>
+			<xs:documentation>SPC Level Profile Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="levelId" type="g2s:t_levelId" use="required"/>
+		<xs:attribute name="resetAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="maxLevelAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="contribPercent" type="g2sSP:t_contribPercent" use="optional" default="0"/>
+		<xs:attribute name="roundingEnabled" type="xs:boolean" use="optional" default="true"/>
+		<xs:attribute name="mystMinAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="mystMaxAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_gameLevelConfig">
+		<xs:annotation>
+			<xs:documentation>SPC Game Level Config Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="gamePlayId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="themeId" type="g2s:t_themeId" use="required"/>
+		<xs:attribute name="paytableId" type="g2s:t_paytableId" use="required"/>
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+		<xs:attribute name="winLevelIndex" type="g2s:t_winLevelIndex" use="required"/>
+		<xs:attribute name="winLevelCombo" type="g2s:t_winLevelCombo" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_spcLevelReset">
+		<xs:annotation>
+			<xs:documentation>SPC Level Reset and Log Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="levelId" type="g2s:t_levelId" use="required"/>
+		<xs:attribute name="gamePlayId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="themeId" type="g2s:t_themeId" use="required"/>
+		<xs:attribute name="paytableId" type="g2s:t_paytableId" use="required"/>
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+		<xs:attribute name="winLevelIndex" type="g2s:t_winLevelIndex" use="required"/>
+		<xs:attribute name="winLevelCombo" type="g2s:t_winLevelCombo" use="optional" default=""/>
+		<xs:attribute name="spcState" type="g2sSP:t_spcStates" use="required"/>
+		<xs:attribute name="spcDateTime" type="g2s:t_g2sDateTime" use="required"/>
+		<xs:attribute name="hitAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="paidAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="startupAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="overflowAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="totalStartupAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="totalAdjustAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="totalContribAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="totalHitAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="totalPaidAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<!--Class-specific Complex Data Types.-->
+	<xs:complexType name="c_spcStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Status  Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_deviceStatus">
+				<xs:sequence>
+					<xs:element ref="g2sSP:spcLevelStatus" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="g2s1:p_configurationExt1"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcLevelStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Level Status Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2sSP:p_spcLevelStatus"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_setSpcState">
+		<xs:annotation>
+			<xs:documentation>setSpcState Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_setDeviceState"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcProfile">
+		<xs:annotation>
+			<xs:documentation>SPC Profile Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sSP:spcLevelProfile" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="g2s:p_deviceProfile"/>
+				<xs:attributeGroup ref="g2s1:p_configurationExt1"/>
+				<xs:attributeGroup ref="g2sSP:p_spcProfile"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcLevelProfile">
+		<xs:annotation>
+			<xs:documentation>SPC Level Profile  Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sSP:gameLevelConfig" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="g2sSP:p_spcLevelProfile"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameLevelConfig">
+		<xs:annotation>
+			<xs:documentation>Game-Level Configuration Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2sSP:p_gameLevelConfig"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcLevelReset">
+		<xs:annotation>
+			<xs:documentation>SPC Level Reset Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseTransaction">
+				<xs:attributeGroup ref="g2sSP:p_spcLevelReset"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcLevelResetAck">
+		<xs:annotation>
+			<xs:documentation>SPC Level Reset Response Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseTransaction"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcLogList">
+		<xs:annotation>
+			<xs:documentation>SPC Log List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sSP:spcLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcLog">
+		<xs:annotation>
+			<xs:documentation>SPC Log Item Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:attributeGroup ref="g2sSP:p_spcLevelReset"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Class Status Comamnds.-->
+	<xs:element name="getSpcStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Status Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Status Response.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSP:c_spcStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcLevelStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Level Status Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSP:c_spcLevelStatus">
+					<xs:attributeGroup ref="igtSPCAlias:p_spcLevelAliasExt"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setSpcState">
+		<xs:annotation>
+			<xs:documentation>Set SPC State Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSP:c_setSpcState">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Profile Commands.-->
+	<xs:element name="getSpcProfile">
+		<xs:annotation>
+			<xs:documentation>SPC Profile Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcProfile">
+		<xs:annotation>
+			<xs:documentation>SPC Profile Response.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSP:c_spcProfile">
+					<xs:attributeGroup ref="igtSPCAlias:p_spcGroupAliasExt"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcLevelProfile">
+		<xs:annotation>
+			<xs:documentation>SPC Level Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSP:c_spcLevelProfile">
+					<xs:attributeGroup ref="igtSPCAlias:p_spcLevelAliasExt"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameLevelConfig">
+		<xs:annotation>
+			<xs:documentation>Game-Level Configuration Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSP:c_gameLevelConfig">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Transaction Elements.-->
+	<xs:element name="spcLevelReset">
+		<xs:annotation>
+			<xs:documentation>SPC Level Reset Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSP:c_spcLevelReset">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcLevelResetAck">
+		<xs:annotation>
+			<xs:documentation>SPC Level Reset Ack Response.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSP:c_spcLevelResetAck">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Log Elements.-->
+	<xs:element name="getSpcLogStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Log Status Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcLogStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Log Status Response.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getSpcLog">
+		<xs:annotation>
+			<xs:documentation>SPC Log Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcLogList">
+		<xs:annotation>
+			<xs:documentation>SPC Log Response.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSP:c_spcLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcLog">
+		<xs:annotation>
+			<xs:documentation>SPC Log Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSP:c_spcLog">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Wrapper.-->
+	<xs:element name="spc">
+		<xs:annotation>
+			<xs:documentation>Standalone Progressive Controller Class.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="g2sSP:getSpcStatus"/>
+						<xs:element ref="g2sSP:spcStatus"/>
+						<xs:element ref="g2sSP:setSpcState"/>
+						<xs:element ref="g2sSP:getSpcProfile"/>
+						<xs:element ref="g2sSP:spcProfile"/>
+						<xs:element ref="g2sSP:spcLevelReset"/>
+						<xs:element ref="g2sSP:spcLevelResetAck"/>
+						<xs:element ref="g2sSP:getSpcLogStatus"/>
+						<xs:element ref="g2sSP:spcLogStatus"/>
+						<xs:element ref="g2sSP:getSpcLog"/>
+						<xs:element ref="g2sSP:spcLogList"/>
+						<xs:element ref="igtRemoteAdjust:spcAdjustLevel" id="removeMeSpc1"/>
+						<xs:element ref="igtRemoteAdjust:spcAdjustLevelAck" id="removeMeSpc2"/>
+						<xs:element ref="igtRemoteAdjust:commitSpcLevelAdjustment" id="removeMeSpc3"/>
+						<xs:element ref="igtRemoteAdjust:commitSpcLevelAdjustmentAck" id="removeMeSpc4"/>
+						<xs:element ref="igtRemoteAdjust:getSpcAdjustmentLogStatus" id="removeMeSpc5"/>
+						<xs:element ref="igtRemoteAdjust:spcAdjustmentLogStatus" id="removeMeSpc6"/>
+						<xs:element ref="igtRemoteAdjust:getSpcAdjustmentLog" id="removeMeSpc7"/>
+						<xs:element ref="igtRemoteAdjust:spcAdjustmentLogList" id="removeMeSpc8"/>
+						<xs:any namespace="##other" processContents="lax"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--End of Class.-->
+</xs:schema>

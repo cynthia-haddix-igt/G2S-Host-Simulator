@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2017 sp2 (http://www.altova.com) by International Game Technology (International Game Technology) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2sADR="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:igtGOC="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR/goc" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR/goc" elementFormDefault="qualified" attributeFormDefault="qualified" version="2017-02-20 v1.0.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!-- Attribute Groups.-->
+	<xs:attributeGroup name="p_adrProfileGOCExt">
+		<xs:annotation>
+			<xs:documentation>ADR Profile Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="gameOutcomeCaptureSupported" type="xs:boolean" use="optional" default="true"/>
+		<xs:attribute name="gameOutcomeCaptureEnabled" type="xs:boolean" use="optional" default="true"/>
+		<xs:attribute name="minGameOutcomeLogEntries" use="optional" default="35">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_gameOutcomeCaptureLog">
+		<xs:annotation>
+			<xs:documentation>ADR Game Outcome Log Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="gameOutcomeCaptureId" type="g2s:t_moduleId" use="required"/>
+		<xs:attribute name="recallLogId" type="g2s:t_transactionId" use="required"/>
+	</xs:attributeGroup>
+	<!-- Complex types -->
+	<xs:complexType name="c_gameOutcomeCaptureList">
+		<xs:annotation>
+			<xs:documentation>ADR Outcome Capture List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtGOC:gameOutcomeCapture" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameOutcomeCapture">
+		<xs:annotation>
+			<xs:documentation>ADR Outcome Capture Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="igtGOC:p_gameOutcomeCaptureLog"/>
+				<xs:attribute name="createdPriorToNVRAMReset" type="xs:boolean" use="optional" default="false"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameOutcomeCaptureLog">
+		<xs:annotation>
+			<xs:documentation>ADR Outcome Capture Log Entry Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:attributeGroup ref="igtGOC:p_gameOutcomeCaptureLog"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameOutcomeCaptureLogList">
+		<xs:annotation>
+			<xs:documentation>ADR Outcome Capture Log List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtGOC:gameOutcomeCaptureLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!-- igtGOC commands -->
+	<xs:element name="getGameOutcomeCaptureLogStatus">
+		<xs:annotation>
+			<xs:documentation>Request ADR Outcome Capture Data Log Status</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameOutcomeCaptureLogStatus">
+		<xs:annotation>
+			<xs:documentation>Current ADR Outcome Capture Log Status</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getGameOutcomeCaptureList">
+		<xs:annotation>
+			<xs:documentation>Request ADR Outcome Capture List</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameOutcomeCaptureList">
+		<xs:annotation>
+			<xs:documentation>Outcome Capture List</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGOC:c_gameOutcomeCaptureList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getGameOutcomeCaptureLog">
+		<xs:annotation>
+			<xs:documentation>Request ADR Outcome Capture Log</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameOutcomeCapture">
+		<xs:annotation>
+			<xs:documentation>Game Outcome Capture Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGOC:c_gameOutcomeCapture">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameOutcomeCaptureLog">
+		<xs:annotation>
+			<xs:documentation>Game Outcome Capture Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGOC:c_gameOutcomeCaptureLog">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameOutcomeCaptureLogList">
+		<xs:annotation>
+			<xs:documentation>ADR Outcome Capture Log List</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGOC:c_gameOutcomeCaptureLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

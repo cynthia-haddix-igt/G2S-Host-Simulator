@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:igtSC="http://g2s.igt.com/smartCard/v1.0.0" xmlns:g2sSTM="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sSTM" targetNamespace="http://g2s.igt.com/smartCard/v1.0.0" elementFormDefault="qualified" attributeFormDefault="qualified" version="2013-08-23 v2.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sSTM" schemaLocation="igtSmartCardExtSTM.xsd"/>
+	<!--Class-specific Simple Data Types.-->
+	<xs:simpleType name="t_scCashOutModes">
+		<xs:annotation>
+			<xs:documentation>Smart Card Cash Out Modes.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_anyDevice"/>
+			<xs:enumeration value="IGT_smartCardOnly"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_scAccountId">
+		<xs:annotation>
+			<xs:documentation>Player Account Identifier.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="32"/>
+			<xs:minLength value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_scStates">
+		<xs:annotation>
+			<xs:documentation>Smart Card log states</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_initiated"/>
+			<xs:enumeration value="IGT_completed"/>
+			<xs:enumeration value="IGT_acked"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_scDirections">
+		<xs:annotation>
+			<xs:documentation>Smart Card transfer directions</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_toEgm"/>
+			<xs:enumeration value="IGT_fromEgm"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_scExceptions">
+		<xs:annotation>
+			<xs:documentation>Smart Card transfer exceptions</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="g2s:t_exceptionCode"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_scRequestId">
+		<xs:annotation>
+			<xs:documentation>Smart Card requestId type</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Class-specific Attribute Groups.-->
+	<xs:attributeGroup name="p_smartCardStatus">
+		<xs:annotation>
+			<xs:documentation>Smart Card Status Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="configDateTime" type="g2s:t_g2sDateTime" use="optional"/>
+		<xs:attribute name="configComplete" type="xs:boolean" use="optional" default="true"/>
+		<xs:attribute name="hostLocked" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="egmLocked" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="idNumber" type="g2s:t_idNumber" use="optional" default=""/>
+		<xs:attribute name="cardSerialNumber" type="g2s:t_idNumber" use="optional" default=""/>
+		<xs:attribute name="pinLocked" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="pinRequired" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="pinVerified" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="cardBlocked" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="maxBalanceExceeded" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="cashlessEnabled" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="autoTransfer" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="autoTransferThreshold" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="autoTransferAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="maxTransferAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_smartCardProfile">
+		<xs:annotation>
+			<xs:documentation>Smart Card Profile Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="configDateTime" type="g2s:t_g2sDateTime" use="optional"/>
+		<xs:attribute name="configComplete" type="xs:boolean" use="optional" default="true"/>
+		<xs:attribute name="minLogEntries" use="optional" default="35">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="timeToLive" type="g2s:t_timeToLive" use="optional" default="30000"/>
+		<xs:attribute name="idReaderId" use="required">
+			<xs:simpleType>
+				<xs:restriction base="g2s:t_deviceId">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="smartCardAppProtocol" type="g2s:t_uniqueIdentifier32" use="required"/>
+		<xs:attribute name="cashOutToSmartCard" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="cashOutMode" type="igtSC:t_scCashOutModes" use="optional" default="IGT_anyDevice"/>
+		<xs:attribute name="cashOutPendingMsg" type="g2s:t_textMessage" use="optional" default=""/>
+		<xs:attribute name="noCardMoneyInDisable" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="msgDuration" type="g2s:t_milliseconds" use="optional" default="30000"/>
+		<xs:attribute name="cashOutInitiatedMsg" type="g2s:t_textMessage" use="optional" default=""/>
+		<xs:attribute name="autoTransferMsg" type="g2s:t_textMessage" use="optional" default=""/>
+		<xs:attribute name="transferToCardMsg" type="g2s:t_textMessage" use="optional" default=""/>
+		<xs:attribute name="tranferToEgmMsg" type="g2s:t_textMessage" use="optional" default=""/>
+		<xs:attribute name="cardBlockedMsg" type="g2s:t_textMessage" use="optional" default=""/>
+		<xs:attribute name="transactionFailedMsg" type="g2s:t_textMessage" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_messageHints">
+		<xs:annotation>
+			<xs:documentation>Message Hint Parameters for smartCardMsg and hostMsg.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="idNumber" type="g2s:t_idNumber" use="optional" default=""/>
+		<xs:attribute name="hint" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="64"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_smartCardLog">
+		<xs:annotation>
+			<xs:documentation>Smart Card Log Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="requestId" type="igtSC:t_scRequestId" use="required"/>
+		<xs:attribute name="scState" type="igtSC:t_scStates" use="required"/>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+		<xs:attribute name="cardSerialNumber" type="g2s:t_idNumber" use="required"/>
+		<xs:attribute name="idNumber" type="g2s:t_idNumber" use="optional" default=""/>
+		<xs:attribute name="playerId" type="g2s:t_playerId" use="optional" default=""/>
+		<xs:attribute name="accountId" type="igtSC:t_scAccountId" use="optional" default=""/>
+		<xs:attribute name="direction" type="igtSC:t_scDirections" use="required"/>
+		<xs:attribute name="expireCredits" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="expireDateTime" type="g2s:t_g2sDateTime" use="optional" default="2000-01-01T00:00:00.000-00:00"/>
+		<xs:attribute name="reqCashableAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="reqPromoAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="reqNonCashAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="tranCashableAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="tranPromoAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="tranNonCashAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="transferDateTime" type="g2s:t_g2sDateTime" use="required"/>
+		<xs:attribute name="smartCardException" type="igtSC:t_scExceptions" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--Class-specific Complex Data Types.-->
+	<xs:complexType name="c_smartCardMsg">
+		<xs:annotation>
+			<xs:documentation>Smart Card Message Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtSC:messageData"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="igtSC:p_messageHints"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_hostMsg">
+		<xs:annotation>
+			<xs:documentation>Host Message Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtSC:messageData"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="igtSC:p_messageHints"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_smartCardProfile">
+		<xs:annotation>
+			<xs:documentation>Smart Card Profile Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2s:p_deviceProfile"/>
+				<xs:attributeGroup ref="igtSC:p_smartCardProfile"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_smartCardStatus">
+		<xs:annotation>
+			<xs:documentation>Smart Card Status Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_deviceStatus">
+				<xs:attributeGroup ref="igtSC:p_smartCardStatus"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_smartCardLog">
+		<xs:annotation>
+			<xs:documentation>Smart Card Log Record Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:sequence>
+					<xs:element ref="igtSC:smartCardSourceRef" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="igtSC:p_smartCardLog"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_smartCardLogList">
+		<xs:annotation>
+			<xs:documentation>Smart Card Log List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtSC:smartCardLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_transactionReport">
+		<xs:annotation>
+			<xs:documentation>Smart Card Cashless Transaction Report Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseTransaction">
+				<xs:sequence>
+					<xs:element ref="igtSC:smartCardSourceRef" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="igtSC:p_smartCardLog"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_transactionReportAck">
+		<xs:annotation>
+			<xs:documentation>Smart Card Cashless Transaction Report Acknowledgement Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseTransaction">
+				<xs:attribute name="requestId" type="igtSC:t_scRequestId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Class-specific Elements.-->
+	<xs:element name="messageData">
+		<xs:annotation>
+			<xs:documentation>Data Element for hostMsg and smartCardMsg.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:base64Binary">
+				<xs:maxLength value="4096"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<!--Smart Card Status Commands.-->
+	<xs:element name="getSmartCardProfile">
+		<xs:annotation>
+			<xs:documentation>Get Smart Card Profile Reqeust.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="smartCardProfile">
+		<xs:annotation>
+			<xs:documentation>Smart Card Profile Response.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSC:c_smartCardProfile">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setSmartCardState">
+		<xs:annotation>
+			<xs:documentation>Set Smart Card State Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_setDeviceState">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setSmartCardLockOut">
+		<xs:annotation>
+			<xs:documentation>Set Smart Card Lock Out Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_setLockOut">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getSmartCardStatus">
+		<xs:annotation>
+			<xs:documentation>Get Smart Card Status Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="smartCardStatus">
+		<xs:annotation>
+			<xs:documentation>Current Smart Card Status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSC:c_smartCardStatus">
+					<xs:attributeGroup ref="g2sSTM:p_smartCardStatus_ExtSTM"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="transactionReport">
+		<xs:annotation>
+			<xs:documentation>Smart Card Cashless Transaction Report.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSC:c_transactionReport">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="transactionReportAck">
+		<xs:annotation>
+			<xs:documentation>Smart Card Cashless Transaction Report Acknowledgement.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSC:c_transactionReportAck">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="smartCardSourceRef">
+		<xs:annotation>
+			<xs:documentation>Smart Card Transaction Source Reference.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_transactionReference">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Transaction Elements.-->
+	<xs:element name="hostMsg">
+		<xs:annotation>
+			<xs:documentation>Receive Data from Smart Card Host.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSC:c_hostMsg">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="smartCardMsg">
+		<xs:annotation>
+			<xs:documentation>Send Data to Smart Card Host.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSC:c_smartCardMsg">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Log Elements.-->
+	<!--Configuration Log Inquiry Commands.-->
+	<xs:element name="getSmartCardLogStatus">
+		<xs:annotation>
+			<xs:documentation>Smart Card log status request</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="smartCardLogStatus">
+		<xs:annotation>
+			<xs:documentation>Current smartCard log status</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getSmartCardLog">
+		<xs:annotation>
+			<xs:documentation>Smart Card log request</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="smartCardLog">
+		<xs:annotation>
+			<xs:documentation>Smart Card Log Record.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSC:c_smartCardLog">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="smartCardLogList">
+		<xs:annotation>
+			<xs:documentation>Current smartCard log list</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSC:c_smartCardLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Wrapper.-->
+	<xs:element name="smartCard">
+		<xs:annotation>
+			<xs:documentation>Smart Card Class.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="igtSC:setSmartCardState"/>
+						<xs:element ref="igtSC:setSmartCardLockOut"/>
+						<xs:element ref="igtSC:getSmartCardStatus"/>
+						<xs:element ref="igtSC:smartCardStatus"/>
+						<xs:element ref="igtSC:getSmartCardProfile"/>
+						<xs:element ref="igtSC:smartCardProfile"/>
+						<xs:element ref="igtSC:hostMsg"/>
+						<xs:element ref="igtSC:smartCardMsg"/>
+						<xs:element ref="igtSC:getSmartCardLogStatus"/>
+						<xs:element ref="igtSC:smartCardLogStatus"/>
+						<xs:element ref="igtSC:getSmartCardLog"/>
+						<xs:element ref="igtSC:smartCardLogList"/>
+						<xs:element ref="igtSC:transactionReport"/>
+						<xs:element ref="igtSC:transactionReportAck"/>
+						<xs:any namespace="##other" processContents="lax"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

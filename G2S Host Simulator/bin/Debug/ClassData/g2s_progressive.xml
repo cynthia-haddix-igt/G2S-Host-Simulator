@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>progressive</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sProgressive.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getProgressiveLog</HostRequest>
+      <EgmResponse>progressiveLogList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getProgressiveLogStatus</HostRequest>
+      <EgmResponse>progressiveLogStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getProgressiveProfile</HostRequest>
+      <EgmResponse>progressiveProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getProgressiveStatus</HostRequest>
+      <EgmResponse>progressiveStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setProgressiveLockOut</HostRequest>
+      <EgmResponse>progressiveStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setProgressiveState</HostRequest>
+      <EgmResponse>progressiveStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setProgressiveValue</HostRequest>
+      <EgmResponse>progressiveValueAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>getProgressiveHostInfo</EgmRequest>
+      <HostResponse>progressiveHostInfo</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:progressiveHostInfo&gt;&lt;g2s:progressiveLevel g2s:progId="1" g2s:levelId="1"&gt;&lt;g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;/g2s:progressiveLevel&gt;&lt;g2s:progressiveLevel g2s:progId="1" g2s:levelId="8"&gt;&lt;g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;/g2s:progressiveLevel&gt;&lt;g2s:progressiveLevel g2s:progId="1" g2s:levelId="7"&gt;&lt;g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;/g2s:progressiveLevel&gt;&lt;g2s:progressiveLevel g2s:progId="1" g2s:levelId="6"&gt;&lt;g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;/g2s:progressiveLevel&gt;&lt;g2s:progressiveLevel g2s:progId="1" g2s:levelId="5"&gt;&lt;g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;/g2s:progressiveLevel&gt;&lt;g2s:progressiveLevel g2s:progId="1" g2s:levelId="4"&gt;&lt;g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;/g2s:progressiveLevel&gt;&lt;g2s:progressiveLevel g2s:progId="1" g2s:levelId="3"&gt;&lt;g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;/g2s:progressiveLevel&gt;&lt;g2s:progressiveLevel g2s:progId="1" g2s:levelId="2"&gt;&lt;g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" /&gt;&lt;/g2s:progressiveLevel&gt;&lt;/g2s:progressiveHostInfo&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>progressiveCommit</EgmRequest>
+      <HostResponse>progressiveCommitAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:progressiveCommitAck g2s:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>progressiveHit</EgmRequest>
+      <HostResponse>setProgressiveWin</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:setProgressiveWin g2s:transactionId="autofill" g2s:progId="autofill" g2s:levelId="autofill" g2s:progWinAmt="autofill" g2s:progWinText="JACKPOT!" g2s:progWinSeq="1" g2s:payMethod="G2S_payAny" g2s:textMessage="" g2s:msgDuration="0" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_PGX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_PGX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_PGX003</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_PGX004</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_PGX005</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_PGX006</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_PGE001</Name>
+      <Description>Progressive Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE002</Name>
+      <Description>Progressive Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE003</Name>
+      <Description>Progressive Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE004</Name>
+      <Description>Progressive Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE005</Name>
+      <Description>Progressive Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE006</Name>
+      <Description>Progressive Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE009</Name>
+      <Description>EGM Locked by Progressive Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE010</Name>
+      <Description>EGM Unlocked by Progressive Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE101</Name>
+      <Description>Progressive Money Wagered</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE102</Name>
+      <Description>Progressive Hit</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE103</Name>
+      <Description>Progressive Hit Ack</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE104</Name>
+      <Description>Progressive Committed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE105</Name>
+      <Description>Progressive Win AcknowledgedClosed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PGE106</Name>
+      <Description>Progressive Failed</Description>
+    </EventCode>
+  </EventCodes>
+  <Heartbeat>
+    <HeartbeatXml>&lt;g2s:setProgressiveValue&gt;&lt;g2s:setLevelValue g2s:progId="1" g2s:levelId="1" g2s:progValueAmt="864826000" g2s:progValueSeq="0" /&gt;&lt;g2s:setLevelValue g2s:progId="1" g2s:levelId="2" g2s:progValueAmt="157441000" g2s:progValueSeq="0" /&gt;&lt;g2s:setLevelValue g2s:progId="1" g2s:levelId="3" g2s:progValueAmt="75132000" g2s:progValueSeq="0" /&gt;&lt;g2s:setLevelValue g2s:progId="1" g2s:levelId="4" g2s:progValueAmt="43531000" g2s:progValueSeq="0" /&gt;&lt;g2s:setLevelValue g2s:progId="1" g2s:levelId="5" g2s:progValueAmt="18647000" g2s:progValueSeq="0" /&gt;&lt;g2s:setLevelValue g2s:progId="1" g2s:levelId="6" g2s:progValueAmt="7865000" g2s:progValueSeq="0" /&gt;&lt;g2s:setLevelValue g2s:progId="1" g2s:levelId="7" g2s:progValueAmt="4932000" g2s:progValueSeq="0" /&gt;&lt;g2s:setLevelValue g2s:progId="1" g2s:levelId="8" g2s:progValueAmt="2648000" g2s:progValueSeq="0" /&gt;&lt;/g2s:setProgressiveValue&gt;</HeartbeatXml>
+  </Heartbeat>
+</HostSimClass>

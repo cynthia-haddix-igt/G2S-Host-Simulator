@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2011 (x64) (http://www.altova.com) by Reid Weber (International Game Technology) -->
+<xs:schema xmlns:igtwatMt="http://g2s.igt.com/wat/mt/v1.0.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://g2s.igt.com/wat/mt/v1.0.0" elementFormDefault="qualified" attributeFormDefault="qualified" version="0.1">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:attributeGroup name="p_masterTrans">
+		<xs:annotation>
+			<xs:documentation>Master Transaction Identifier data type</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="masterTransactionId" type="g2s:t_transactionId" use="optional"/>
+	</xs:attributeGroup>
+</xs:schema>

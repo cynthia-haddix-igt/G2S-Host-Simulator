@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtSh="http://www.igt.com/pkg/shared/v1.0/" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.igt.com/pkg/shared/v1.0/" elementFormDefault="qualified" attributeFormDefault="qualified" version="0.1">
+	<xs:simpleType name="t_egmMessage">
+		<xs:annotation>
+			<xs:documentation>EGM Text Message Data Type - Sent By EGM.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="256"/>
+			<xs:minLength value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_denomId">
+		<xs:annotation>
+			<xs:documentation>Denomination Identifier.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="-1"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_meterValue">
+		<xs:annotation>
+			<xs:documentation>Meter Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

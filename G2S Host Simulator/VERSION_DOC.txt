@@ -1,0 +1,68 @@
+﻿Version 1.0.5.10
+
+1/27/2010
+
+C Osterhout
+Fixed bug in “host ping details.xml” saving functionality.
+Updated “optionConfig.dll” to allow for non-complexValue parameters in setOptionChange.
+
+1/28/2010
+
+K Epitacio
+Added "Override Device ID" checkbox in the "requests' attributes" tab to have an option to use the correct deviceId when sending a host response.
+Added a check for duplicate multicastId entries.
+
+
+Version 1.0.5.11
+
+7/23/2010
+
+C Osterhout
+Support of G2S_wat, IGT_licensing, and IGT_securityData.
+setCommChange fixes and enhancements include ability to change hostId and deviceActive.
+License Payload item to create, encode, and decode signed payload XML for the licensing security data.
+Updated schemas with new IGT extension attributes.
+
+
+Version 1.0.5.15
+
+8/3/2010
+
+C Osterhout
+Update licensing schemas.
+Additional error checking to prevent crashes.
+
+
+Version 1.0.5.19
+
+11/22/2010
+
+C Osterhout
+Added GTech Cashout class and Operating Hours cabinet class extension support.
+Allow for variable namespace, rather than hardcoded "g2s" namespace.
+Add Help Section.
+
+
+Version 1.0.5.27
+
+3/8/2011
+
+C Osterhout
+Added Full CHM Help File
+Added Cashout events to XML Editor
+Various bug fixes
+Edited default port and general options
+
+
+Version 1.0.5.28
+
+5/17/2011
+
+C Osterhout
+Edits to CHM Help File
+Updated Disclaimer/About form
+Added Reset Host to setCommChange form
+Fixed bug with Delete Authorized Host
+Added feature to update deviceIds of host specific devices on hostId change
+Fixed bug with namespaces in Edit/Resend
+

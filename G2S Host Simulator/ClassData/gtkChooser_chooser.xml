@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>chooser</Name>
+    <Namespace>gtkChooser</Namespace>
+    <SchemaFile>gtkChooser.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+    <HostOwnedDevice>false</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>gtkChooser</Prefix>
+      <Declaration>http://www.gtech.com/gtk/Chooser</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getChooserProfile</HostRequest>
+      <EgmResponse>chooserProfile</EgmResponse>
+      <Namespace>gtkChooser</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented />
+  <ErrorCodes />
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_CHE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CHE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

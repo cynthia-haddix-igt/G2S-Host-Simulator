@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<!-- Copyright 2011 IGT.  All Rights Reserved -->
+<!-- Confidential - not to be distributed without prior written authorization from IGT.  Under no circumstances can this document be used except by the recipient -->
+<!-- NOTE: Implementing this specification may require the use of one or more patents owned by IGT.  RELIANCE ON OR IMPLEMENTATION OF THIS SPECIFICATION SHALL NOT CREATE ANY LICENSE, IMPLIED OR OTHERWISE, TO ANY SUCH PATENTS AND/OR OTHER INTELLECTUAL PROPERTY.  Please contact IGT and/or any other appropriate owner in the event that a license to any patents and/or other intellectual property might be needed.-->
+<xs:schema xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:igtGO="http://g2s.igt.com/go/v1.0.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:igtPKR="http://g2s.igt.com/pkr/v1.0.0" targetNamespace="http://g2s.igt.com/go/v1.0.0" elementFormDefault="qualified" attributeFormDefault="qualified" version="1k">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://g2s.igt.com/pkr/v1.0.0" schemaLocation="g2sGamePlayIgtPKR.xsd"/>
+	<!--Class-specific Simple Data Types.-->
+	<xs:simpleType name="t_themeTypesBase">
+		<xs:annotation>
+			<xs:documentation>Theme types base</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_poker"/>
+			<xs:enumeration value="IGT_reels"/>
+			<xs:enumeration value="IGT_keno"/>
+			<xs:enumeration value="IGT_none"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_themeTypes">
+		<xs:annotation>
+			<xs:documentation>Theme types</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="igtGO:t_themeTypesBase g2s:t_extensibleList"/>
+	</xs:simpleType>
+	<!--Class-specific Attribute Groups.-->
+	<xs:attributeGroup name="p_gamePlayProfileIgtGO">
+		<xs:annotation>
+			<xs:documentation>Extension attributes for gamePlayProfile command.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="themeType" type="igtGO:t_themeTypes" use="optional" default="IGT_none"/>
+		<xs:attribute name="minOutcomeLogEntries" use="optional" default="10">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_outcomeLog">
+		<xs:annotation>
+			<xs:documentation>Outcome record parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="recallLogId" type="g2s:t_transactionId" use="required"/>
+		<xs:attribute name="outcomeId" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="themeType" type="igtGO:t_themeTypes" use="required"/>
+		<xs:attribute name="themeId" type="g2s:t_themeId" use="required"/>
+		<xs:attribute name="paytableId" type="g2s:t_paytableId" use="required"/>
+	</xs:attributeGroup>
+	<!--Class-specific Complex Data Types.-->
+	<xs:complexType name="c_outcomeLogItem">
+		<xs:annotation>
+			<xs:documentation>Game Outcome Log Item Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="igtGO:outcomeLogDummy"/>
+					<xs:element ref="igtPKR:pkrInitialHand" id="removeMeIgtGO1" minOccurs="0"/>
+					<xs:element ref="igtPKR:pkrFinalHand" id="removeMeIgtGO2" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:any namespace="##other" processContents="lax">
+						<xs:annotation>
+							<xs:documentation>Extension Point for Game Outcomes</xs:documentation>
+						</xs:annotation>
+					</xs:any>
+				</xs:choice>
+				<xs:attributeGroup ref="igtGO:p_outcomeLog"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_outcomeLogList">
+		<xs:annotation>
+			<xs:documentation>Game Outcome Log List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtGO:outcomeLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Game Outcome Log Dummy Element-->
+	<xs:element name="outcomeLogDummy">
+		<xs:annotation>
+			<xs:documentation>Forces XSD.EXE to output an array of type, object, in the outcomeLog.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Game Outcome Log Commands.-->
+	<xs:element name="getOutcomeLogStatus">
+		<xs:annotation>
+			<xs:documentation>Outcome Log Status Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="outcomeLogStatus">
+		<xs:annotation>
+			<xs:documentation>Current Outcome Log Status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getOutcomeLog">
+		<xs:annotation>
+			<xs:documentation>Outcome Log Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="outcomeLog">
+		<xs:annotation>
+			<xs:documentation>Outcome Log Record.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGO:c_outcomeLogItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="outcomeLogList">
+		<xs:annotation>
+			<xs:documentation>Current Outcome Log List.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGO:c_outcomeLogList">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

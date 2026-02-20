@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>printer</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sPrinter.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtPrn</Prefix>
+      <Declaration>http://g2s.igt.com/printer/v1.0.0</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getPrinterProfile</HostRequest>
+      <EgmResponse>printerProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPrinterStatus</HostRequest>
+      <EgmResponse>printerStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPrinterTemplates</HostRequest>
+      <EgmResponse>printerTemplateList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPrintLog</HostRequest>
+      <EgmResponse>printLogList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPrintLogStatus</HostRequest>
+      <EgmResponse>printLogStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>printTicket</HostRequest>
+      <EgmResponse>printComplete</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setPrinterState</HostRequest>
+      <EgmResponse>printerStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented />
+  <ErrorCodes />
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_PTE001</Name>
+      <Description>Printer Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE002</Name>
+      <Description>Printer Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE003</Name>
+      <Description>Printer Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE004</Name>
+      <Description>Printer Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE005</Name>
+      <Description>Printer Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE006</Name>
+      <Description>Printer Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE099</Name>
+      <Description>All Device Faults Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE101</Name>
+      <Description>Print Transfer Failed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE102</Name>
+      <Description>Print Completed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE103</Name>
+      <Description>Print Failed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE201</Name>
+      <Description>Printer Chassis Opened</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE202</Name>
+      <Description>Printer Chassis Closed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE203</Name>
+      <Description>Print Head Opened</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE204</Name>
+      <Description>Print Head Closed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE205</Name>
+      <Description>Paper Jam</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE206</Name>
+      <Description>Paper Low</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE207</Name>
+      <Description>Paper Empty</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE208</Name>
+      <Description>Paper Not At Top Of Form</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE209</Name>
+      <Description>Paper Not Low</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE901</Name>
+      <Description>Device Disconnected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE902</Name>
+      <Description>Device Connected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE903</Name>
+      <Description>Device Firmware Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE904</Name>
+      <Description>Device Mechanical Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE905</Name>
+      <Description>Device Optical Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE906</Name>
+      <Description>Device Component Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE907</Name>
+      <Description>Device Non-Volatile Memory Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PTE908</Name>
+      <Description>Illegal Activity Detected</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

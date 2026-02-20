@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp2 (http://www.altova.com) by Justin White (SPIELO / GTECH) -->
+<xs:schema xmlns:g2sExtHCI="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sExtHCI" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sExtHCI" elementFormDefault="qualified" attributeFormDefault="qualified" version="2013-01-11 v1.1">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!--Class-Specific Simple Data Types-->
+	<xs:simpleType name="t_instructionId">
+		<xs:annotation>
+			<xs:documentation>Instruction Identifier</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long"/>
+	</xs:simpleType>
+	<!--Class-Specific Attribute Groups-->
+	<xs:attributeGroup name="p_hostContentInstruction">
+		<xs:annotation>
+			<xs:documentation>Host Content Instruction Attribute Group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="instructionId" type="g2sExtHCI:t_instructionId" use="required"/>
+	</xs:attributeGroup>
+	<!--Class-Specific Complex Data Types-->
+	<xs:complexType name="c_hostContentInstruction">
+		<xs:annotation>
+			<xs:documentation>Host Content Instruction Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sExtHCI:instructionData"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="g2sExtHCI:p_hostContentInstruction"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_hostContentInstructionAck">
+		<xs:annotation>
+			<xs:documentation>Host Content Instruction Ack Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2sExtHCI:p_hostContentInstruction"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_hostContentInstructionResult">
+		<xs:annotation>
+			<xs:documentation>Host Content Instruction Result Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sExtHCI:instructionResult" minOccurs="0"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="g2sExtHCI:p_hostContentInstruction"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_hostContentInstructionResultAck">
+		<xs:annotation>
+			<xs:documentation>Host Content Instruction Result Ack Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2sExtHCI:p_hostContentInstruction"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Elements-->
+	<xs:element name="instructionData">
+		<xs:annotation>
+			<xs:documentation>Instruction Data Element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:base64Binary">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="instructionResult">
+		<xs:annotation>
+			<xs:documentation>Instruction Result Element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:base64Binary">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Commands-->
+	<xs:element name="hostContentInstruction">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sExtHCI:c_hostContentInstruction">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="hostContentInstructionAck">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sExtHCI:c_hostContentInstructionAck">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="hostContentInstructionResult">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sExtHCI:c_hostContentInstructionResult"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="hostContentInstructionResultAck">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sExtHCI:c_hostContentInstructionResultAck">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

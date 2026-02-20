@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>player</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sPlayer.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+    <HostOwnedDevice>false</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sMI</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sMI</Declaration>
+    </NamespaceList>
+	<NamespaceList>
+	  <Prefix>g2sSMD</Prefix>
+	  <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSMD</Declaration>
+	</NamespaceList>
+    <NamespaceList>
+      <Prefix>igtPlayer-limits</Prefix>
+      <Declaration>http://g2s.igt.com/player/limits/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtWMP</Prefix>
+      <Declaration>http://g2s.igt.com/player/wm/v1.0.0</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getMeterDeltaSub</HostRequest>
+      <EgmResponse>meterDeltaSubList</EgmResponse>
+      <Namespace>g2sSMD</Namespace>
+      <SchemaFile>g2sPlayerExtSMD.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPlayerLog</HostRequest>
+      <EgmResponse>playerLogList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPlayerLogStatus</HostRequest>
+      <EgmResponse>playerLogStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPlayerMeterLog</HostRequest>
+      <EgmResponse>playerMeterLogList</EgmResponse>
+      <Namespace>g2sSMD</Namespace>
+      <SchemaFile>g2sPlayerExtSMD.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPlayerProfile</HostRequest>
+      <EgmResponse>playerProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPlayerStatus</HostRequest>
+      <EgmResponse>playerStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getValidationDevices</HostRequest>
+      <EgmResponse>validationDeviceList</EgmResponse>
+      <Namespace>g2sMI</Namespace>
+      <SchemaFile>g2sPlayerExtMI.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setCarryOver</HostRequest>
+      <EgmResponse>carryOverAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setCountdownOverride</HostRequest>
+      <EgmResponse>playerStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setHostPoints</HostRequest>
+      <EgmResponse>hostPointsAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setMeterDeltaSub</HostRequest>
+      <EgmResponse>setMeterDeltaSubAck</EgmResponse>
+      <Namespace>g2sSMD</Namespace>
+      <SchemaFile>g2sPlayerExtSMD.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setPlayerMessage</HostRequest>
+      <EgmResponse>playerMessageAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setPlayerOverride</HostRequest>
+      <EgmResponse>playerStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setPlayerState</HostRequest>
+      <EgmResponse>playerStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setPointBalance</HostRequest>
+      <EgmResponse>playerStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>getCountdownOverride</EgmRequest>
+      <HostResponse>setCountdownOverride</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:setCountdownOverride /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>playerSessionEnd</EgmRequest>
+      <HostResponse>playerSessionEndAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:playerSessionEndAck g2s:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>playerSessionEndExt</EgmRequest>
+      <HostResponse>playerSessionEndAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:playerSessionEndAck g2s:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>playerSessionStart</EgmRequest>
+      <HostResponse>playerSessionStartAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:playerSessionStartAck g2s:transactionId="autofill" g2s:hostCarryOver="1" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_PRX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_PRX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_PRX003</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_PRE001</Name>
+      <Description>Player Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE002</Name>
+      <Description>Player Device Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE003</Name>
+      <Description>Player Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE004</Name>
+      <Description>Player Device Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE005</Name>
+      <Description>Player Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE006</Name>
+      <Description>Player Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE100</Name>
+      <Description>Session Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE101</Name>
+      <Description>Interval Rating</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE102</Name>
+      <Description>Hot Player Threshold Reached</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE103</Name>
+      <Description>Session Ended</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE104</Name>
+      <Description>Session End Acknowledged</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE105</Name>
+      <Description>RPN Processing Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE106</Name>
+      <Description>Generic Countdown Override Set</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE107</Name>
+      <Description>Generic Countdown Override Activated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE108</Name>
+      <Description>Player Override Set</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE109</Name>
+      <Description>Player Override Activated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE110</Name>
+      <Description>Base Countdown Activated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE111</Name>
+      <Description>Player Carryover Set</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE112</Name>
+      <Description>Player Point Balance Set</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE113</Name>
+      <Description>Host Points Set</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE114</Name>
+      <Description>Session Updated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE115</Name>
+      <Description>Un-Carded Hot Player Level 0</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE116</Name>
+      <Description>Un-Carded Hot Player Level 1</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE117</Name>
+      <Description>Un-Carded Hot Player Level 2</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE118</Name>
+      <Description>Un-Carded Hot Player Level 3</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE119</Name>
+      <Description>Un-Carded Hot Player Level 4</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE120</Name>
+      <Description>Un-Carded Hot Player Level 5</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE200</Name>
+      <Description>Player Session Failed to Start</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE300</Name>
+      <Description>Meter Delta Updated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_PRE301</Name>
+      <Description>Meter Delta Subscription Changed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PRE001</Name>
+      <Description>Point Limit Exceeded</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PRE002</Name>
+      <Description>Too Many Points Earned – No Award</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

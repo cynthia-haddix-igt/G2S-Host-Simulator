@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 sp1 (http://www.altova.com) by Ethan Tower (private) -->
+<xs:schema xmlns:g2s1="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" elementFormDefault="qualified" attributeFormDefault="qualified" version="2008-05-02 v1.0.4.6">
+	<xs:simpleType name="t_currencyInMetersExt1">
+		<xs:annotation>
+			<xs:documentation>Currency In Meters - Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_promoInAmt"/>
+			<xs:enumeration value="G2S_promoToDropAmt"/>
+			<xs:enumeration value="G2S_promoToDispAmt"/>
+			<xs:enumeration value="G2S_nonCashInAmt"/>
+			<xs:enumeration value="G2S_nonCashToDropAmt"/>
+			<xs:enumeration value="G2S_nonCashToDispAmt"/>
+			<xs:enumeration value="G2S_stackerRemovedCnt"/>
+			<xs:enumeration value="G2S_powerOffDropDoorOpenCnt"/>
+			<xs:enumeration value="G2S_powerOffStackerRemovedCnt"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_currencyOutMetersExt1">
+		<xs:annotation>
+			<xs:documentation>Currency Out Meters - Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_promoOutAmt"/>
+			<xs:enumeration value="G2S_nonCashOutAmt"/>
+			<xs:enumeration value="G2S_powerOffDispDoorOpenCnt"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_cabinetMetersExt1">
+		<xs:annotation>
+			<xs:documentation>Cabinet Meters - Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_powerOffLogicDoorOpenCnt"/>
+			<xs:enumeration value="G2S_powerOffAuxDoorOpenCnt"/>
+			<xs:enumeration value="G2S_powerOffCabinetDoorOpenCnt"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_meterInfoTypesExt1">
+		<xs:annotation>
+			<xs:documentation>Type Of Meter Information - Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_onCoinDrop"/>
+			<xs:enumeration value="G2S_onNoteDrop"/>
+			<xs:enumeration value="G2S_onDoorOpen"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:attributeGroup name="p_meterSubExt1">
+		<xs:annotation>
+			<xs:documentation>Meter Subscription Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="onEOD" type="xs:boolean" use="optional" default="true"/>
+		<xs:attribute name="onCoinDrop" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="onNoteDrop" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="onDoorOpen" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+</xs:schema>

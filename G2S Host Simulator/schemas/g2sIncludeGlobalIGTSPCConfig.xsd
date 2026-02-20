@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:igtSPCConfig="http://www.gamingstandards.com/igt/schemas/spcConfig" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/igt/schemas/spcConfig" elementFormDefault="qualified" attributeFormDefault="qualified" version="2013-05-22 v2.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:simpleType name="t_deviceClassIGTSPCConfig">
+		<xs:annotation>
+			<xs:documentation>spcConfig Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="g2s:t_uniqueIdentifier64">
+			<xs:enumeration value="IGT_spcConfig"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--End of Extension.-->
+</xs:schema>

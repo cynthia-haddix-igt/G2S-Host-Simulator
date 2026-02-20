@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2011 (x64) (http://www.altova.com) by Reid Weber (International Game Technology) -->
+<xs:schema xmlns:igtwat1="http://g2s.igt.com/wat/tcs/v1.0.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://g2s.igt.com/wat/tcs/v1.0.0" elementFormDefault="qualified" attributeFormDefault="qualified" version="0.1">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:simpleType name="t_authCode">
+		<xs:annotation>
+			<xs:documentation>WAT Authorization Code.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="256"/>
+			<xs:minLength value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_keyPairId">
+		<xs:annotation>
+			<xs:documentation>WAT Key Pair Identifier.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:attributeGroup name="p_authInfo">
+		<xs:annotation>
+			<xs:documentation>auth group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="keyPairId" type="igtwat1:t_keyPairId" use="optional" default="1" form="qualified"/>
+		<xs:attribute name="authCode" type="igtwat1:t_authCode" use="optional" default="" form="qualified"/>
+	</xs:attributeGroup>
+	<xs:attribute name="authLargeWin" type="g2s:t_meterValue" default="0"/>
+	<xs:attribute name="reqLargeWin" type="g2s:t_meterValue" default="0"/>
+	<xs:attribute name="transLargeWin" type="g2s:t_meterValue" default="0"/>
+</xs:schema>

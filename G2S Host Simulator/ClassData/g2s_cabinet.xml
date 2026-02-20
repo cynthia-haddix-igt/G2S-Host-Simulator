@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>cabinet</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sCabinet.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+    <HostOwnedDevice>false</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sA</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtA</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sIT</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtIT</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sRS</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtRS</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>gtk</Prefix>
+      <Declaration>http://www.gtech.com/gtk/g2sExtensions</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>GtkMR</Prefix>
+      <Declaration>http://www.gamingStandards.com/g2s/schemas/v1.0.3/GtkMR</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>gtkOH</Prefix>
+      <Declaration>http://www.gtech.com/g2s/schemas/cabinet/operatingHours</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtCab1</Prefix>
+      <Declaration>http://g2s.igt.com/cabinet/celebration/v1</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtCab2</Prefix>
+      <Declaration>http://g2s.igt.com/cabinet/auto-play/v1</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sOC</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtOC</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>authorizeMasterReset</HostRequest>
+      <EgmResponse>masterResetStatus</EgmResponse>
+      <Namespace>GtkMR</Namespace>
+      <SchemaFile>g2sCabinetGtkMR.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>authorizeMasterReset</HostRequest>
+      <EgmResponse>masterResetStatus</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>cancelMasterReset</HostRequest>
+      <EgmResponse>masterResetStatus</EgmResponse>
+      <Namespace>GtkMR</Namespace>
+      <SchemaFile>g2sCabinetGtkMR.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>commitCashoutRequest</HostRequest>
+      <EgmResponse>commitCashoutRequestAck</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getCabinetProfile</HostRequest>
+      <EgmResponse>cabinetProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getCabinetStatus</HostRequest>
+      <EgmResponse>cabinetStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getCashableCreditMeterAmt</HostRequest>
+      <EgmResponse>cashableCreditMeterAmt</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getDateTime</HostRequest>
+      <EgmResponse>cabinetDateTime</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getHostCashoutLog</HostRequest>
+      <EgmResponse>hostCashoutLogList</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getHostCashoutLogStatus</HostRequest>
+      <EgmResponse>hostCashoutLogStatus</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getMasterResetStatus</HostRequest>
+      <EgmResponse>masterResetStatus</EgmResponse>
+      <Namespace>GtkMR</Namespace>
+      <SchemaFile>g2sCabinetGtkMR.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getOperatingHours</HostRequest>
+      <EgmResponse>operatingHoursList</EgmResponse>
+      <Namespace>gtkOH</Namespace>
+      <SchemaFile>gtkCabinet-oper_hours.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getOperatingHours</HostRequest>
+      <EgmResponse>operatingHoursList</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>initiateCashoutRequest</HostRequest>
+      <EgmResponse>cashoutRequestPending</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>masterReset</HostRequest>
+      <EgmResponse>masterResetStatus</EgmResponse>
+      <Namespace>GtkMR</Namespace>
+      <SchemaFile>g2sCabinetGtkMR.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>masterReset</HostRequest>
+      <EgmResponse>masterResetStatus</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>resetProcessor</HostRequest>
+      <EgmResponse>resetStarted</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setCabinetLockOut</HostRequest>
+      <EgmResponse>cabinetStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setCabinetState</HostRequest>
+      <EgmResponse>cabinetStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setDateTime</HostRequest>
+      <EgmResponse>cabinetDateTime</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setOperatingHours</HostRequest>
+      <EgmResponse>operatingHoursList</EgmResponse>
+      <Namespace>gtkOH</Namespace>
+      <SchemaFile>gtkCabinet-oper_hours.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setOperatingHours</HostRequest>
+      <EgmResponse>operatingHoursList</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>masterResetStatus</EgmRequest>
+      <HostResponse>masterResetStatusAck</HostResponse>
+      <Namespace>GtkMR</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;GtkMR:masterResetStatusAck GtkMR:requestId="autofill" xmlns:GtkMR="http://www.gamingStandards.com/g2s/schemas/v1.0.3/GtkMR" /&gt;</ResponseXml>
+      <SchemaMode>1</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>masterResetStatus</EgmRequest>
+      <HostResponse>masterResetStatusAck</HostResponse>
+      <Namespace>gtk</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;gtk:masterResetStatusAck gtk:requestId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>2</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_CBX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CBX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>GTK_CBX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>GTK_CBX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_CBE001</Name>
+      <Description>EGM Disabled Cabinet</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE002</Name>
+      <Description>EGM Enabled Cabinet</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE003</Name>
+      <Description>Host Disabled Cabinet</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE004</Name>
+      <Description>Host Enabled Cabinet</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE005</Name>
+      <Description>Host Changed Cabinet Config</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE006</Name>
+      <Description>Operator Changed Cabinet Config</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE009</Name>
+      <Description>Host Locked Cabinet</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE010</Name>
+      <Description>Host Unlocked Cabinet</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE101</Name>
+      <Description>Host Disabled Game Play</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE102</Name>
+      <Description>Host Enabled Game Play</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE103</Name>
+      <Description>Host Disabled Money In</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE104</Name>
+      <Description>Host Enabled Money In</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE105</Name>
+      <Description>Host Disabled Money Out</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE106</Name>
+      <Description>Host Enabled Money Out</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE201</Name>
+      <Description>Comms Issue EGM Disabled</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE202</Name>
+      <Description>EGM Disabled - Operator Menu</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE203</Name>
+      <Description>Device Failure Disabled EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE204</Name>
+      <Description>Host Command Disabled EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE205</Name>
+      <Description>EGM Enabled and Playable</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE206</Name>
+      <Description>Operator Menu Activated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE207</Name>
+      <Description>Demo Mode Activated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE208</Name>
+      <Description>MetersAudit Mode Initiated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE209</Name>
+      <Description>EGM Locked - Operator Menu</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE210</Name>
+      <Description>Device Action Locked EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE211</Name>
+      <Description>Host Action Locked EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE301</Name>
+      <Description>Service Lamp On</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE302</Name>
+      <Description>Service Lamp Off</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE303</Name>
+      <Description>Logic Door Open</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE304</Name>
+      <Description>Logic Door Closed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE305</Name>
+      <Description>Auxiliary Door Open</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE306</Name>
+      <Description>Auxiliary Door Closed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE307</Name>
+      <Description>Cabinet Door Open</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE308</Name>
+      <Description>Cabinet Door Closed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE309</Name>
+      <Description>General Cabinet Tilt</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE310</Name>
+      <Description>Video Display Error</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE311</Name>
+      <Description>NVM Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE312</Name>
+      <Description>General Memory Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE313</Name>
+      <Description>Cabinet Tilt Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE314</Name>
+      <Description>Game Combo Activated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE315</Name>
+      <Description>DateTime Changed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE316</Name>
+      <Description>Cash-Out Button Pressed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE317</Name>
+      <Description>Power Off - Logic Door Open</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE318</Name>
+      <Description>Power Off - Auxiliary Door Open</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE319</Name>
+      <Description>Power Off - Cabinet Door Open</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE320</Name>
+      <Description>Operator Reset Cabinet</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE321</Name>
+      <Description>Life-To-Date Meters Reset</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE322</Name>
+      <Description>NVM Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE323</Name>
+      <Description>Backup Battery Low</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE324</Name>
+      <Description>EGM Power Lost</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE325</Name>
+      <Description>EGM Power Up</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE326</Name>
+      <Description>Hard Meters Disconnected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE327</Name>
+      <Description>Hard Meters Reconnected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE401</Name>
+      <Description>Cabinet Reset Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE402</Name>
+      <Description>Remote Cabinet Reset</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE501</Name>
+      <Description>EGM Occupied</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE502</Name>
+      <Description>Occupancy Suspended</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CBE503</Name>
+      <Description>EGM Not Occupied</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE001</Name>
+      <Description>Host Sets Operating Hours</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE002</Name>
+      <Description>EGM Sets Operating Hours</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE003</Name>
+      <Description>Operating Hours Expired</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE004</Name>
+      <Description>Operating Hours Enabled</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE005</Name>
+      <Description>Master Reset Pending</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE006</Name>
+      <Description>Master Reset Authorized</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE007</Name>
+      <Description>Master Reset Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE008</Name>
+      <Description>Master Reset Aborted</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE009</Name>
+      <Description>Master Reset Cancelled</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE010</Name>
+      <Description>Master Reset Waiting for Authorization</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE011</Name>
+      <Description>Host Authorization Received</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_CBE012</Name>
+      <Description>Master Reset Time-Out</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

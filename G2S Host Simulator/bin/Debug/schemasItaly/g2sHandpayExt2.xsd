@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (private) -->
+<xs:schema xmlns:g2s2="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext2" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext2" elementFormDefault="qualified" attributeFormDefault="qualified" version="2010-10-03 v2.1.0">
+	<xs:attributeGroup name="p_handpayProfileExt2">
+		<xs:annotation>
+			<xs:documentation>handpayProfile Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="partialHandpays" type="xs:boolean" use="optional" default="true"/>
+	</xs:attributeGroup>
+	<!--End of Extension.-->
+</xs:schema>

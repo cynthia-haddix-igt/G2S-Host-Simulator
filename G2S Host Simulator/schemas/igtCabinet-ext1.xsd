@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2015 sp1 (http://www.altova.com) by Erik Petersen (International Game Technology) -->
+<xs:schema xmlns:igtCab1="http://g2s.igt.com/cabinet/celebration/v1" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://g2s.igt.com/cabinet/celebration/v1" elementFormDefault="qualified" attributeFormDefault="qualified" version="2015-08-05 v1">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!--IGT cabinet extension: Celebration-->
+	<xs:attributeGroup name="p_cabinetProfileExtensions">
+		<xs:annotation>
+			<xs:documentation>Deferred host-lock parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="celebrationLockLimit" type="xs:long" use="optional" default="-1"/>
+		<xs:attribute name="celebrationLockText" type="g2s:t_textMessage" use="optional" default=""/>
+		<xs:attribute name="celebrationLockTimeOut" type="g2s:t_lockTimeOut" use="optional" default="1000"/>
+	</xs:attributeGroup>
+</xs:schema>

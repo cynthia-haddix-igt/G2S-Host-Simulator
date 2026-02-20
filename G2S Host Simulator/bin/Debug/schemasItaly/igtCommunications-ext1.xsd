@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtHVE="http://g2s.igt.com/communications/verification/v1.0.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://g2s.igt.com/communications/verification/v1.0.0" elementFormDefault="qualified" attributeFormDefault="qualified" version="1.1">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:simpleType name="verificationVersionBase">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="3.2"/>
+			<xs:enumeration value="4.0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:attribute name="igtComments" type="xs:string" default=""/>
+	<xs:attribute name="igtVerificationData" type="xs:base64Binary"/>
+	<xs:attribute name="igtVerificationVersion" type="igtHVE:verificationVersion" default="3.2"/>
+	<xs:simpleType name="verificationVersion">
+		<xs:union memberTypes="igtHVE:verificationVersionBase xs:string"/>
+	</xs:simpleType>
+</xs:schema>

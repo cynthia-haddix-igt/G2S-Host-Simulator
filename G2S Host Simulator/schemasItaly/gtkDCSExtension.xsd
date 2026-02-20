@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gtkDCS="http://www.gamingstandards.com/g2s/schemas/v1.0.3/gtkDCS" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/gtkDCS" elementFormDefault="qualified" attributeFormDefault="qualified" version="2010-03-18">
+	<xs:attribute name="digitalComponentSignature" type="xs:base64Binary"/>
+</xs:schema>

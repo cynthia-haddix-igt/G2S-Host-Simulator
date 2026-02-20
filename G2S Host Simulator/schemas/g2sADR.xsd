@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2013 rel. 2 sp1 (x64) (http://www.altova.com) by yan meunier (Spielo) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2sADR="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" xmlns:igtScreenshot="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR/screenshot" xmlns:igtGOC="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR/goc" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" elementFormDefault="qualified" attributeFormDefault="qualified" version="2017-02-20 v1.4.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR/screenshot" schemaLocation="igtAdrScreenShot.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR/goc" schemaLocation="igtAdrGOC.xsd"/>
+	<!--Class-specific Simple Data Types.-->
+	<xs:simpleType name="t_adrStatesBase">
+		<xs:annotation>
+			<xs:documentation>ADR Data Capture States - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="g2s:t_uniqueIdentifier64">
+			<xs:enumeration value="G2S_created"/>
+			<xs:enumeration value="G2S_available"/>
+			<xs:enumeration value="G2S_deletePending"/>
+			<xs:enumeration value="G2S_deleted"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_adrStates">
+		<xs:annotation>
+			<xs:documentation>ADR Data Capture States - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="g2sADR:t_adrStatesBase g2s:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_adrExceptions">
+		<xs:annotation>
+			<xs:documentation>adrExceptions data type</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="g2s:t_exceptionCode"/>
+	</xs:simpleType>
+	<!--Class-specific Attribute Groups.-->
+	<xs:attributeGroup name="p_adrProfile">
+		<xs:annotation>
+			<xs:documentation>ADR Level Profile Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="timeToLive" type="g2s:t_timeToLive" use="optional" default="30000"/>
+		<xs:attribute name="noResponseTimer" type="g2s:t_milliseconds" use="optional" default="0"/>
+		<xs:attribute name="adrDataLife" use="optional" default="30">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="minAdrDataListEntries" use="optional" default="5">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="minAdrDataLogEntries" use="optional" default="35">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_adrDataTarget">
+		<xs:annotation>
+			<xs:documentation>ADR Data Capture Info.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="adrId" type="g2s:t_moduleId" use="required"/>
+		<xs:attribute name="reasonCode" type="g2s:t_reasonCodes" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_adrDataInfo">
+		<xs:annotation>
+			<xs:documentation>ADR Data Capture Info.</xs:documentation>
+		</xs:annotation>
+		<xs:attributeGroup ref="g2sADR:p_adrDataTarget"/>
+		<xs:attribute name="adrDescription" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="256"/>
+					<xs:minLength value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_adrDataStatus">
+		<xs:annotation>
+			<xs:documentation>ADR Data log parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attributeGroup ref="g2sADR:p_adrDataInfo"/>
+		<xs:attribute name="adrState" type="g2sADR:t_adrStates" use="required"/>
+		<xs:attribute name="activityDateTime" type="g2s:t_g2sDateTime" use="optional"/>
+		<xs:attribute name="adrException" type="g2sADR:t_adrExceptions" use="optional" default="0"/>
+		<xs:attribute name="overwrite" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--Class-specific Complex Data Types.-->
+	<xs:complexType name="c_adrProfile">
+		<xs:annotation>
+			<xs:documentation>ADR Level Profile  Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2s:p_deviceProfile"/>
+				<xs:attributeGroup ref="g2sADR:p_adrProfile"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_adrStatus">
+		<xs:annotation>
+			<xs:documentation>ADR Device Status Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_deviceStatus"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_adrDataStatus">
+		<xs:annotation>
+			<xs:documentation>ADR Data Capture Status Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2sADR:p_adrDataStatus"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_adrDataList">
+		<xs:annotation>
+			<xs:documentation>ADR Data Capture List Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sADR:adrDataStatus" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_adrDataLog">
+		<xs:annotation>
+			<xs:documentation>ADR Log Entry Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:attributeGroup ref="g2sADR:p_adrDataStatus"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_adrLogList">
+		<xs:annotation>
+			<xs:documentation>ADR Log List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sADR:adrDataLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--ADR Elements/Commands-->
+	<xs:element name="adrDataStatus">
+		<xs:annotation>
+			<xs:documentation>ADR Data Capture Status Element (also ADR Data Status Command)</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sADR:c_adrDataStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="adrDataStatusAck">
+		<xs:annotation>
+			<xs:documentation>ADR Data Status Ack of the ADR Status Command</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--ADR Status Commands-->
+	<xs:element name="setAdrState">
+		<xs:annotation>
+			<xs:documentation>Enable/Disable ADR Device</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_setDeviceState">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getAdrStatus">
+		<xs:annotation>
+			<xs:documentation>Request ADR Device Status</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="adrStatus">
+		<xs:annotation>
+			<xs:documentation>Current ADR Device Status</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sADR:c_adrStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--ADR Profile Commands-->
+	<xs:element name="getAdrProfile">
+		<xs:annotation>
+			<xs:documentation>Request ADR Profile</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="adrProfile">
+		<xs:annotation>
+			<xs:documentation>Current ADR Profile</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sADR:c_adrProfile">
+					<xs:attributeGroup ref="igtScreenshot:p_adrProfileScreenshotExt"/>
+					<xs:attributeGroup ref="igtGOC:p_adrProfileGOCExt"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--ADR Data Commands-->
+	<xs:element name="createAdrData">
+		<xs:annotation>
+			<xs:documentation>Create a Data Capture and add to the List.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:attributeGroup ref="g2sADR:p_adrDataInfo"/>
+					<xs:attribute name="overwrite" type="xs:boolean" use="optional" default="false"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="deleteAdrData">
+		<xs:annotation>
+			<xs:documentation>Delete Data Capture and remove from the List.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:attributeGroup ref="g2sADR:p_adrDataTarget"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getAdrDataStatus">
+		<xs:annotation>
+			<xs:documentation>Request ADR Data Capure Status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:attribute name="adrId" type="g2s:t_moduleId" use="required"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getAdrDataList">
+		<xs:annotation>
+			<xs:documentation>Request ADR Data Capture List</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="adrDataList">
+		<xs:annotation>
+			<xs:documentation>List of Current ADR Data Captures</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sADR:c_adrDataList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--ADR Log Commands-->
+	<xs:element name="getAdrDataLogStatus">
+		<xs:annotation>
+			<xs:documentation>Request ADR Data Log Status</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="adrDataLogStatus">
+		<xs:annotation>
+			<xs:documentation>Current ADR Data Log Status</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getAdrDataLog">
+		<xs:annotation>
+			<xs:documentation>Request ADR Data Log</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="adrDataLog">
+		<xs:annotation>
+			<xs:documentation>ADR Data Log Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sADR:c_adrDataLog">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="adrDataLogList">
+		<xs:annotation>
+			<xs:documentation>ADR Data Log List</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sADR:c_adrLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Wrapper-->
+	<xs:element name="adr">
+		<xs:annotation>
+			<xs:documentation>ADR Class Wrapper</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="g2sADR:setAdrState"/>
+						<xs:element ref="g2sADR:getAdrStatus"/>
+						<xs:element ref="g2sADR:adrStatus"/>
+						<xs:element ref="g2sADR:getAdrProfile"/>
+						<xs:element ref="g2sADR:adrProfile"/>
+						<xs:element ref="g2sADR:createAdrData"/>
+						<xs:element ref="g2sADR:deleteAdrData"/>
+						<xs:element ref="g2sADR:getAdrDataStatus"/>
+						<xs:element ref="g2sADR:adrDataStatus"/>
+						<xs:element ref="g2sADR:adrDataStatusAck"/>
+						<xs:element ref="g2sADR:getAdrDataList"/>
+						<xs:element ref="g2sADR:adrDataList"/>
+						<xs:element ref="g2sADR:getAdrDataLogStatus"/>
+						<xs:element ref="g2sADR:adrDataLogStatus"/>
+						<xs:element ref="g2sADR:getAdrDataLog"/>
+						<xs:element ref="g2sADR:adrDataLogList"/>
+						<xs:any namespace="##other" processContents="lax"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

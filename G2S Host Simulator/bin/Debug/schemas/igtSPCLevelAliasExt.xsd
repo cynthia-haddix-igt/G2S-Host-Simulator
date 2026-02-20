@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtSPCAlias="http://www.gamingstandards.com/igt/schemas/SPCAlias" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/igt/schemas/SPCAlias" elementFormDefault="qualified" attributeFormDefault="qualified" version="2020-10-28 v1.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:attributeGroup name="p_spcLevelAliasExt">
+		<xs:annotation>
+			<xs:documentation>Level alias group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="levelAlias" type="xs:string" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_spcGroupAliasExt">
+		<xs:annotation>
+			<xs:documentation>Group alias group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="groupAlias" type="xs:string" use="optional" default=""/>
+		<xs:attribute name="groupAuthority" type="xs:string" use="optional" default=""/>
+		<xs:attribute name="groupDenom" type="g2s:t_denomId" use="optional" default="-1"/>
+	</xs:attributeGroup>
+</xs:schema>

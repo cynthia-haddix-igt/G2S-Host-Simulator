@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<!-- Copyright 2011 IGT.  All Rights Reserved -->
+<!-- NOTE: Implementing this specification may require the use of one or more patents owned by IGT.  RELIANCE ON OR IMPLEMENTATION OF THIS SPECIFICATION SHALL NOT CREATE ANY LICENSE, IMPLIED OR OTHERWISE, TO ANY SUCH PATENTS AND/OR OTHER INTELLECTUAL PROPERTY.  Please contact IGT and/or any other appropriate owner in the event that a license to any patents and/or other intellectual property might be needed.-->
+<xs:schema xmlns:g2sOV="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sOV" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sOV" elementFormDefault="qualified" attributeFormDefault="qualified" version="2012-01-27 v2.2">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!--Attribute Group Extensions-->
+	<xs:attributeGroup name="p_pkrInitialHandExtOV">
+		<xs:annotation>
+			<xs:documentation>pkrInitialHand Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="optimalValue" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="actualValue" type="g2s:t_meterValue" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--End of Extension-->
+</xs:schema>

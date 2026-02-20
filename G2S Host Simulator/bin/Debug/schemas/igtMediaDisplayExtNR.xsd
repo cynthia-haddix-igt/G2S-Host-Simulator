@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp2 (http://www.altova.com) by Justin White (SPIELO / GTECH) -->
+<xs:schema xmlns:g2sNR="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sNR" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sNR" elementFormDefault="qualified" attributeFormDefault="qualified" version="2014-08-11 v3.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:attributeGroup name="p_mediaDisplayProfileExtNR">
+		<xs:annotation>
+			<xs:documentation>mediaDisplayProfile Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="nativeResSupported" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_loadContentExtNR">
+		<xs:annotation>
+			<xs:documentation>loadContent Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="nativeResolution" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--End of Extension.-->
+</xs:schema>

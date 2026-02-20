@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>mystery</Name>
+    <Namespace>g2sMP</Namespace>
+    <SchemaFile>g2sMystery.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>1</SchemaMode>
+    <HostOwnedDevice>false</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2s1</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sMP</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtMP</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getMysteryLog</HostRequest>
+      <EgmResponse>mysteryLogList</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getMysteryLogStatus</HostRequest>
+      <EgmResponse>mysteryLogStatus</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getMysteryProfile</HostRequest>
+      <EgmResponse>mysteryProfile</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getMysteryStatus</HostRequest>
+      <EgmResponse>mysteryStatus</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>mysteryAward</HostRequest>
+      <EgmResponse>mysteryAwardAck</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setMysteryGameDelay</HostRequest>
+      <EgmResponse>mysteryStatus</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setMysteryLockOut</HostRequest>
+      <EgmResponse>mysteryStatus</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setMysteryMessage</HostRequest>
+      <EgmResponse>setMysteryMessageAck</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setMysteryState</HostRequest>
+      <EgmResponse>mysteryStatus</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setMysteryValue</HostRequest>
+      <EgmResponse>setMysteryValueAck</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>skipMysteryGameDelay</HostRequest>
+      <EgmResponse>mysteryStatus</EgmResponse>
+      <Namespace>g2sMP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>gameResult</EgmRequest>
+      <HostResponse>gameResultAck</HostResponse>
+      <Namespace>g2sMP</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2sMP:gameResultAck /&gt;</ResponseXml>
+      <SchemaMode>1</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>mysteryCommit</EgmRequest>
+      <HostResponse>mysteryCommitAck</HostResponse>
+      <Namespace>g2sMP</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2sMP:mysteryCommitAck g2sMP:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>1</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_MPX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_MPX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_MPX003</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_MPX004</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_MPX005</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_MPE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE002</Name>
+      <Description>Device Not Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE004</Name>
+      <Description>Device Not Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE009</Name>
+      <Description>Lock Requested by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE010</Name>
+      <Description>Lock Not Requested by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE100</Name>
+      <Description>Mystery Jackpot Money Wagered</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE101</Name>
+      <Description>Game-Delay Period Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE102</Name>
+      <Description>Game-Delay Period Ended</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE103</Name>
+      <Description>Mystery Jackpot Award Pending</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE104</Name>
+      <Description>Mystery Jackpot Awarded</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE105</Name>
+      <Description>Mystery Jackpot Award Failed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE107</Name>
+      <Description>Mystery Jackpot Award Acknowledged</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE108</Name>
+      <Description>Host Communications Lost</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_MPE109</Name>
+      <Description>Host Communications Restored</Description>
+    </EventCode>
+  </EventCodes>
+  <Heartbeat>
+    <HeartbeatXml>&lt;g2sMP:getMysteryStatus/&gt;</HeartbeatXml>
+  </Heartbeat>
+</HostSimClass>

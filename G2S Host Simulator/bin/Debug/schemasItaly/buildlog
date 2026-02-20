@@ -1,0 +1,133 @@
+Microsoft (R) Xml Schemas/DataTypes support utility
+[Microsoft (R) .NET Framework, Version 2.0.50727.3038]
+Copyright (C) Microsoft Corporation. All rights reserved.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:acceptedCoin' has already been declared. Line 83, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:acceptedCoinAck' has already been declared. Line 96, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:getCoinsAcceptedStatus' has already been declared. Line 109, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:coinsAcceptedStatus' has already been declared. Line 122, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:getCoinsAccepted' has already been declared. Line 135, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:coinsAcceptedLog' has already been declared. Line 148, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:coinsAcceptedList' has already been declared. Line 161, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:redeemNote' has already been declared. Line 324, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:authorizeNote' has already been declared. Line 337, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:commitNote' has already been declared. Line 350, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:commitNoteAck' has already been declared. Line 363, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:setOperatingHours' has already been declared. Line 654, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:operatingHoursList' has already been declared. Line 670, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:operatingHours' has already been declared. Line 686, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:getOperatingHours' has already been declared. Line 699, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:getCashableCreditMeterAmt' has already been declared. Line 712, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:cashableCreditMeterAmt' has already been declared. Line 725, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:initiateCashoutRequest' has already been declared. Line 738, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:cashoutRequestPending' has already been declared. Line 751, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:commitCashoutRequest' has already been declared. Line 764, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:commitCashoutRequestAck' has already been declared. Line 777, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:getHostCashoutLogStatus' has already been declared. Line 790, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:hostCashoutLogStatus' has already been declared. Line 803, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:getHostCashoutLog' has already been declared. Line 816, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:hostCashoutLogList' has already been declared. Line 829, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:hostCashoutLog' has already been declared. Line 842, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:masterReset' has already been declared. Line 855, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:masterResetStatusAck' has already been declared. Line 869, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:authorizeMasterReset' has already been declared. Line 883, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:masterResetStatus' has already been declared. Line 897, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:centralOutcome' has already been declared. Line 990, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:outcomeExtn' has already been declared. Line 1013, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:getGameState' has already been declared. Line 1050, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:gameState' has already been declared. Line 1063, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:cancelPackage' has already been declared. Line 1125, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:pausePackage' has already been declared. Line 1138, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:resumePackage' has already been declared. Line 1151, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:rawData' has already been declared. Line 1165, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:specialFunctionStatus' has already been declared. Line 1236, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:specialFunctionResult' has already been declared. Line 1249, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:specialFunctionResultAck' has already been declared. Line 1262, position 3.
+Schema validation warning: The global element 'http://www.gtech.com/gtk/g2sExtensions:centralSourceRef' has already been declared. Line 1274, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_disablingEventDetails' has already been declared. Line 10, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_acceptedCoin' has already been declared. Line 17, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_coinsAcceptedLog' has already been declared. Line 27, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_hostAuthorizeInfo' has already been declared. Line 219, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_redeemNote' has already been declared. Line 226, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_hostAuthorization' has already been declared. Line 236, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_redeemInfo' has already been declared. Line 244, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_noteInfo' has already been declared. Line 253, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_notesAcceptedLogExtension' has already been declared. Line 261, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_operatingHours' has already been declared. Line 442, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_getOperatingHours' has already been declared. Line 451, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_creditMeterAmt' has already been declared. Line 458, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_cashableAmt' has already been declared. Line 465, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_initiateCashoutRequest' has already been declared. Line 472, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_cashoutParameters' has already been declared. Line 481, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_commitCashoutRequest' has already been declared. Line 489, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_cashoutInfo' has already been declared. Line 497, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_stateInformation' has already been declared. Line 914, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_gamePlayInformation' has already been declared. Line 928, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_egmWagerInformation' has already been declared. Line 935, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_hostWagerInformation' has already been declared. Line 950, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_outcomeParameters' has already been declared. Line 965, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_packageInfo' has already been declared. Line 1078, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_packageTransferStatusExtn' has already been declared. Line 1083, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_specialFunctionStatus' has already been declared. Line 1198, position 3.
+Schema validation warning: The attributeGroup 'http://www.gtech.com/gtk/g2sExtensions:p_specialFunctionResultAck' has already been declared. Line 1204, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_acceptedCoinType' has already been declared. Line 39, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_acceptedCoinAckType' has already been declared. Line 49, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_coinsAcceptedLogList' has already been declared. Line 59, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_coinsAcceptedLogItem' has already been declared. Line 71, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_hostNoteActions' has already been declared. Line 175, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_hostNoteExceptions' has already been declared. Line 184, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_egmNoteActions' has already been declared. Line 190, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_egmNoteExceptions' has already been declared. Line 200, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_noteStates' has already been declared. Line 206, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_noteInfoType' has already been declared. Line 272, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_redeemNoteType' has already been declared. Line 282, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_authorizeNoteType' has already been declared. Line 292, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_commitNoteType' has already been declared. Line 302, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_commitNoteAckType' has already been declared. Line 312, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_masterResetStates' has already been declared. Line 378, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_weekday' has already been declared. Line 388, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_cashoutMethods' has already been declared. Line 403, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_egmCashoutException' has already been declared. Line 414, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_cashoutRequestStates' has already been declared. Line 421, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_operatingHoursState' has already been declared. Line 431, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_operatingHours' has already been declared. Line 509, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_getOperatingHours' has already been declared. Line 516, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_creditMeterAmt' has already been declared. Line 527, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_initiateCashoutRequest' has already been declared. Line 538, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_cashoutRequestPending' has already been declared. Line 549, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_commitCashoutRequest' has already been declared. Line 560, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_commitCashoutRequestAck' has already been declared. Line 572, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_hostCashoutLogList' has already been declared. Line 583, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_hostCashoutLogItem' has already been declared. Line 596, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_logCabinetRecord' has already been declared. Line 607, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_masterReset' has already been declared. Line 625, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_masterResetStatus' has already been declared. Line 639, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_centralOutcome' has already been declared. Line 978, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_outcomeExtn' has already been declared. Line 1002, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_getGameState' has already been declared. Line 1026, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_gameState' has already been declared. Line 1037, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_cancelPackage' has already been declared. Line 1089, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_pausePackage' has already been declared. Line 1101, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_resumePackage' has already been declared. Line 1113, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_functionStates' has already been declared. Line 1179, position 3.
+Schema validation warning: The simpleType 'http://www.gtech.com/gtk/g2sExtensions:t_fragmentIndex' has already been declared. Line 1189, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_specialFunctionStatus' has already been declared. Line 1209, position 3.
+Schema validation warning: The complexType 'http://www.gtech.com/gtk/g2sExtensions:c_specialFunctionResult' has already been declared. Line 1219, position 3.
+Schema validation warning: Wildcard '##other' allows element 'http://g2s.igt.com/pkr/v1.0.0:pkrInitialHand', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 68, position 7.
+Schema validation warning: Wildcard '##other' allows element 'http://g2s.igt.com/smartCard/v1.0.0:smartCard', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 82, position 5.
+Schema validation warning: Wildcard '##other' allows element 'http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sExtHCI:hostContentInstructionAck', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 757, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://g2s.igt.com/pkr/v1.0.0:pkrInitialHand', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 68, position 7.
+Schema validation warning: Multiple definition of element 'http://www.gtech.com/gtk/g2sExtensions:masterResetStatus' causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 421, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://g2s.igt.com/go/v1.0.0:outcomeLogStatus', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 596, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext2:supportedProtocolList', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 1322, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://www.gtech.com/gtk/g2sExtensions:acceptedCoin', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 155, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://www.gtech.com/gtk/g2sExtensions:authorizeNote', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 268, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://www.gamingstandards.com/g2s/schemas/v1.0.3/bonus/GtkBL:setBonusValue', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 542, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sMI:getValidationDevices', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 689, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://www.gtech.com/gtk/g2sExtensions:specialFunctionResultAck', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 878, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://www.gtech.com/gtk/g2sExtensions:getGameState', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 482, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://www.gamingStandards.com/g2s/schemas/v1.0.3/GtkMR:masterResetStatus', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 602, position 8.
+Schema validation warning: Wildcard '##other' allows element 'http://www.gtech.com/gtk/g2sExtensions:gameChangeLog', and causes the content model to become ambiguous. A content model must be formed such that during validation of an element information item sequence, the particle contained directly, indirectly or implicitly therein with which to attempt to validate each item in the sequence in turn can be uniquely determined without examining the content or attributes of that item, and without any information about the items in the remainder of the sequence. Line 657, position 8.
+
+Warning: Schema could not be validated. Class generation may fail or may produce incorrect results.
+
+Writing file 'C:\Users\higgink\Documents\NSA\docs\Italy\8-14-14\G2S Modifications for Spielo\igtSchema\g2sMessage.cs'.

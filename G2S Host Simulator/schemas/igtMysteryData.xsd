@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtMys="http://www.igt.com/pkg/mystery/v1.0/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:igtSh="http://www.igt.com/pkg/shared/v1.0/" xmlns:pkg="http://www.gamingstandards.com/pkg/schemas/v1.0/" targetNamespace="http://www.igt.com/pkg/mystery/v1.0/" elementFormDefault="qualified" attributeFormDefault="qualified" version="0.1">
+	<xs:import namespace="http://www.gamingstandards.com/pkg/schemas/v1.0/" schemaLocation="pkgIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.igt.com/pkg/shared/v1.0/" schemaLocation="igtIncludeGlobal.xsd"/>
+	<!--Simple Types-->
+	<xs:simpleType name="t_mysteryBoolean">
+		<xs:annotation>
+			<xs:documentation>Tri-State Boolean.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_true"/>
+			<xs:enumeration value="IGT_false"/>
+			<xs:enumeration value="IGT_unknown"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_mysteryContribPct">
+		<xs:annotation>
+			<xs:documentation>mystery contribution percentage</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="-1"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_resetAmount">
+		<xs:annotation>
+			<xs:documentation>reset amount simple type</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="-1"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Attribute Groups-->
+	<xs:attributeGroup name="p_mysteryData">
+		<xs:annotation>
+			<xs:documentation>Mystery paytable data attribute group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="isMystery" type="igtMys:t_mysteryBoolean" use="optional" default="IGT_unknown"/>
+		<xs:attribute name="mstGroupThemeId" type="pkg:t_uniqueIdentifier64" use="optional" default="G2S_none"/>
+		<xs:attribute name="mstGroupThemeName" type="igtSh:t_egmMessage" use="optional" default=""/>
+		<xs:attribute name="mstTotalContribPct" type="igtMys:t_mysteryContribPct" use="optional" default="-1"/>
+		<xs:attribute name="mstDenomLimit" type="igtSh:t_denomId" use="optional" default="0"/>
+		<xs:attribute name="mstResetAmount" type="igtMys:t_resetAmount" use="optional" default="-1"/>
+	</xs:attributeGroup>
+</xs:schema>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp2 (http://www.altova.com) by Justin White (SPIELO / GTECH) -->
+<xs:schema xmlns:g2sMD1="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sMD1" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sMD1" elementFormDefault="qualified" attributeFormDefault="qualified" version="2012-4-5 v1.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:attributeGroup name="p_mediaDisplayProfileMD1">
+		<xs:attribute name="mediaDisplayVisibilityGroup" type="xs:string" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_loadContentMD1">
+		<xs:attribute name="mdiConnectionRequiredForShow" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="mdiReconnectTimer" type="g2s:t_milliseconds" use="optional" default="30000"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_showMediaDisplayMD1">
+		<xs:attribute name="includeVisibilityGroup" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_hideMediaDisplayMD1">
+		<xs:attribute name="includeVisibilityGroup" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+</xs:schema>

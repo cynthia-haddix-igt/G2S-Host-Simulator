@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (private) -->
+<xs:schema xmlns:g2sA="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtA" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtA" elementFormDefault="qualified" attributeFormDefault="qualified" version="2010-09-13 v1.0.4">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!--Attribute Groups.-->
+	<xs:attributeGroup name="p_cabinetStatusExtA">
+		<xs:annotation>
+			<xs:documentation>Reel Tilt Extension in v1.0.4.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="faultsSupported" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="generalFault" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="reelTilt" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="reelsTilted" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="32"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="videoDisplayFault" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="nvStorageFault" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="generalMemoryFault" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_cabinetProfileExtA">
+		<xs:annotation>
+			<xs:documentation>Configuration Mode Extensions in v1.0.4.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="configDelayPeriod" type="g2s:t_milliseconds" use="optional" default="240000"/>
+		<xs:attribute name="enhancedConfigMode" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--End of Extension-->
+</xs:schema>

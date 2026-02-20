@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project>
+	<Folder FolderName="DTD/Schemas" ExtStr="dtd;dcd;xdr;biz;xsd">
+		<File FilePath="igtIncludeGlobal.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtIncludeGlobal2.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtManifestFeatureIdExt1.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtMysteryData.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtPccProgressives.xsd" HomeFolder="Yes"/>
+		<File FilePath="pkgIncludeGlobal.xsd" HomeFolder="Yes"/>
+		<File FilePath="pkgManifest.xsd" HomeFolder="Yes"/>
+		<File FilePath="pkgManifestExtPkg1.xsd" HomeFolder="Yes"/>
+		<File FilePath="pkgManifestExtPkg2.xsd" HomeFolder="Yes"/>
+	</Folder>
+</Project>

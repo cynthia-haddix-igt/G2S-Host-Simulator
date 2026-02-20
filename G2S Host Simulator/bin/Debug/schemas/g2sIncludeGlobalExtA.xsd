@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<xs:schema xmlns:g2sA="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtA" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtA" elementFormDefault="qualified" attributeFormDefault="qualified" version="2011-06-21 v2.1.0">
+	<!--Simple Data Types.-->
+	<xs:simpleType name="t_g2sBoolean">
+		<xs:annotation>
+			<xs:documentation>G2S Tri-State Boolean.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_true"/>
+			<xs:enumeration value="G2S_false"/>
+			<xs:enumeration value="G2S_unknown"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--End of Extension.-->
+</xs:schema>

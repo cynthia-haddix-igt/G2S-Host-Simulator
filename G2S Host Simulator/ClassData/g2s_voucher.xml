@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>voucher</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sVoucher.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getVoucherLog</HostRequest>
+      <EgmResponse>voucherLogList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getVoucherLogStatus</HostRequest>
+      <EgmResponse>voucherLogStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getVoucherProfile</HostRequest>
+      <EgmResponse>voucherProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getVoucherStatus</HostRequest>
+      <EgmResponse>voucherStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setVoucherLockOut</HostRequest>
+      <EgmResponse>voucherStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setVoucherState</HostRequest>
+      <EgmResponse>voucherStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>commitVoucher</EgmRequest>
+      <HostResponse>commitVoucherAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:commitVoucherAck g2s:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>getValidationData</EgmRequest>
+      <HostResponse>validationData</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:validationData g2s:validationListId="1000" g2s:deleteCurrent="false"&gt;&lt;g2s:validationIdItem g2s:validationId="autofill" g2s:validationSeed="0" /&gt;&lt;/g2s:validationData&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>issueVoucher</EgmRequest>
+      <HostResponse>issueVoucherAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:issueVoucherAck g2s:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>redeemVoucher</EgmRequest>
+      <HostResponse>authorizeVoucher</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:authorizeVoucher g2s:transactionId="autofill" g2s:validationId="autofill" g2s:voucherAmt="1000000" g2s:creditType="G2S_cashable" g2s:voucherSource="G2S_egmIssued" g2s:largeWin="false" g2s:voucherSequence="0" g2s:expireCredits="false" g2s:expireDateTime="2010-04-30T22:22:33.757-00:00" g2s:hostAction="G2S_egmAction" g2s:hostException="0" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_VCX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_VCX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_VCX003</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_VCE001</Name>
+      <Description>Vouchers Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE002</Name>
+      <Description>Vouchers Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE003</Name>
+      <Description>Vouchers Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE004</Name>
+      <Description>Vouchers Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE005</Name>
+      <Description>Voucher Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE006</Name>
+      <Description>Voucher Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE009</Name>
+      <Description>EGM Locked by Voucher Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE010</Name>
+      <Description>EGM Unlocked by Voucher Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE101</Name>
+      <Description>Validation ID Data Expired</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE102</Name>
+      <Description>Validation ID Data Updated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE103</Name>
+      <Description>Voucher Issued</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE105</Name>
+      <Description>Voucher Issue Command Acknowledged</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE106</Name>
+      <Description>Voucher Redemption Requested</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE107</Name>
+      <Description>Voucher Authorized</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE108</Name>
+      <Description>Voucher Redeemed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE109</Name>
+      <Description>Voucher Rejected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE111</Name>
+      <Description>Voucher Commit Command Acknowledged</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE112</Name>
+      <Description>Validation System Offline</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_VCE113</Name>
+      <Description>Validation System Not Offline</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>coinAcceptor</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sCoinAcceptor.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>gtk</Prefix>
+      <Declaration>http://www.gtech.com/gtk/g2sExtensions</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getCoinAcceptorProfile</HostRequest>
+      <EgmResponse>coinAcceptorProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getCoinAcceptorStatus</HostRequest>
+      <EgmResponse>coinAcceptorStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getCoinsAccepted</HostRequest>
+      <EgmResponse>coinsAcceptedList</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getCoinsAcceptedStatus</HostRequest>
+      <EgmResponse>coinsAcceptedStatus</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setCoinAcceptorState</HostRequest>
+      <EgmResponse>coinAcceptorStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>acceptedCoin</EgmRequest>
+      <HostResponse>acceptedCoinAck</HostResponse>
+      <Namespace>gtk</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;gtk:acceptedCoinAck g2s:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>2</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes />
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_CAE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE002</Name>
+      <Description>Device Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE004</Name>
+      <Description>Device Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE099</Name>
+      <Description>Device Faults Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE101</Name>
+      <Description>Acceptor Jammed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE102</Name>
+      <Description>Acceptor Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE103</Name>
+      <Description>Diverter Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE104</Name>
+      <Description>Coin Acceptor Lockout Malfunction</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE105</Name>
+      <Description>Inappropriate Coin Not Returned</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE106</Name>
+      <Description>Coin In Limit Reached</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE107</Name>
+      <Description>Drop Door Opened</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE108</Name>
+      <Description>Drop Door Closed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE109</Name>
+      <Description>Coins Accepted</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE110</Name>
+      <Description>Power Off – Drop Door Opened</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE901</Name>
+      <Description>Device Disconnected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE902</Name>
+      <Description>Device Connected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE903</Name>
+      <Description>Device Firmware Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE904</Name>
+      <Description>Device Mechanical Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE905</Name>
+      <Description>Device Optical Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE906</Name>
+      <Description>Device Component Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE907</Name>
+      <Description>Device Non-Volatile Memory Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CAE908</Name>
+      <Description>Illegal Activity Detected</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

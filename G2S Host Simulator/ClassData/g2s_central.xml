@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>central</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sCentral.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+    <HostOwnedDevice>false</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sTAX</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sTAX</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>gtk</Prefix>
+      <Declaration>http://www.gtech.com/gtk/g2sExtensions</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>gtkcl1</Prefix>
+      <Declaration>http://www.gtech.com/gtk/CentralExtv1.0</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getCentralLog</HostRequest>
+      <EgmResponse>centralLogList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getCentralLogStatus</HostRequest>
+      <EgmResponse>centralLogStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getCentralProfile</HostRequest>
+      <EgmResponse>centralProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getCentralStatus</HostRequest>
+      <EgmResponse>centralStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getGameState</HostRequest>
+      <EgmResponse>gameState</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setCentralState</HostRequest>
+      <EgmResponse>centralStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>commitOutcome</EgmRequest>
+      <HostResponse>commitOutcomeAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:commitOutcomeAck g2s:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>getCentralOutcome</EgmRequest>
+      <HostResponse>centralOutcome</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:centralOutcome g2s:transactionId="autofill"&gt;&lt;g2s:outcome g2s:outcomeId="1" g2s:gameSetId="0" g2s:subSetId="0" g2s:outcomeReference="G2S_indirect" /&gt;&lt;/g2s:centralOutcome&gt;</ResponseXml>
+      <SchemaMode>1</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>getCentralOutcome</EgmRequest>
+      <HostResponse>centralOutcome</HostResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;gtk:centralOutcome g2s:transactionId="autofill" xmlns:gtk="http://www.gtech.com/gtk/g2sExtensions"&gt;&lt;gtk:outcomeExtn g2s:outcomeId="1" g2s:gameSetId="0" g2s:subSetId="0" g2s:outcomeReference="G2S_indirect" gtk:hostCashableAmt="0" /&gt;&lt;/gtk:centralOutcome&gt;</ResponseXml>
+      <SchemaMode>2</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_CLX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CLX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_CLE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CLE002</Name>
+      <Description>Device Not Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CLE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CLE004</Name>
+      <Description>Device Not Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CLE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CLE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CLE101</Name>
+      <Description>Central Device Outcome Requested</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CLE102</Name>
+      <Description>Central Device Outcome Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CLE103</Name>
+      <Description>Central Device Outcome Received</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CLE104</Name>
+      <Description>Central Device Outcome Committed</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

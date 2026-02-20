@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtPset="http://www.igt.com/pkg/prodset/v1.0/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:pkg="http://www.gamingstandards.com/pkg/schemas/v1.0/" targetNamespace="http://www.igt.com/pkg/prodset/v1.0/" elementFormDefault="qualified" attributeFormDefault="qualified" version="0.1">
+	<xs:import namespace="http://www.gamingstandards.com/pkg/schemas/v1.0/" schemaLocation="pkgIncludeGlobal.xsd"/>
+	<xs:complexType name="c_setGraphicElement">
+		<xs:complexContent>
+			<xs:extension base="pkg:c_graphicElement"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_localization">
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="igtPset:setGraphicElement" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="localeCode" type="pkg:t_localeCode" use="required"/>
+				<xs:attribute name="setName" type="pkg:t_description" use="required"/>
+				<xs:attribute name="shortDesc" type="pkg:t_shortDesc" use="required"/>
+				<xs:attribute name="longDesc" type="pkg:t_longDesc"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_productItem">
+		<xs:attribute name="productId" type="pkg:t_uniqueIdentifier64" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_productSet">
+		<xs:sequence>
+			<xs:element ref="igtPset:productItem" maxOccurs="unbounded"/>
+			<xs:element ref="igtPset:localization" maxOccurs="unbounded"/>
+			<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="setId" type="pkg:t_uniqueIdentifier64" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_productSetList">
+		<xs:sequence>
+			<xs:element ref="igtPset:productSet" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="productSetList">
+		<xs:annotation>
+			<xs:documentation>Comment describing your root element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPset:c_productSetList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="productItem">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPset:c_productItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="productSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPset:c_productSet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="localization" type="igtPset:c_localization"/>
+	<xs:element name="setGraphicElement">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPset:c_setGraphicElement">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

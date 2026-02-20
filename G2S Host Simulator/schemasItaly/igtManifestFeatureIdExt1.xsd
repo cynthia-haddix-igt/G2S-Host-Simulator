@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2016 rel. 2 sp1 (x64) (http://www.altova.com) by International Game Technology (International Game Technology) -->
+<xs:schema xmlns:igtFId="http://gsa.igt.com/manifest/featureId" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://gsa.igt.com/manifest/featureId" elementFormDefault="qualified" attributeFormDefault="qualified" version="0.1">
+	<xs:attributeGroup name="p_featureId">
+		<xs:annotation>
+			<xs:documentation>License featureId attribute group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="featureId" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="64"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+</xs:schema>

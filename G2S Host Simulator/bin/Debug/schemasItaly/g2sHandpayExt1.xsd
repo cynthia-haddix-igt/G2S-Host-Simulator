@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp1 (http://www.altova.com) by Ethan Tower (private) -->
+<xs:schema xmlns:g2s1="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" elementFormDefault="qualified" attributeFormDefault="qualified" version="2009-02-11 v2.0.1 d2">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:simpleType name="t_localKeyOffsBase">
+		<xs:annotation>
+			<xs:documentation>Local Key Off Types - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_anyKeyOff"/>
+			<xs:enumeration value="G2S_handpayOnly"/>
+			<xs:enumeration value="G2S_noKeyOff"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_localKeyOffs">
+		<xs:annotation>
+			<xs:documentation>Local Key Off Types - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="g2s1:t_localKeyOffsBase g2s:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:attributeGroup name="p_handpayProfileExt1">
+		<xs:annotation>
+			<xs:documentation>Handpay Profile Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="localKeyOff" type="g2s1:t_localKeyOffs" use="optional" default="G2S_anyKeyOff"/>
+	</xs:attributeGroup>
+</xs:schema>

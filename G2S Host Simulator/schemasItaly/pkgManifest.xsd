@@ -1,0 +1,1701 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2016 rel. 2 sp1 (x64) (http://www.altova.com) by International Game Technology (International Game Technology) -->
+<xs:schema xmlns:pkg="http://www.gamingstandards.com/pkg/schemas/v1.0/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:pkg1="http://www.gamingstandards.com/pkg/schemas/v1.0/pkg1" xmlns:pkg2="http://www.gamingstandards.com/pkg/schemas/v1.0/pkg2" xmlns:igtMys="http://www.igt.com/pkg/mystery/v1.0/" xmlns:igtFId="http://gsa.igt.com/manifest/featureId" xmlns:igtPset="http://www.igt.com/pkg/prodset/v1.0/" xmlns:igtCh="http://www.igt.com/pkg/chooser/v1.0/" xmlns:igtPcc="http://www.igt.com/pkg/pcc/v1.0/" xmlns:igtSCW="http://www.gamingstandards.com/pkg/schemas/v1.0/IGT/igtSystemCmdWhen" targetNamespace="http://www.gamingstandards.com/pkg/schemas/v1.0/" elementFormDefault="qualified" attributeFormDefault="qualified" version="2015-06-06 v1.1">
+	<xs:include schemaLocation="pkgIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/pkg/schemas/v1.0/pkg1" schemaLocation="pkgManifestExtPkg1.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/pkg/schemas/v1.0/pkg2" schemaLocation="pkgManifestExtPkg2.xsd"/>
+	<xs:import namespace="http://www.igt.com/pkg/mystery/v1.0/" schemaLocation="igtMysteryData.xsd"/>
+	<xs:import namespace="http://gsa.igt.com/manifest/featureId" schemaLocation="igtManifestFeatureIdExt1.xsd"/>
+	<xs:import namespace="http://www.igt.com/pkg/prodset/v1.0/" schemaLocation="igtProductSet.xsd"/>
+	<xs:import namespace="http://www.igt.com/pkg/chooser/v1.0/" schemaLocation="igtChooserData.xsd"/>
+	<xs:import namespace="http://www.igt.com/pkg/pcc/v1.0/" schemaLocation="igtPccProgressives.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/pkg/schemas/v1.0/IGT/igtSystemCmdWhen" schemaLocation="igtSystemCmdWhenExt.xsd"/>
+	<!--Simple Data Types.-->
+	<xs:simpleType name="t_comparisonTypesBase">
+		<xs:annotation>
+			<xs:documentation>comparisonTypes - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="PKG_eq"/>
+			<xs:enumeration value="PKG_gt"/>
+			<xs:enumeration value="PKG_gte"/>
+			<xs:enumeration value="PKG_lt"/>
+			<xs:enumeration value="PKG_lte"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_comparisonTypes">
+		<xs:annotation>
+			<xs:documentation>comparisonTypes - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_comparisonTypesBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_dateTime">
+		<xs:annotation>
+			<xs:documentation>Date/Time.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:dateTime">
+			<xs:pattern value="\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(([\+\-]\d\d:\d\d)|Z)"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_descriptorText">
+		<xs:annotation>
+			<xs:documentation>descriptorText Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="32"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_documentTypesBase">
+		<xs:annotation>
+			<xs:documentation>graphicTypes - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="PKG_product"/>
+			<xs:enumeration value="PKG_regulatory"/>
+			<xs:enumeration value="PKG_other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_documentTypes">
+		<xs:annotation>
+			<xs:documentation>graphicTypes - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_documentTypesBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_g2sDeviceClassBase">
+		<xs:annotation>
+			<xs:documentation>G2S Device Class Identifier - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_communications"/>
+			<xs:enumeration value="G2S_cabinet"/>
+			<xs:enumeration value="G2S_eventHandler"/>
+			<xs:enumeration value="G2S_meters"/>
+			<xs:enumeration value="G2S_gamePlay"/>
+			<xs:enumeration value="G2S_deviceConfig"/>
+			<xs:enumeration value="G2S_commConfig"/>
+			<xs:enumeration value="G2S_optionConfig"/>
+			<xs:enumeration value="G2S_download"/>
+			<xs:enumeration value="G2S_handpay"/>
+			<xs:enumeration value="G2S_coinAcceptor"/>
+			<xs:enumeration value="G2S_noteAcceptor"/>
+			<xs:enumeration value="G2S_hopper"/>
+			<xs:enumeration value="G2S_noteDispenser"/>
+			<xs:enumeration value="G2S_printer"/>
+			<xs:enumeration value="G2S_progressive"/>
+			<xs:enumeration value="G2S_idReader"/>
+			<xs:enumeration value="G2S_bonus"/>
+			<xs:enumeration value="G2S_player"/>
+			<xs:enumeration value="G2S_voucher"/>
+			<xs:enumeration value="G2S_wat"/>
+			<xs:enumeration value="G2S_gat"/>
+			<xs:enumeration value="G2S_central"/>
+			<xs:enumeration value="G2S_all"/>
+			<xs:enumeration value="G2S_none"/>
+			<xs:enumeration value="G2S_auditMeters"/>
+			<xs:enumeration value="G2S_dft"/>
+			<xs:enumeration value="G2S_employee"/>
+			<xs:enumeration value="G2S_gameTheme"/>
+			<xs:enumeration value="G2S_hardware"/>
+			<xs:enumeration value="G2S_informedPlayer"/>
+			<xs:enumeration value="G2S_tournament"/>
+			<xs:enumeration value="GTK_cashout"/>
+			<xs:enumeration value="GTK_storage"/>
+			<xs:enumeration value="IGT_mediaDisplay"/>
+			<xs:enumeration value="IGT_smartCard"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_g2sDeviceClass">
+		<xs:annotation>
+			<xs:documentation>G2S Device Class Identifier -  Extensible Union.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_g2sDeviceClassBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_hardwareTypesBase">
+		<xs:annotation>
+			<xs:documentation>Hardware Types - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="G2S_coinAcceptor"/>
+			<xs:enumeration value="G2S_noteAcceptor"/>
+			<xs:enumeration value="G2S_hopper"/>
+			<xs:enumeration value="G2S_noteDispenser"/>
+			<xs:enumeration value="G2S_printer"/>
+			<xs:enumeration value="G2S_idReader"/>
+			<xs:enumeration value="G2S_monitor"/>
+			<xs:enumeration value="G2S_touchscreen"/>
+			<xs:enumeration value="G2S_buttonPanel"/>
+			<xs:enumeration value="G2S_topLight"/>
+			<xs:enumeration value="G2S_reelMechanism"/>
+			<xs:enumeration value="G2S_camera"/>
+			<xs:enumeration value="G2S_processor"/>
+			<xs:enumeration value="G2S_accentLight"/>
+			<xs:enumeration value="G2S_pointingDevice"/>
+			<xs:enumeration value="G2S_videoAdapter"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_hardwareTypes">
+		<xs:annotation>
+			<xs:documentation>Hardware Types - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_hardwareTypesBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_installSeqId">
+		<xs:annotation>
+			<xs:documentation>installation script sequence ID</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_mainifestVersion">
+		<xs:annotation>
+			<xs:documentation>manifest version simple type</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="10"/>
+			<xs:minLength value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_mfgCode">
+		<xs:annotation>
+			<xs:documentation>GSA-Assigned Manufacturer Code.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Z0-9]{3}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_moduleId">
+		<xs:annotation>
+			<xs:documentation>moduleId Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_moduleOperationsBase">
+		<xs:annotation>
+			<xs:documentation>moduleOperations - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="PKG_install"/>
+			<xs:enumeration value="PKG_uninstall"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_moduleOperations">
+		<xs:annotation>
+			<xs:documentation>moduleOperations - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_moduleOperationsBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_operatorTypesBase">
+		<xs:annotation>
+			<xs:documentation>operatorTypes - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="PKG_and"/>
+			<xs:enumeration value="PKG_or"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_operatorTypes">
+		<xs:annotation>
+			<xs:documentation>operatorTypes - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_operatorTypesBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_optionGroupIdBase">
+		<xs:annotation>
+			<xs:documentation>Option Group Identifier - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_all"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_optionGroupId">
+		<xs:annotation>
+			<xs:documentation>Option Group Identifier - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_optionGroupIdBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_optionIdBase">
+		<xs:annotation>
+			<xs:documentation>Option Identifier - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_all"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_optionId">
+		<xs:annotation>
+			<xs:documentation>Option Identifier - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_optionIdBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_packageFormatsBase">
+		<xs:annotation>
+			<xs:documentation>packageFormats - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="PKG_other"/>
+			<xs:enumeration value="PKG_binary"/>
+			<xs:enumeration value="PKG_tar"/>
+			<xs:enumeration value="PKG_zip"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_packageFormats">
+		<xs:annotation>
+			<xs:documentation>packageFormats - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_packageFormatsBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_packageId">
+		<xs:annotation>
+			<xs:documentation>packageId Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_packageOperationsBase">
+		<xs:annotation>
+			<xs:documentation>packageOperations - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="PKG_install"/>
+			<xs:enumeration value="PKG_uninstall"/>
+			<xs:enumeration value="PKG_exec"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_packageOperations">
+		<xs:annotation>
+			<xs:documentation>packageOperations - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_packageOperationsBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_paramId">
+		<xs:annotation>
+			<xs:documentation>Option Parameter Identifier.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_paytableId">
+		<xs:annotation>
+			<xs:documentation>Paytable Identifier.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier32"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_propNamesMonitor">
+		<xs:annotation>
+			<xs:documentation>Property Names - Monitors.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="G2S_3dCapability"/>
+			<xs:enumeration value="G2S_monitorResolution"/>
+			<xs:enumeration value="G2S_orientation"/>
+			<xs:enumeration value="G2S_physicalHeight"/>
+			<xs:enumeration value="G2S_physicalWidth"/>
+			<xs:enumeration value="G2S_screenDescription"/>
+			<xs:enumeration value="G2S_screenType"/>
+			<xs:enumeration value="G2S_touchScreenCapable"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_propNamesVideoAdapter">
+		<xs:annotation>
+			<xs:documentation>Property Names - Video Adapters.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_extensibleList">
+			<xs:enumeration value="G2S_sharedVideoMemory"/>
+			<xs:enumeration value="G2S_minVideoMemory"/>
+			<xs:enumeration value="G2S_maxVideoMemory"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_propNames">
+		<xs:annotation>
+			<xs:documentation>Property names - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_propNamesMonitor pkg:t_propNamesVideoAdapter pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_productTypesBase">
+		<xs:annotation>
+			<xs:documentation>product types base enumerations</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_game"/>
+			<xs:enumeration value="G2S_OS"/>
+			<xs:enumeration value="G2S_hardware"/>
+			<xs:enumeration value="G2S_other"/>
+			<xs:enumeration value="S2S_application"/>
+			<xs:enumeration value="S2S_OS"/>
+			<xs:enumeration value="S2S_hardware"/>
+			<xs:enumeration value="S2s_other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_productType">
+		<xs:annotation>
+			<xs:documentation>products types - extensible union</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_productTypesBase pkg:t_extensibleList igtCh:t_productTypesChooser"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_quantity">
+		<xs:annotation>
+			<xs:documentation>Quantity.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="-999999999999999"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_storageApplicationsBase">
+		<xs:annotation>
+			<xs:documentation>storageApplications - Base Enumerations. </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="G2S_game"/>
+			<xs:enumeration value="G2S_boot"/>
+			<xs:enumeration value="G2S_configuration"/>
+			<xs:enumeration value="G2S_download"/>
+			<xs:enumeration value="G2S_internal"/>
+			<xs:enumeration value="G2S_os"/>
+			<xs:enumeration value="G2S_other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_storageApplications">
+		<xs:annotation>
+			<xs:documentation>storageApplications - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_storageApplicationsBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_storageTypesBase">
+		<xs:annotation>
+			<xs:documentation>storageTypes - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="GTK_cdrw"/>
+			<xs:enumeration value="GTK_dvdrw"/>
+			<xs:enumeration value="GTK_flash"/>
+			<xs:enumeration value="GTK_hdd"/>
+			<xs:enumeration value="GTK_nvram"/>
+			<xs:enumeration value="GTK_ram"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_storageTypes">
+		<xs:annotation>
+			<xs:documentation>storageTypes - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_storageTypesBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_systemOperationsBase">
+		<xs:annotation>
+			<xs:documentation>systemOperations - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="PKG_disable"/>
+			<xs:enumeration value="PKG_enable"/>
+			<xs:enumeration value="PKG_restart"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_systemOperations">
+		<xs:annotation>
+			<xs:documentation>systemOperations - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_systemOperationsBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<!--Manifest Root Element-->
+	<xs:complexType name="c_manifest">
+		<xs:annotation>
+			<xs:documentation>Package Manifest Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:productList"/>
+					<xs:element ref="pkg:packageList"/>
+					<xs:element ref="pkg:installSeqList"/>
+					<xs:element ref="pkg:uninstallSeqList"/>
+					<xs:element ref="igtPset:productSetList" minOccurs="0"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="manifestId" type="pkg:t_uniqueIdentifier64" use="required"/>
+				<xs:attribute name="manifestVersion" type="pkg:t_mainifestVersion" use="required"/>
+				<xs:attribute name="manifestDateTime" type="pkg:t_dateTime" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="manifest">
+		<xs:annotation>
+			<xs:documentation>Package Manifest Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_manifest"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Manifest Sub-Elements.-->
+	<xs:complexType name="c_productLIst">
+		<xs:annotation>
+			<xs:documentation>Product list data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="productList">
+		<xs:annotation>
+			<xs:documentation>Product list element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_productLIst">
+					<xs:sequence>
+						<xs:element ref="pkg:product" maxOccurs="unbounded"/>
+						<xs:element ref="igtPcc:pccDefinitionList" minOccurs="0"/>
+						<xs:element ref="igtPcc:gameSetList" minOccurs="0"/>
+						<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_packageList">
+		<xs:annotation>
+			<xs:documentation>Package list data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="packageList">
+		<xs:annotation>
+			<xs:documentation>Package list element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_packageList">
+					<xs:sequence>
+						<xs:element ref="pkg:package" maxOccurs="unbounded"/>
+						<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_installSeqList">
+		<xs:annotation>
+			<xs:documentation>Install sequence list data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:installSeq" maxOccurs="unbounded"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="installSeqList">
+		<xs:annotation>
+			<xs:documentation>Install sequence list element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_installSeqList"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_uninstallSeqList">
+		<xs:annotation>
+			<xs:documentation>Uninstall sequence list complex type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:uninstallSeq" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="uninstallSeqList">
+		<xs:annotation>
+			<xs:documentation>Uninstall sequence list</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_uninstallSeqList"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Product Sub-Elements.-->
+	<xs:complexType name="c_product">
+		<xs:annotation>
+			<xs:documentation>Product ID data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:requiredPackage" maxOccurs="unbounded"/>
+					<xs:element ref="pkg:productMfg" maxOccurs="unbounded"/>
+					<xs:element ref="pkg:localization" maxOccurs="unbounded"/>
+					<xs:element ref="pkg:gameAttributes" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element ref="igtCh:chooserAttributes" minOccurs="0"/>
+					<xs:any namespace="##other" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="productType" type="pkg:t_productType" use="required"/>
+				<xs:attribute name="productId" type="pkg:t_uniqueIdentifier64" use="required"/>
+				<xs:attribute name="mfgCode" type="pkg:t_mfgCode" use="required"/>
+				<xs:attribute name="releaseNum" type="pkg:t_descriptorText" use="required"/>
+				<xs:attribute name="releaseDateTime" type="pkg:t_dateTime" use="required"/>
+				<xs:attribute name="installSeqId" type="pkg:t_installSeqId" use="required"/>
+				<xs:attribute name="uninstallSeqId" type="pkg:t_installSeqId" use="optional" default="0"/>
+				<xs:attributeGroup ref="igtFId:p_featureId"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="product">
+		<xs:annotation>
+			<xs:documentation>Product ID element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_product"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_requiredPackage">
+		<xs:annotation>
+			<xs:documentation>Required package data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseExtension">
+				<xs:attribute name="packageId" type="pkg:t_packageId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="requiredPackage">
+		<xs:annotation>
+			<xs:documentation>Required package element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_requiredPackage"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_productMfg">
+		<xs:annotation>
+			<xs:documentation>Product manufacturer complex type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseExtension">
+				<xs:attribute name="localeCode" type="pkg:t_localeCode" use="required"/>
+				<xs:attribute name="mfgName" type="pkg:t_descriptorText" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="productMfg">
+		<xs:annotation>
+			<xs:documentation>Product manufacturer Element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_productMfg"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_localization">
+		<xs:annotation>
+			<xs:documentation>Localization data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:graphicElement" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element ref="pkg:documentElement" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="localeCode" type="pkg:t_localeCode" use="required"/>
+				<xs:attribute name="productName" type="pkg:t_description" use="required"/>
+				<xs:attribute name="shortDesc" type="pkg:t_shortDesc" use="required"/>
+				<xs:attribute name="longDesc" type="pkg:t_longDesc" use="optional" default=""/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="localization">
+		<xs:annotation>
+			<xs:documentation>Localization element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_localization"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_documentElement">
+		<xs:annotation>
+			<xs:documentation>Document element data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseExtension">
+				<xs:attribute name="fileName" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="documentTitle" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="documentType" type="pkg:t_documentTypes" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="documentElement">
+		<xs:annotation>
+			<xs:documentation>Document element element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_documentElement"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_gameAttributes">
+		<xs:annotation>
+			<xs:documentation>SDDP import game component attributes type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseExtension">
+				<xs:sequence>
+					<xs:element ref="igtCh:themeCategoryList" minOccurs="0"/>
+					<xs:element ref="igtPcc:supportedPccList" minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="themeId" type="pkg:t_themeId" use="required"/>
+				<xs:attribute name="paytableId" type="pkg:t_paytableId" use="required"/>
+				<xs:attribute name="maxPaybackPct" type="pkg:t_meterValue" use="optional" default="0"/>
+				<xs:attribute name="minPaybackPct" type="pkg:t_meterValue" use="optional" default="0"/>
+				<xs:attributeGroup ref="igtMys:p_mysteryData"/>
+				<xs:attributeGroup ref="igtCh:p_chooserData"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="gameAttributes">
+		<xs:annotation>
+			<xs:documentation>SDDP import game component attributes class.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_gameAttributes"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Package Sub-Elements.-->
+	<xs:complexType name="c_package">
+		<xs:annotation>
+			<xs:documentation>Package data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:packageDependency"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="packageId" type="pkg:t_packageId" use="required"/>
+				<xs:attribute name="moduleId" type="pkg:t_moduleId" use="optional" default="PKG_none"/>
+				<xs:attribute name="releaseNum" type="pkg:t_descriptorText" use="required"/>
+				<xs:attribute name="fileName" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="packageSize" use="optional" default="0">
+					<xs:simpleType>
+						<xs:restriction base="xs:long">
+							<xs:minInclusive value="0"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="package">
+		<xs:annotation>
+			<xs:documentation>Package element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_package"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_packgeDependency">
+		<xs:annotation>
+			<xs:documentation>Package dependency data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:choice maxOccurs="unbounded">
+					<xs:element ref="pkg:moduleDependency"/>
+					<xs:element ref="pkg:hwDependency">
+						<xs:annotation>
+							<xs:documentation>hardware dependency sub-element</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element ref="pkg:storageDependency"/>
+					<xs:element ref="pkg:descriptorDependency"/>
+					<xs:element ref="pkg:optionsDependency">
+						<xs:annotation>
+							<xs:documentation>g2s optionConfig dependency</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element ref="pkg:actionDependency"/>
+					<xs:element ref="pkg:packageDependency"/>
+					<xs:any namespace="##other" processContents="lax"/>
+				</xs:choice>
+				<xs:attribute name="operator" type="pkg:t_operatorTypes" use="optional" default="PKG_and"/>
+				<xs:attribute name="not" type="xs:boolean" use="optional" default="false"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="packageDependency">
+		<xs:annotation>
+			<xs:documentation>Package dependency element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_packgeDependency">
+					<xs:attributeGroup ref="pkg2:p_packageDependencyPkg2"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_moduleDependency">
+		<xs:annotation>
+			<xs:documentation>Module dependency data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:attribute name="moduleIdPattern" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="not" type="xs:boolean" use="optional" default="false"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="moduleDependency">
+		<xs:annotation>
+			<xs:documentation>Module dependency element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_moduleDependency">
+					<xs:attributeGroup ref="pkg2:p_moduleDependencyPkg2"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_hwDependency">
+		<xs:annotation>
+			<xs:documentation>hardware dependency complex data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:hardwareGroup"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="not" type="xs:boolean" use="optional" default="false"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="hwDependency">
+		<xs:annotation>
+			<xs:documentation>hardware dependency element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_hwDependency">
+					<xs:attributeGroup ref="pkg2:p_hwDependencyPkg2"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_storageDependency">
+		<xs:annotation>
+			<xs:documentation>storageDependency Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:attribute name="storageType" type="pkg:t_storageTypes" use="required"/>
+				<xs:attribute name="storageApplication" type="pkg:t_storageApplications" use="optional" default="G2S_other"/>
+				<xs:attribute name="storageQty" type="pkg:t_quantity" use="optional" default="0"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="storageDependency">
+		<xs:annotation>
+			<xs:documentation>storageDependency Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_storageDependency">
+					<xs:attributeGroup ref="pkg2:p_storageDependencyPkg2"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_descriptorDependency">
+		<xs:annotation>
+			<xs:documentation>Descriptor dependency data item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:attribute name="deviceClass" type="pkg:t_g2sDeviceClass" use="required"/>
+				<xs:attribute name="vendorIdPattern" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="productIdPattern" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="releaseNumPattern" use="optional" default=".*">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="vendorNamePattern" use="optional" default=".*">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="productNamePattern" use="optional" default=".*">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="not" type="xs:boolean" use="optional" default="false"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="descriptorDependency">
+		<xs:annotation>
+			<xs:documentation>Descriptor dependency element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_descriptorDependency">
+					<xs:attributeGroup ref="pkg2:p_descriptorDependencyPkg2"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_optionsDependency">
+		<xs:annotation>
+			<xs:documentation>Options dependency data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:optionGroup"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="deviceClass" type="pkg:t_g2sDeviceClass" use="required"/>
+				<xs:attribute name="not" type="xs:boolean" use="optional" default="false"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="optionsDependency">
+		<xs:annotation>
+			<xs:documentation>Options dependency element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_optionsDependency">
+					<xs:attributeGroup ref="pkg2:p_optionsDependencyPkg2"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_actionDependency">
+		<xs:annotation>
+			<xs:documentation>Action dependency data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:attribute name="actionDescription" type="pkg:t_longDesc" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="actionDependency">
+		<xs:annotation>
+			<xs:documentation>Action dependency element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_actionDependency">
+					<xs:attributeGroup ref="pkg2:p_actionDependencyPkg2"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Hardware Dependency Sub-Elements.-->
+	<xs:complexType name="c_hardwareGroup">
+		<xs:annotation>
+			<xs:documentation>hardwareGroup Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:hardwareDevice"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="hardwareType" type="pkg:t_hardwareTypes" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="hardwareGroup">
+		<xs:annotation>
+			<xs:documentation>hardwareGroup Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_hardwareGroup"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_hardwareDevice">
+		<xs:annotation>
+			<xs:documentation>hardWareDevice Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:hardwareProp" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="vendorIdPattern" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="productIdPattern" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="releaseNumPattern" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="vendorNamePattern" use="optional" default=".*">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="productNamePattern" use="optional" default=".*">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="serialNumPattern" use="optional" default=".*">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="hardwareDescPattern" use="optional" default=".*">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:minLength value="1"/>
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="deviceClass" type="pkg:t_g2sDeviceClass" use="optional" default="G2S_none"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="hardwareDevice">
+		<xs:annotation>
+			<xs:documentation>hardwareDevice Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_hardwareDevice"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_hardwareProp">
+		<xs:annotation>
+			<xs:documentation>hardwareProp Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:choice>
+					<xs:element ref="pkg:hwBooleanValue"/>
+					<xs:element ref="pkg:hwStringPattern"/>
+					<xs:element ref="pkg:hwIntegerValue"/>
+					<xs:element ref="pkg:hwDecimalValue"/>
+					<xs:any namespace="##other" processContents="lax"/>
+				</xs:choice>
+				<xs:attribute name="propName" type="pkg:t_propNames" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="hardwareProp">
+		<xs:annotation>
+			<xs:documentation>hardwareProp Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_hardwareProp"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="hwBooleanValue" default="false">
+		<xs:annotation>
+			<xs:documentation>booleanValue Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:boolean"/>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="hwStringPattern">
+		<xs:annotation>
+			<xs:documentation>stringValue Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:minLength value="1"/>
+				<xs:maxLength value="256"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:complexType name="c_hwIntegerValue">
+		<xs:annotation>
+			<xs:documentation>Hardware integer Value Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:long">
+				<xs:attribute name="comparison" type="pkg:t_comparisonTypes" use="optional" default="PKG_eq"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:element name="hwIntegerValue" default="0">
+		<xs:annotation>
+			<xs:documentation>integerValue Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_hwIntegerValue"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_hwDecimalValue">
+		<xs:annotation>
+			<xs:documentation>Hardware decimal Value Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:decimal">
+				<xs:attribute name="comparison" type="pkg:t_comparisonTypes" use="optional" default="PKG_eq"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:element name="hwDecimalValue" default="0">
+		<xs:annotation>
+			<xs:documentation>decimalValue Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_hwDecimalValue"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Options Dependency Sub-Elements.-->
+	<xs:complexType name="c_optionGroup">
+		<xs:annotation>
+			<xs:documentation>Option Group Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:optionItem"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="optionGroupId" type="pkg:t_optionGroupId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="optionGroup">
+		<xs:annotation>
+			<xs:documentation>Option Group Element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_optionGroup"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_optionItem">
+		<xs:annotation>
+			<xs:documentation>Option Item Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:optionCurrentValues"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="optionId" type="pkg:t_optionId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="optionItem">
+		<xs:annotation>
+			<xs:documentation>Option Item Element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_optionItem"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_optionCurrentValues">
+		<xs:annotation>
+			<xs:documentation>Current Option Value Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:choice maxOccurs="unbounded">
+					<xs:element ref="pkg:integerValue"/>
+					<xs:element ref="pkg:decimalValue"/>
+					<xs:element ref="pkg:stringPattern"/>
+					<xs:element ref="pkg:booleanValue"/>
+					<xs:element ref="pkg:complexValue"/>
+					<xs:any namespace="##other" processContents="lax"/>
+				</xs:choice>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="optionCurrentValues">
+		<xs:annotation>
+			<xs:documentation>Current Option Value List.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_optionCurrentValues"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_integerValue">
+		<xs:annotation>
+			<xs:documentation>Integer Value Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:long">
+				<xs:attribute name="paramId" type="pkg:t_paramId" use="required"/>
+				<xs:attribute name="comparison" type="pkg:t_comparisonTypes" use="optional" default="PKG_eq"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:element name="integerValue" default="0">
+		<xs:annotation>
+			<xs:documentation>Integer Value Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_integerValue">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_decimalValue">
+		<xs:annotation>
+			<xs:documentation>Decimal Value Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:decimal">
+				<xs:attribute name="paramId" type="pkg:t_paramId" use="required"/>
+				<xs:attribute name="comparison" type="pkg:t_comparisonTypes" use="optional" default="PKG_eq"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:element name="decimalValue" default="0">
+		<xs:annotation>
+			<xs:documentation>Decimal Value Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_decimalValue">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_stringPattern">
+		<xs:annotation>
+			<xs:documentation>String Pattern Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="paramId" type="pkg:t_paramId" use="required"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:element name="stringPattern">
+		<xs:annotation>
+			<xs:documentation>String Pattern Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_stringPattern">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_booleanValue">
+		<xs:annotation>
+			<xs:documentation>Boolean Value Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:boolean">
+				<xs:attribute name="paramId" type="pkg:t_paramId" use="required"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:element name="booleanValue" default="false">
+		<xs:annotation>
+			<xs:documentation>Boolean Value Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_booleanValue">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_complexValue">
+		<xs:annotation>
+			<xs:documentation>Complex Value Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:choice maxOccurs="unbounded">
+					<xs:element ref="pkg:integerValue"/>
+					<xs:element ref="pkg:decimalValue"/>
+					<xs:element ref="pkg:stringPattern"/>
+					<xs:element ref="pkg:booleanValue"/>
+					<xs:element ref="pkg:complexValue"/>
+					<xs:any namespace="##other" processContents="lax"/>
+				</xs:choice>
+				<xs:attribute name="paramId" type="pkg:t_paramId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="complexValue">
+		<xs:annotation>
+			<xs:documentation>Complex Value Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_complexValue"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Install & Uninstall Sequence Sub-Elements.-->
+	<xs:complexType name="c_installSeq">
+		<xs:annotation>
+			<xs:documentation>Install sequence data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:installSeqStep" maxOccurs="unbounded"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="installSeqId" type="pkg:t_installSeqId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="installSeq">
+		<xs:annotation>
+			<xs:documentation>Install sequence element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_installSeq"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_installSeqStep">
+		<xs:annotation>
+			<xs:documentation>Install sequence data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:choice>
+					<xs:element ref="pkg:addPackageAction"/>
+					<xs:element ref="pkg:deletePackageAction"/>
+					<xs:element ref="pkg:createPackageAction"/>
+					<xs:element ref="pkg:uploadPackageAction"/>
+					<xs:element ref="pkg:setScriptAction"/>
+					<xs:any namespace="##other" processContents="lax"/>
+				</xs:choice>
+				<xs:attribute name="stepNumber" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:int">
+							<xs:minInclusive value="0"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="installSeqStep">
+		<xs:annotation>
+			<xs:documentation>Install sequence element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_installSeqStep">
+					<xs:attributeGroup ref="pkg1:p_installSeqStepPkg1"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_addPackageAction">
+		<xs:annotation>
+			<xs:documentation>addPackage data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:attribute name="packageId" type="pkg:t_packageId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="addPackageAction">
+		<xs:annotation>
+			<xs:documentation>addPackage element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_addPackageAction"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_deletePackageAction">
+		<xs:annotation>
+			<xs:documentation>deletePackage data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:attribute name="packageId" type="pkg:t_packageId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="deletePackageAction">
+		<xs:annotation>
+			<xs:documentation>deletePackage element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_deletePackageAction"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_createPackageAction">
+		<xs:annotation>
+			<xs:documentation>createPackage data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:moduleSelect" maxOccurs="unbounded"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="packageId" type="pkg:t_packageId" use="required">
+					<xs:annotation>
+						<xs:documentation>The packageId to create on the EGM when uploading.  This will likely be vendor specific, since it's a pkgId that will not be consumed by their release process</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="packageFormat" type="pkg:t_packageFormats" use="optional" default="G2S_other">
+					<xs:annotation>
+						<xs:documentation>describes the format the EGM must make the package in</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="createPackageAction">
+		<xs:annotation>
+			<xs:documentation>createPackage element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_createPackageAction"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_moduleSelect">
+		<xs:annotation>
+			<xs:documentation>moduleSelect data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseExtension">
+				<xs:attribute name="moduleId" type="pkg:t_moduleId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="moduleSelect">
+		<xs:annotation>
+			<xs:documentation>moduleSelect element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_moduleSelect"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_uploadPackageAction">
+		<xs:annotation>
+			<xs:documentation>uploadPackage data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:attribute name="packageId" type="pkg:t_packageId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="uploadPackageAction">
+		<xs:annotation>
+			<xs:documentation>uploadPackage element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_uploadPackageAction"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_setScriptAction">
+		<xs:annotation>
+			<xs:documentation>setScript data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:choice maxOccurs="unbounded">
+					<xs:element ref="pkg:packageCmd"/>
+					<xs:element ref="pkg:moduleCmd"/>
+					<xs:element ref="pkg:systemCmd"/>
+					<xs:any namespace="##other" processContents="lax"/>
+				</xs:choice>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="setScriptAction">
+		<xs:annotation>
+			<xs:documentation>setScript element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_setScriptAction"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_packageCmd">
+		<xs:annotation>
+			<xs:documentation>packageCmd Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:attribute name="packageId" type="pkg:t_packageId" use="required"/>
+				<xs:attribute name="packageOperation" type="pkg:t_packageOperations" use="required"/>
+				<xs:attribute name="packageCommand" use="optional" default="">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="cmdSequence" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:int">
+							<xs:minInclusive value="1"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="packageCmd">
+		<xs:annotation>
+			<xs:documentation>packageCmd Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_packageCmd"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_moduleCmd">
+		<xs:annotation>
+			<xs:documentation>moduleCmd Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:attribute name="moduleId" type="pkg:t_moduleId" use="required"/>
+				<xs:attribute name="moduleOperation" type="pkg:t_moduleOperations" use="required"/>
+				<xs:attribute name="packageId" type="pkg:t_packageId" use="optional" default="PKG_none"/>
+				<xs:attribute name="cmdSequence" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:int">
+							<xs:minInclusive value="1"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="moduleCmd">
+		<xs:annotation>
+			<xs:documentation>moduleCmd Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_moduleCmd"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_systemCmd">
+		<xs:annotation>
+			<xs:documentation>systemCmd Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:attribute name="systemOperation" type="pkg:t_systemOperations" use="required"/>
+				<xs:attribute name="cmdSequence" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:int">
+							<xs:minInclusive value="1"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="systemCmd">
+		<xs:annotation>
+			<xs:documentation>systemCmd Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_systemCmd">
+					<xs:attributeGroup ref="igtSCW:p_when"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_uninstallSeq">
+		<xs:annotation>
+			<xs:documentation>uninstall sequence complex type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg:uninstallSeqStep" maxOccurs="unbounded"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="uinstallSeqId" type="pkg:t_installSeqId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="uninstallSeq">
+		<xs:annotation>
+			<xs:documentation>uninstall sequence </xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_uninstallSeq"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_unstallSeqStep">
+		<xs:annotation>
+			<xs:documentation>Uninstall sequence step Complex Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:choice>
+					<xs:element ref="pkg:deletePackageAction"/>
+					<xs:element ref="pkg:createPackageAction"/>
+					<xs:element ref="pkg:uploadPackageAction"/>
+					<xs:element ref="pkg:setScriptAction"/>
+					<xs:any namespace="##other" processContents="lax"/>
+				</xs:choice>
+				<xs:attribute name="stepNumber" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:int">
+							<xs:minInclusive value="0"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="uninstallSeqStep">
+		<xs:annotation>
+			<xs:documentation>Uninstall sequence step</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_unstallSeqStep"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--End of Manifest-->
+</xs:schema>

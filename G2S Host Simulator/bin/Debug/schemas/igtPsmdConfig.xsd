@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2017 sp2 (x64) (http://www.altova.com) by International Game Technology (International Game Technology) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:igtPSMD="http://www.gamingstandards.com/igt/schemas/psmdConfig" xmlns:igtSPCConfig="http://www.gamingstandards.com/igt/schemas/spcConfig" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:igtSPCAlias="http://www.gamingstandards.com/igt/schemas/SPCAlias" targetNamespace="http://www.gamingstandards.com/igt/schemas/psmdConfig" elementFormDefault="qualified" attributeFormDefault="qualified" version="2022-02-1">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeConfig.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/igt/schemas/SPCAlias" schemaLocation="igtSPCLevelAliasExt.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/igt/schemas/spcConfig" schemaLocation="igtSPCConfig.xsd"/>
+	<!--Class-specific Simple Data Types.-->	
+	<xs:element name="configData">
+		<xs:annotation>
+			<xs:documentation>Raw Config Data Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>	
+	<xs:attributeGroup name="p_applyPSMDConfig">
+		<xs:annotation>
+			<xs:documentation>PSMD Config Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="changeId" type="igtSPCConfig:t_changeId" use="required"/>
+	</xs:attributeGroup>	
+	<!--Class-specific Complex Data Types.-->	
+	<xs:complexType name="c_psmdConfig">
+		<xs:annotation>
+			<xs:documentation>PSMD config Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtPSMD:configData"/>
+				</xs:sequence>
+				<xs:attribute name="changeId" type="igtSPCConfig:t_changeId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!-- PSMD config commands -->
+	<xs:element name="applyPSMDConfig">
+		<xs:annotation>
+			<xs:documentation>PSMD Config data</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPSMD:c_psmdConfig">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>	
+</xs:schema>

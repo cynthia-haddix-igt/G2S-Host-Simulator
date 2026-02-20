@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2017 sp2 (x64) (http://www.altova.com) by International Game Technology (International Game Technology) -->
+<xs:schema xmlns:igtRemoteAdjust="http://www.gamingstandards.com/igt/schemas/SPCRemoteAdjust" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/igt/schemas/SPCRemoteAdjust" elementFormDefault="qualified" attributeFormDefault="qualified" version="2020-10-28 v1.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:simpleType name="t_controllerTypesExt">
+		<xs:annotation>
+			<xs:documentation>SPC Controller Type Ext</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_linkedProg"/>
+			<xs:enumeration value="IGT_standaloneLinkMap"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_adjustmentId">
+		<xs:annotation>
+			<xs:documentation>Standard Adjustment Identifier Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_adjustmentExceptions">
+		<xs:annotation>
+			<xs:documentation>Adjustment Exception Enumeration.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="g2s:t_exceptionCode"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_adjustmentSrc">
+		<xs:annotation>
+			<xs:documentation>Adjustment Source - Not Extensible.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_egm"/>
+			<xs:enumeration value="IGT_host"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_adjustmentLevelStatus">
+		<xs:annotation>
+			<xs:documentation>Adjustment Level Status - Not Extensible.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_pending"/>
+			<xs:enumeration value="IGT_applied"/>
+			<xs:enumeration value="IGT_failed"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_adjustmentStates">
+		<xs:annotation>
+			<xs:documentation>Adjustment Status Enumeration.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_adjustmentPending"/>
+			<xs:enumeration value="IGT_adjustmentCommit"/>
+			<xs:enumeration value="IGT_adjustmentAck"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:attributeGroup name="p_spcLevelAdjustment">
+		<xs:annotation>
+			<xs:documentation>SPC Level Adjustement Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="levelId" type="g2s:t_levelId" use="required"/>
+		<xs:attribute name="adjustedLevelAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_spcLevelAdjustmentLog">
+		<xs:annotation>
+			<xs:documentation>SPC Level Adjustement log</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="adjustmentException" type="igtRemoteAdjust:t_adjustmentExceptions" use="optional" default="0"/>
+		<xs:attribute name="adjustmentSrc" type="igtRemoteAdjust:t_adjustmentSrc" use="optional" default="IGT_egm"/>
+	</xs:attributeGroup>
+	<xs:complexType name="c_spcLevelAdjustment">
+		<xs:annotation>
+			<xs:documentation>SPC Level Status Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="igtRemoteAdjust:p_spcLevelAdjustment"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcLevelAdjustmentStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Level Status Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="igtRemoteAdjust:c_spcLevelAdjustment">
+				<xs:attribute name="status" type="igtRemoteAdjust:t_adjustmentLevelStatus" use="optional" default="IGT_pending"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcAdjustmentTransaction">
+		<xs:annotation>
+			<xs:documentation>Adjustment Transaction Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseTransaction">
+				<xs:attribute name="adjustmentId" type="igtRemoteAdjust:t_adjustmentId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_adjustSpcLevel">
+		<xs:annotation>
+			<xs:documentation>SPC Level Adjustement Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element name="adjustLevel" type="igtRemoteAdjust:c_spcLevelAdjustment" minOccurs="1" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="adjustmentId" use="required">
+					<xs:simpleType>
+						<xs:restriction base="igtRemoteAdjust:t_adjustmentId">
+							<xs:minInclusive value="1"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcAdjustmentCommit">
+		<xs:annotation>
+			<xs:documentation>Adjustment Commit Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="igtRemoteAdjust:c_spcAdjustmentTransaction">
+				<xs:sequence>
+					<xs:element name="adjustedLevel" type="igtRemoteAdjust:c_spcLevelAdjustmentStatus" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="igtRemoteAdjust:p_spcLevelAdjustmentLog"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcAdjustmentLogItem">
+		<xs:annotation>
+			<xs:documentation>Adjustment Log Item Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:sequence>
+					<xs:element name="adjustedLevel" type="igtRemoteAdjust:c_spcLevelAdjustmentStatus" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="adjustmentId" type="igtRemoteAdjust:t_adjustmentId" use="optional" default="0"/>
+				<xs:attributeGroup ref="igtRemoteAdjust:p_spcLevelAdjustmentLog"/>
+				<xs:attribute name="adjustmentState" type="igtRemoteAdjust:t_adjustmentStates" use="required"/>
+				<xs:attribute name="adjustmentDateTime" type="g2s:t_g2sDateTime" use="optional" default="2000-01-01T00:00:00.000-00:00"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcAdjustmentLogList">
+		<xs:annotation>
+			<xs:documentation>Adjustment Log List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtRemoteAdjust:spcAdjustmentLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="spcAdjustLevel">
+		<xs:annotation>
+			<xs:documentation>SPC Level Adjustment Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtRemoteAdjust:c_adjustSpcLevel">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcAdjustLevelAck">
+		<xs:annotation>
+			<xs:documentation>Bonus Award Acknowledgment.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtRemoteAdjust:c_spcAdjustmentTransaction">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="commitSpcLevelAdjustment">
+		<xs:annotation>
+			<xs:documentation>Level Adjustment Commit Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtRemoteAdjust:c_spcAdjustmentCommit">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="commitSpcLevelAdjustmentAck">
+		<xs:annotation>
+			<xs:documentation>Adjustment Commit Acknowledgment.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtRemoteAdjust:c_spcAdjustmentTransaction">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getSpcAdjustmentLogStatus">
+		<xs:annotation>
+			<xs:documentation>Get Adjustment Log Status Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcAdjustmentLogStatus">
+		<xs:annotation>
+			<xs:documentation>Adjustment Log Status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getSpcAdjustmentLog">
+		<xs:annotation>
+			<xs:documentation>Get Adjustment Log Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcAdjustmentLog">
+		<xs:annotation>
+			<xs:documentation>Adjustment Log Entry Record.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtRemoteAdjust:c_spcAdjustmentLogItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcAdjustmentLogList">
+		<xs:annotation>
+			<xs:documentation>Adjustment Log List.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtRemoteAdjust:c_spcAdjustmentLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

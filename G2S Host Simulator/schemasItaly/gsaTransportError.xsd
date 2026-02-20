@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:ws="http://www.gamingstandards.com/xpt/schemas/websockets" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/xpt/schemas/websockets" elementFormDefault="qualified" attributeFormDefault="qualified" version="2014-01-21 v1.0">
+	<xs:element name="gsaTransportError">
+		<xs:annotation>
+			<xs:documentation>gsaTransportError Elememt.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="ws:c_gsaTransportError">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_gsaTransportError">
+		<xs:annotation>
+			<xs:documentation>gsaTransportError Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="errorCode" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:pattern value="[A-Z0-9]{3}_[ -~]{6}"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="errorText" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="256"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:complexType>
+	<!--End of Schema.-->
+</xs:schema>

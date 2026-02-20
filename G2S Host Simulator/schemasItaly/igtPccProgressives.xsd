@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtPcc="http://www.igt.com/pkg/pcc/v1.0/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:igtSh="http://www.igt.com/pkg/shared/v1.0/" xmlns:pkg="http://www.gamingstandards.com/pkg/schemas/v1.0/" xmlns:igtSh2="http://www.igt.com/pkg/shared/v1.0/Ext2" targetNamespace="http://www.igt.com/pkg/pcc/v1.0/" elementFormDefault="qualified" attributeFormDefault="qualified" version="0.1">
+	<xs:import namespace="http://www.gamingstandards.com/pkg/schemas/v1.0/" schemaLocation="pkgIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.igt.com/pkg/shared/v1.0/" schemaLocation="igtIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.igt.com/pkg/shared/v1.0/Ext2" schemaLocation="igtIncludeGlobal2.xsd"/>
+	<!--Simple Types-->
+	<xs:simpleType name="t_denomSetId">
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_descriptions">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="240"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_gameSetId">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})|(\{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\})"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_gameSetName">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_groupAlias">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="19"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_groupTypesBase">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_multiDenom"/>
+			<xs:enumeration value="IGT_perDenom"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_groupTypes">
+		<xs:annotation>
+			<xs:documentation>Local license source data type - extensible</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="igtPcc:t_groupTypesBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_maxBetSetId">
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_limitType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_amount"/>
+			<xs:enumeration value="IGT_credits"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_pccControllerTypesBase">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_spc"/>
+			<xs:enumeration value="IGT_ipp"/>
+			<xs:enumeration value="IGT_netProgressives"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_pccControllerTypes">
+		<xs:union memberTypes="igtPcc:t_pccControllerTypesBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_pccGroupName">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="64"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_rtpSetId">
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Attribute Groups-->
+	<!--Complex Types-->
+	<xs:complexType name="c_controllerDefinition">
+		<xs:sequence>
+			<xs:element ref="igtPcc:levelConfig" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="controllerType" type="igtPcc:t_pccControllerTypes" use="required"/>
+		<xs:attribute name="groupAlias" type="igtPcc:t_groupAlias" use="required"/>
+		<xs:attribute name="groupAuthority" type="igtSh2:t_authority" use="required"/>
+		<xs:attribute name="groupType" type="igtPcc:t_groupTypes" default="IGT_multiDenom"/>
+	</xs:complexType>
+	<xs:complexType name="c_controllers">
+		<xs:sequence>
+			<xs:element ref="igtPcc:controllerDefinition" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_denomination">
+		<xs:attribute name="denomId" type="igtSh2:t_denomId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_denominationList">
+		<xs:sequence>
+			<xs:element ref="igtPcc:denomination" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_description">
+		<xs:attribute name="localeId" type="pkg:t_localeCode" use="required"/>
+		<xs:attribute name="description" type="igtPcc:t_descriptions" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_descriptionList">
+		<xs:sequence>
+			<xs:element ref="igtPcc:description" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_gameSet">
+		<xs:sequence>
+			<xs:element ref="igtPcc:supportedDenomSetList"/>
+		</xs:sequence>
+		<xs:attribute name="gameSetId" type="igtPcc:t_gameSetId" use="required"/>
+		<xs:attribute name="gameSetName" type="igtPcc:t_gameSetName" use="required"/>
+		<xs:attribute name="controllerRequired" type="xs:boolean" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_gameSetList">
+		<xs:sequence>
+			<xs:element ref="igtPcc:gameSet" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_levelConfig">
+		<xs:attribute name="levelId" type="igtSh2:t_levelId" use="required"/>
+		<xs:attribute name="levelStartConfigurable" type="xs:boolean" use="required"/>
+		<xs:attribute name="levelStartType" type="igtPcc:t_limitType" default="IGT_amount"/>
+		<xs:attribute name="levelStartAmtMin" type="igtSh:t_meterValue"/>
+		<xs:attribute name="levelStartAmtMax" type="igtSh:t_meterValue"/>
+		<xs:attribute name="contribPctConfigurable" type="xs:boolean" use="required"/>
+		<xs:attribute name="minContribPct" type="igtSh2:t_contribPercent"/>
+		<xs:attribute name="maxContribPct" type="igtSh2:t_contribPercent"/>
+		<xs:attribute name="maxLevelAmtConfigurable" type="xs:boolean" use="required"/>
+		<xs:attribute name="maxLevelAmtType" type="igtPcc:t_limitType" default="IGT_amount"/>
+		<xs:attribute name="maxLevelAmt" type="igtSh:t_meterValue"/>
+	</xs:complexType>
+	<xs:complexType name="c_pccDefinition">
+		<xs:sequence>
+			<xs:element ref="igtPcc:descriptionList"/>
+			<xs:element ref="igtPcc:controllers"/>
+		</xs:sequence>
+		<xs:attribute name="pccLinkId" type="igtSh2:t_linkId" use="required"/>
+		<xs:attribute name="pccAuthority" type="igtSh2:t_authority" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_pccDefinitonList">
+		<xs:sequence>
+			<xs:element ref="igtPcc:pccDefinition" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_supportedDenom">
+		<xs:attribute name="denomId" type="igtSh2:t_denomId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedDenomList">
+		<xs:sequence>
+			<xs:element ref="igtPcc:supportedDenom" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_supportedDenomSet">
+		<xs:sequence>
+			<xs:element ref="igtPcc:supportedDenomList"/>
+			<xs:element ref="igtPcc:supportedRtpList"/>
+			<xs:element ref="igtPcc:supportedMaxBetList"/>
+			<xs:element ref="igtPcc:supportedPccGroupList"/>
+			<xs:element ref="igtPcc:supportedThemeList"/>
+		</xs:sequence>
+		<xs:attribute name="denomSetId" type="igtPcc:t_denomSetId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedDenomSetList">
+		<xs:sequence>
+			<xs:element ref="igtPcc:supportedDenomSet" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_supportedMaxBet">
+		<xs:attribute name="maxWagerCredits" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="denomId" type="igtSh2:t_denomId" use="required"/>
+		<xs:attribute name="paybackPct" type="igtSh:t_meterValue"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedMaxBetList">
+		<xs:choice>
+			<xs:element ref="igtPcc:supportedMaxBetSet" maxOccurs="unbounded"/>
+			<xs:element ref="igtPcc:supportedMaxBet" maxOccurs="unbounded"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="c_supportedMaxBetSet">
+		<xs:sequence>
+			<xs:element ref="igtPcc:supportedMaxBetSetItem" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="maxBetSetId" type="igtPcc:t_maxBetSetId" use="required"/>
+		<xs:attribute name="rtpSetId" type="igtPcc:t_rtpSetId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedMaxBetSetItem">
+		<xs:attribute name="maxWagerCredits" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="denomId" type="igtSh2:t_denomId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedPcc">
+		<xs:sequence>
+			<xs:element ref="igtPcc:denominationList"/>
+		</xs:sequence>
+		<xs:attribute name="pccLinkId" type="igtSh2:t_linkId" use="required"/>
+		<xs:attribute name="pccAuthority" type="igtSh2:t_authority" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedPccList">
+		<xs:sequence>
+			<xs:element ref="igtPcc:supportedPcc" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_supportedPccProg">
+		<xs:attribute name="pccLinkId" type="igtSh2:t_linkId" use="required"/>
+		<xs:attribute name="pccAuthority" type="igtSh2:t_authority" use="required"/>
+		<xs:attribute name="denomId" type="igtSh2:t_denomId" default="-1"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedPccGroup">
+		<xs:sequence>
+			<xs:element ref="igtPcc:supportedPccProg" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="pccGroupName" type="igtPcc:t_pccGroupName" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedPccGroupList">
+		<xs:sequence>
+			<xs:element ref="igtPcc:supportedPccGroup" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_supportedRtp">
+		<xs:attribute name="paybackPct" type="igtSh:t_meterValue" use="required"/>
+		<xs:attribute name="denomId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedRtpList">
+		<xs:choice>
+			<xs:element ref="igtPcc:supportedRtpSet" maxOccurs="unbounded"/>
+			<xs:element ref="igtPcc:supportedRtp" maxOccurs="unbounded"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="c_supportedRtpSet">
+		<xs:sequence>
+			<xs:element ref="igtPcc:supportedRtp" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="rtpSetId" type="igtPcc:t_rtpSetId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedTheme">
+		<xs:attribute name="themeId" type="pkg:t_themeId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedThemeList">
+		<xs:sequence>
+			<xs:element ref="igtPcc:supportedTheme" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!--Elements-->
+	<xs:element name="controllers">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_controllers">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="controllerDefinition">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_controllerDefinition">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="denomination">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_denomination">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="denominationList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_denominationList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="description">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_description">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="descriptionList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_descriptionList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_gameSet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="levelConfig">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_levelConfig">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="pccDefinition">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_pccDefinition">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="pccDefinitionList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_pccDefinitonList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedDenom">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedDenom">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedDenomList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedDenomList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedDenomSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedDenomSet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedDenomSetList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedDenomSetList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedMaxBet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedMaxBet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedMaxBetList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedMaxBetList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedMaxBetSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedMaxBetSet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedMaxBetSetItem">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedMaxBetSetItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedPcc">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedPcc">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedPccList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedPccList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedPccGroup">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedPccGroup">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedPccGroupList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedPccGroupList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedPccProg">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedPccProg">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedRtp">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedRtp">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedRtpList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedRtpList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedRtpSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedRtpSet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedTheme">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedTheme">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedThemeList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_supportedThemeList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameSetList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPcc:c_gameSetList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

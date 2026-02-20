@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp2 (http://www.altova.com) by SPIELO / GTECH (SPIELO / GTECH) -->
+<xs:schema xmlns:g2sSMD="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSMD" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSMD" elementFormDefault="qualified" attributeFormDefault="qualified" version="2014-11-12 v1.1">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sMeters.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sPlayer.xsd"/>
+	<!--Extension simple data types-->
+	<xs:simpleType name="t_meterDelta">
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="-999999999999999"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_logState">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_logOpen"/>
+			<xs:enumeration value="G2S_logClosed"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Extension attribute groups-->
+	<xs:attributeGroup name="p_playerProfileExtSMD">
+		<xs:attribute name="meterDeltaSupported" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="sendMeterDelta" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_playerMeter">
+		<xs:attribute name="deviceClass" type="g2s:t_deviceClass" use="required"/>
+		<xs:attribute name="deviceId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="meterName" type="g2s:t_meterNames" use="required"/>
+		<xs:attribute name="meterDelta" type="g2sSMD:t_meterDelta" use="required"/>
+	</xs:attributeGroup>
+	<!--Extension complex data types-->
+	<xs:complexType name="c_playerSessionEndExt">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_playerSessionEnd">
+				<xs:sequence>
+					<xs:element ref="g2sSMD:playerMeter" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_meterSelect">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_deviceSelect">
+				<xs:attribute name="meterName" type="g2s:t_meterNames" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_meterDeltaHostSubscription">
+		<xs:complexContent>
+			<xs:extension base="g2sSMD:c_meterSelect"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_meterDeltaSubscription">
+		<xs:complexContent>
+			<xs:extension base="g2sSMD:c_meterSelect"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_setMeterDeltaSub">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sSMD:meterDeltaHostSubscription" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_getMeterDeltaSub">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sSMD:meterSelect" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_meterDeltaSubList">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sSMD:meterDeltaSubscription" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_playerMeter">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2sSMD:p_playerMeter"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_playerMeterLogItem">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:sequence>
+					<xs:element ref="g2sSMD:playerMeter" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="logState" type="g2sSMD:t_logState" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_playerMeterLogList">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sSMD:playerMeterLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Extension commands-->
+	<xs:element name="playerSessionEndExt">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSMD:c_playerSessionEndExt">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setMeterDeltaSub">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSMD:c_setMeterDeltaSub">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setMeterDeltaSubAck">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getMeterDeltaSub">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSMD:c_getMeterDeltaSub">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="meterDeltaSubList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSMD:c_meterDeltaSubList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getPlayerMeterLog">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="playerMeterLogList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSMD:c_playerMeterLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Extension elements-->
+	<xs:element name="meterSelect">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSMD:c_meterSelect">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="meterDeltaHostSubscription">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSMD:c_meterDeltaHostSubscription">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="meterDeltaSubscription">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSMD:c_meterDeltaSubscription">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="playerMeter">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSMD:c_playerMeter">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="playerMeterLog">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sSMD:c_playerMeterLogItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

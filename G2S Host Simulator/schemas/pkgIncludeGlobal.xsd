@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:pkg="http://www.gamingstandards.com/pkg/schemas/v1.0/" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/pkg/schemas/v1.0/" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<xs:simpleType name="t_description">
+		<xs:annotation>
+			<xs:documentation>Description. Use s2sComment.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="64"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_extensibleList">
+		<xs:annotation>
+			<xs:documentation>Extensible enumeration list.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_graphicTypesBase">
+		<xs:annotation>
+			<xs:documentation>graphicTypes - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier64">
+			<xs:enumeration value="PKG_icon"/>
+			<xs:enumeration value="PKG_glass"/>
+			<xs:enumeration value="PKG_graphic"/>
+			<xs:enumeration value="PKG_screen"/>
+			<xs:enumeration value="PKG_theme"/>
+			<xs:enumeration value="PKG_other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_graphicTypes">
+		<xs:annotation>
+			<xs:documentation>graphicTypes - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_graphicTypesBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_imageEncodingsBase">
+		<xs:annotation>
+			<xs:documentation>Image Encoding Methods - Bse Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PKG_gif"/>
+			<xs:enumeration value="PKG_jpg"/>
+			<xs:enumeration value="PKG_png"/>
+			<xs:enumeration value="PKG_unknown"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_imageEncodings">
+		<xs:annotation>
+			<xs:documentation>Image Encoding Methods - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="pkg:t_imageEncodingsBase pkg:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_localeCode">
+		<xs:annotation>
+			<xs:documentation>Locality Identifier; languageCode_countryCode.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="5"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_longDesc">
+		<xs:annotation>
+			<xs:documentation>longDesc Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="1024"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_meterValue">
+		<xs:annotation>
+			<xs:documentation>Meter Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_shortDesc">
+		<xs:annotation>
+			<xs:documentation>shortDesc Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="256"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_themeId">
+		<xs:annotation>
+			<xs:documentation>Theme Identifier.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="pkg:t_uniqueIdentifier32"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_uniqueIdentifier32">
+		<xs:annotation>
+			<xs:documentation>Unique Identifier - 32 characters.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Z0-9]{3}_[ -~]{1,28}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_uniqueIdentifier64">
+		<xs:annotation>
+			<xs:documentation>Unique identifier - 64 characters.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Z0-9]{3}_[ -~]{1,60}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Base Complex Data Types.-->
+	<xs:complexType name="c_baseExtension">
+		<xs:annotation>
+			<xs:documentation>Base Element Data Type with Sub-Element Extension Point.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:anyAttribute namespace="##other" processContents="lax"/>
+	</xs:complexType>
+	<xs:complexType name="c_baseElement">
+		<xs:annotation>
+			<xs:documentation>Base Element Data Type without Sub-Element Extension Point.</xs:documentation>
+		</xs:annotation>
+		<xs:anyAttribute namespace="##other" processContents="lax"/>
+	</xs:complexType>
+	<xs:complexType name="c_graphicElement">
+		<xs:annotation>
+			<xs:documentation>Graphic element data type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseExtension">
+				<xs:attribute name="fileName" use="required">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:maxLength value="256"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="graphicType" type="pkg:t_graphicTypes" use="required"/>
+				<xs:attribute name="imageEncoding" type="pkg:t_imageEncodings" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="graphicElement">
+		<xs:annotation>
+			<xs:documentation>Graphic element element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg:c_graphicElement"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

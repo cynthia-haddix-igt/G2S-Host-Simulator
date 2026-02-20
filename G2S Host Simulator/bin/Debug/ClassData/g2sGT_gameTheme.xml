@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>gameTheme</Name>
+    <Namespace>g2sGT</Namespace>
+    <SchemaFile>g2sGameTheme.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+    <HostOwnedDevice>false</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2sGT</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtGT</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2s1</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getGameThemeProfile</HostRequest>
+      <EgmResponse>gameThemeProfile</EgmResponse>
+      <Namespace>g2sGT</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented />
+  <ErrorCodes />
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_GTE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GTE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

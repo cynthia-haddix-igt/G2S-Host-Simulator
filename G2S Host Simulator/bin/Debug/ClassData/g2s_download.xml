@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>download</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sDownload.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2s2</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext2</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>gtk</Prefix>
+      <Declaration>http://www.gtech.com/gtk/g2sExtensions</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>addPackage</HostRequest>
+      <EgmResponse>packageStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>authorizeScript</HostRequest>
+      <EgmResponse>scriptStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>cancelPackage</HostRequest>
+      <EgmResponse>packageStatus</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>cancelScript</HostRequest>
+      <EgmResponse>scriptStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>createPackage</HostRequest>
+      <EgmResponse>packageStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>deletePackage</HostRequest>
+      <EgmResponse>packageStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getDownloadProfile</HostRequest>
+      <EgmResponse>downloadProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getDownloadStatus</HostRequest>
+      <EgmResponse>downloadStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getModuleList</HostRequest>
+      <EgmResponse>moduleList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPackageList</HostRequest>
+      <EgmResponse>packageList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPackageLog</HostRequest>
+      <EgmResponse>packageLogList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPackageLogStatus</HostRequest>
+      <EgmResponse>packageLogStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPackageStatus</HostRequest>
+      <EgmResponse>packageStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getScriptList</HostRequest>
+      <EgmResponse>scriptList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getScriptLog</HostRequest>
+      <EgmResponse>scriptLogList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getScriptLogStatus</HostRequest>
+      <EgmResponse>scriptLogStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getScriptStatus</HostRequest>
+      <EgmResponse>scriptStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getSupportedProtocols</HostRequest>
+      <EgmResponse>supportedProtocolList</EgmResponse>
+      <Namespace>g2s2</Namespace>
+      <SchemaFile>g2sDownloadExt2.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>pausePackage</HostRequest>
+      <EgmResponse>packageStatus</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>readPackageContents</HostRequest>
+      <EgmResponse>packageContents</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>resumePackage</HostRequest>
+      <EgmResponse>packageStatus</EgmResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setDownloadState</HostRequest>
+      <EgmResponse>downloadStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setScript</HostRequest>
+      <EgmResponse>scriptStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>uploadPackage</HostRequest>
+      <EgmResponse>packageStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>packageStatus</EgmRequest>
+      <HostResponse>packageStatusAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:packageStatusAck /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>scriptStatus</EgmRequest>
+      <HostResponse>scriptStatusAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:scriptStatusAck /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_DLX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX003</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX004</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX005</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX006</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX007</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX008</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX009</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX010</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX011</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX012</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX013</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX014</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX015</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX016</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_DLX017</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_DLE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE002</Name>
+      <Description>Device Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE004</Name>
+      <Description>Device Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE006</Name>
+      <Description>Device Configuration Changed at EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE007</Name>
+      <Description>EGM Locked by Device</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE008</Name>
+      <Description>EGM Unlocked by Device</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE101</Name>
+      <Description>Package Added</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE102</Name>
+      <Description>Package Download Initiated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE103</Name>
+      <Description>Package Download Refused</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE104</Name>
+      <Description>Insufficient Storage for Package Download</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE105</Name>
+      <Description>Package Download in Progress</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE106</Name>
+      <Description>Package Download Complete</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE107</Name>
+      <Description>Package Download Aborted</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE108</Name>
+      <Description>Package Passed Validation</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE109</Name>
+      <Description>Package Failed Validation</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE110</Name>
+      <Description>Package Created</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE120</Name>
+      <Description>Package Upload Requested</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE121</Name>
+      <Description>Package Upload Initiated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE122</Name>
+      <Description>Package Upload Refused</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE123</Name>
+      <Description>Package Upload in Progress</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE124</Name>
+      <Description>Package Upload Complete</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE125</Name>
+      <Description>Package Upload Aborted</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE140</Name>
+      <Description>Package Deleted</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE201</Name>
+      <Description>Script Set</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE202</Name>
+      <Description>Script Authorization Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE203</Name>
+      <Description>Script Authorization Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE204</Name>
+      <Description>Script Time Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE205</Name>
+      <Description>Script Time Ended</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE206</Name>
+      <Description>Script EGM Disable Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE207</Name>
+      <Description>Script Waiting on Authorization</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE208</Name>
+      <Description>Script Waiting on Operator Initiation</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE209</Name>
+      <Description>Script Initiated, Commands Executing</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE210</Name>
+      <Description>Script Command Execution In Progress</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE211</Name>
+      <Description>Script Completed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE212</Name>
+      <Description>Script Error</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE213</Name>
+      <Description>Script Cancelled</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE301</Name>
+      <Description>Module Added</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE302</Name>
+      <Description>Module Deleted</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE303</Name>
+      <Description>Module Enabled</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE304</Name>
+      <Description>Module Disabled</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_DLE305</Name>
+      <Description>Module Error</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

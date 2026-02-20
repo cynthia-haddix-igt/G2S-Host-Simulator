@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:g2sADR="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" elementFormDefault="qualified" attributeFormDefault="qualified" version="2014-03-31 v1.0.0">
+	<xs:include schemaLocation="g2sADR.xsd"/>
+	<xs:include schemaLocation="g2sIncludeGlobalExtADR.xsd"/>
+	<!--End of Extension.-->
+</xs:schema>

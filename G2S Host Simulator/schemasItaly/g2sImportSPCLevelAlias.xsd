@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtSPCAlias="http://www.gamingstandards.com/igt/schemas/SPCAlias" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/igt/schemas/SPCAlias" elementFormDefault="qualified" attributeFormDefault="qualified" version="2020-10-28 v1.0">
+	<xs:include schemaLocation="igtSPCLevelAliasExt.xsd"/>
+</xs:schema>

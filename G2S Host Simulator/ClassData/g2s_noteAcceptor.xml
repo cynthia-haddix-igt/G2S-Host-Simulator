@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>noteAcceptor</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sNoteAcceptor.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+    <HostOwnedDevice>false</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sST</Prefix>
+      <Declaration>http://www.gtech.com/gtk/g2sExtensions</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>gtk</Prefix>
+      <Declaration>http://www.gtech.com/gtk/g2sExtensions</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getNoteAcceptorProfile</HostRequest>
+      <EgmResponse>noteAcceptorProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getNoteAcceptorStatus</HostRequest>
+      <EgmResponse>noteAcceptorStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getNotesAccepted</HostRequest>
+      <EgmResponse>notesAcceptedList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getNotesAcceptedStatus</HostRequest>
+      <EgmResponse>notesAcceptedStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setNoteAcceptorState</HostRequest>
+      <EgmResponse>noteAcceptorStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>commitNote</EgmRequest>
+      <HostResponse>commitNoteAck</HostResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;gtk:commitNoteAck gtk:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>2</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>redeemNote</EgmRequest>
+      <HostResponse>authorizeNote</HostResponse>
+      <Namespace>gtk</Namespace>
+      <SchemaFile>g2sExtensions.xsd</SchemaFile>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;gtk:authorizeNote gtk:transactionId="autofill" gtk:baseCashableAmt="autofill" gtk:hostAction="GTK_redeem" gtk:hostCashableAmt="autofill" /&gt;</ResponseXml>
+      <SchemaMode>2</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes />
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_NAE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE002</Name>
+      <Description>Device Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE004</Name>
+      <Description>Device Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE099</Name>
+      <Description>Device Faults Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE101</Name>
+      <Description>Acceptor Jammed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE102</Name>
+      <Description>Acceptor Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE103</Name>
+      <Description>Stacker Removed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE104</Name>
+      <Description>Stacker Inserted</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE105</Name>
+      <Description>Stacker Full</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE106</Name>
+      <Description>Stacker Jammed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE107</Name>
+      <Description>Stacker Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE108</Name>
+      <Description>Note Returned</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE109</Name>
+      <Description>Voucher Returned</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE110</Name>
+      <Description>Note or Voucher Rejected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE111</Name>
+      <Description>Validator Totals Reset</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE112</Name>
+      <Description>Stacker Door Opened</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE113</Name>
+      <Description>Stacker Door Closed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE114</Name>
+      <Description>Note Stacked</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE115</Name>
+      <Description>Voucher Stacked</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE116</Name>
+      <Description>Note In Escrow</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE117</Name>
+      <Description>Stacker Nearly Full</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE118</Name>
+      <Description>Power Off – Stacker Door Open</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE119</Name>
+      <Description>Power Off – Stacker Removed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE901</Name>
+      <Description>Device Disconnected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE902</Name>
+      <Description>Device Connected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE903</Name>
+      <Description>Device Firmware Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE904</Name>
+      <Description>Device Mechanical Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE905</Name>
+      <Description>Device Optical Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE906</Name>
+      <Description>Device Component Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE907</Name>
+      <Description>Device Non-Volatile Memory Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_NAE908</Name>
+      <Description>Illegal Activity Detected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_NAE201</Name>
+      <Description>Note Redemption Requested</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_NAE202</Name>
+      <Description>Note Authorized</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_NAE203</Name>
+      <Description>Note Redeemed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_NAE204</Name>
+      <Description>Note Rejected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_NAE205</Name>
+      <Description>Note Commit Command Acknowledged</Description>
+    </EventCode>
+    <EventCode>
+      <Name>GTK_NAE206</Name>
+      <Description>Meter Synchronization Failure</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

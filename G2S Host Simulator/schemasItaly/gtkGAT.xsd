@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2009 GTECH.  All Rights Reserved -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:gtk="http://www.gtech.com/gtk/g2sExtensions" targetNamespace="http://www.gtech.com/gtk/g2sExtensions" elementFormDefault="qualified" attributeFormDefault="qualified" version="1.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sGAT.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sDownload.xsd"/>
+	<!--Class-specific Attribute Groups.-->
+	<xs:simpleType name="t_componentTypesBaseExt">
+		<xs:annotation>
+			<xs:documentation>GTECH Component Types - Base Enumerations Ext.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_all"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_componentTypes">
+		<xs:annotation>
+			<xs:documentation>GTECH Component Types - Extensible Union.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="gtk:t_componentTypesBaseExt g2s:t_componentTypesBase"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_modTypesExt">
+		<xs:annotation>
+			<xs:documentation>GTECH Mode Types - Base Enumerations Ext.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_all"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_modTypes">
+		<xs:annotation>
+			<xs:documentation>GTECH Component Types - Extensible Union.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="gtk:t_modTypesExt g2s:t_modTypes"/>
+	</xs:simpleType>
+	<xs:attributeGroup name="p_componentListFilter">
+		<xs:annotation>
+			<xs:documentation>GTECH component list filter extension</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="componentTypes" type="gtk:t_componentTypes" use="optional" default="GTK_all"/>
+		<xs:attribute name="moduleTypes" type="gtk:t_modTypes" use="optional" default="GTK_all"/>
+		<xs:attribute name="includeComponentDetails" type="xs:boolean" use="optional" default="true"/>
+	</xs:attributeGroup>
+</xs:schema>

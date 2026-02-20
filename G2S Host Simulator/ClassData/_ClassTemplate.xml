@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass>
+  <Class>
+    <ClassInfo>
+      <Name><!-- [CLASS_NAME] --></Name>
+      <Namespace><!-- [CLASS_NAMESPACE] --></Namespace>
+      <SchemaFile><!-- [SCHEMA_FILE_NAME] --></SchemaFile>
+      <ClassSupported><!-- [BOOL_IS_CLASS_SUPPORTED] --></ClassSupported>
+      <SendResponses><!-- [BOOL_SEND_RESPONSES_FOR_CLASS] --></SendResponses>
+      <FilterVisible><!-- [BOOL_SHOW_CLASS_IN_FILTERED_TRANSACTIONS] --></FilterVisible>
+      <SchemaMode><!-- [SCHEMA_MODE_NAME] --></SchemaMode>
+    </ClassInfo>
+    <RequestsImplemented>
+      <RequestCommand>
+        <Name><!-- [REQUEST_COMMAND_NAME] --></Name>
+        <Namespace><!-- [REQUEST_COMMAND_NAMESPACE] --></Namespace>
+        <FilterVisible><!-- [BOOL_SHOW_REQUEST_IN_FILTERED_TRANSACTIONS] --></FilterVisible>
+        <SchemaMode><!-- [SCHEMA_MODE_NAME] --></SchemaMode>
+      </RequestCommand>
+    </RequestsImplemented>
+    <ResponsesImplemented xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3">
+      <ResponseCommand>
+        <RequestName><!-- [RESPONSE_COMMAND_NAME] --></RequestName>
+        <ResponseName><!-- [RESPONSE_COMMAND_NAME] --></ResponseName>
+        <Namespace><!-- [RESPONSE_COMMAND_NAMESPACE] --></Namespace>
+        <SchemaFile><!-- [SCHEMA_FILE_NAME] --></SchemaFile>
+        <SendResponse><!-- [BOOL_SEND_RESPONSE] --></SendResponse>
+        <FilterVisible><!-- [BOOL_SHOW_RESPONSE_IN_FILTERED_TRANSACTIONS] --></FilterVisible>
+        <ResponseXml><!-- [RESPONSE_XML] --></ResponseXml>
+        <SchemaMode><!-- [SCHEMA_MODE_NAME] --></SchemaMode>
+      </ResponseCommand>
+    </ResponsesImplemented>
+    <ErrorCodes>
+      <ErrorCode>
+        <Name><!-- [G2S_ERROR_CODE] --></Name>
+        <FilterVisible><!-- [BOOL_SHOW_ERROR_IN_FILTERED_TRANSACTIONS] --></FilterVisible>
+      </ErrorCode>
+    </ErrorCodes>
+    <EventCodes>
+      <EventCode>
+        <Name><!-- [G2S_EVENT_CODE] --></Name>
+        <Description><!-- EVENT_CODE_TEXT --></Description>
+      </EventCode>
+    </EventCodes>
+    <HostHeartbeat>
+      <HeartbeatXml><!-- HEARTBEAT_XML --></HeartbeatXml>
+    </HostHeartbeat>
+  </Class>
+</HostSimClass>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>smartCard</Name>
+    <Namespace>igtSC</Namespace>
+    <SchemaFile>igtSmartCard.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sSTM</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sSTM</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtSC</Prefix>
+      <Declaration>http://g2s.igt.com/smartCard/v1.0.0</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getSmartCardLog</HostRequest>
+      <EgmResponse>smartCardLogList</EgmResponse>
+      <Namespace>igtSC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getSmartCardLogStatus</HostRequest>
+      <EgmResponse>smartCardLogStatus</EgmResponse>
+      <Namespace>igtSC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getSmartCardProfile</HostRequest>
+      <EgmResponse>smartCardProfile</EgmResponse>
+      <Namespace>igtSC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getSmartCardStatus</HostRequest>
+      <EgmResponse>smartCardStatus</EgmResponse>
+      <Namespace>igtSC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>hostMsg</HostRequest>
+      <EgmResponse />
+      <Namespace>igtSC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setSmartCardLockOut</HostRequest>
+      <EgmResponse>smartCardStatus</EgmResponse>
+      <Namespace>igtSC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setSmartCardState</HostRequest>
+      <EgmResponse>smartCardStatus</EgmResponse>
+      <Namespace>igtSC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>transactionReport</EgmRequest>
+      <HostResponse>transactionReportAck</HostResponse>
+      <Namespace>igtSC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtSC:transactionReportAck igtSC:transactionId="autofill" igtSC:requestId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes />
+  <EventCodes>
+    <EventCode>
+      <Name>IGT_SCE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE002</Name>
+      <Description>Device Not Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE004</Name>
+      <Description>Device Not Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE009</Name>
+      <Description>Device Locked by smartCard Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE010</Name>
+      <Description>Device Not Locked by smartCard Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE101</Name>
+      <Description>Smart Card Validated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE102</Name>
+      <Description>Smart Card Removed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE103</Name>
+      <Description>Smart Card PIN Locked</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE104</Name>
+      <Description>Smart Card PIN Verified</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE105</Name>
+      <Description>Smart Card Blocked</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE106</Name>
+      <Description>Smart Card Not Blocked</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE107</Name>
+      <Description>Cash Out to Smart Card Pending</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE108</Name>
+      <Description>Cash Out to Smart Card Pending Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE109</Name>
+      <Description>Transfer Initiated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE110</Name>
+      <Description>Transfer Completed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE111</Name>
+      <Description>Transfer Failed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SCE112</Name>
+      <Description>Transfer Report Acknowledged</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

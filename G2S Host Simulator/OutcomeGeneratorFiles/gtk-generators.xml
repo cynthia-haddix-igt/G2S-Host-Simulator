@@ -1,0 +1,40 @@
+<generatorsDatabase default="rbgOutcomeGenerator">
+
+<generator themeId="GTK_SphinxWild" payTableId="GTK_SphinxWild_10769A" denomId="1000" dllFileName="SphinxWildOutcomeGen_v1" />
+<generator themeId="GTK_SphinxWild" payTableId="GTK_SphinxWild_v2_10769A" denomId="1000" dllFileName="SphinxWildOutcomeGen_v2" />
+
+<generator themeId="GTK_OceanMagic" payTableId="GTK_OceanMagic_10770A" denomId="1000" dllFileName="OceanMagicOutcomeGen_v1" />
+<generator themeId="GTK_OceanMagic" payTableId="GTK_OceanMagic_10773A" denomId="1000" dllFileName="OceanMagicOutcomeGen_v1" />
+<generator themeId="GTK_OceanMagic_v2" payTableId="GTK_OceanMagic_11118A" denomId="1000" dllFileName="OceanMagicOutcomeGen_v2" />
+
+<generator themeId="GTK_Lobstermania" payTableId="GTK_Lobstermania_10766A" denomId="1000" dllFileName="LobstermaniaOutcomeGen_v1" />
+
+<generator themeId="GTK_MOTGM" payTableId="GTK_MOTGM_10767A" denomId="1000" dllFileName="MOTGMOutcomeGen_v1" />
+<generator themeId="GTK_MOTGMES" payTableId="GTK_MOTGMES_10767A" denomId="1000" dllFileName="MOTGMESOutcome_v1" />
+<generator themeId="GTK_MOTGMES" payTableId="GTK_MOTGMES_ABCDEF" denomId="1000" dllFileName="MOTGMESOutcomeGen_v2" />
+<generator themeId="GTK_MOTGMES" payTableId="GTK_MOTGMES_10849A" denomId="1000" dllFileName="MOTGMESOutcomeGen_v2" />
+<generator themeId="GTK_MOTGMES_v3" payTableId="GTK_MOTGMES_11128A" denomId="1000" dllFileName="MOTGMESOutcomeGen_v3" />
+
+<generator themeId="GTK_PharaohsFortune" payTableId="GTK_PharaohsFortune_10768A" denomId="1000" dllFileName="PharaohsFortuneOutcomeGen_v1" />
+
+<generator themeId="GTK_Cats" payTableId="GTK_Cats_10774A" denomId="1000" dllFileName="CatsOutcomeGen_v1" />
+<generator themeId="GTK_Cats_v2" payTableId="GTK_Cats_11119A" denomId="1000" dllFileName="CatsOutcomeGen_v2" />
+
+<generator themeId="GTK_WayOfTheWinja" payTableId="GTK_WayOfTheWinja_10781A" denomId="1000" dllFileName="WayOfTheWinjaOutcomeGen_v1" />
+
+<generator themeId="GTK_WildWildEast" payTableId="GTK_WildWildEast_10848A" denomId="1000" dllFileName="WildWildEastOutcomeGen_v1" />
+
+<generator themeId="GTK_KnightsRealm" payTableId="GTK_KnightsRealm_10868A" denomId="1000" dllFileName="KnightsRealmOutcomeGen_v1" />
+<generator themeId="GTK_KnightsRealm" payTableId="GTK_KnightsRealm_10874A" denomId="1000" dllFileName="KnightsRealmOutcomeGen_v1" />
+
+<generator themeId="GTK_CelestialJourney" payTableId="GTK_CelestialJourney_10940A" denomId="1000" dllFileName="CelestialJourneyOutcomeGen_v1" />
+
+<generator themeId="GTK_BrilliantWilds" payTableId="GTK_BrilliantWilds_11020A" denomId="1000" dllFileName="BrilliantWildsOutcomeGen_v1" />
+
+<generator themeId="GTK_Brilliant_Wilds_v2" payTableId="GTK_Brilliant_Wilds_v2_11312A" denomId="1000" dllFileName="BrilliantWildsOutcomeGen_v2" />
+
+<generator themeId="GTK_SolarDisc_v1" payTableId="GTK_SolarDisc_v1_11211A" denomId="1000" dllFileName="SolarDiscOutcomeGen_v1" />
+
+<generator themeId="MiniGameOG" payTableId="MiniGameOG" denomId="1000" dllFileName="MiniGameOG" />
+
+</generatorsDatabase>

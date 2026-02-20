@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<xs:schema xmlns:g2sOC="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtOC" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtOC" elementFormDefault="qualified" attributeFormDefault="qualified" version="2011-06-08 v2.1.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:attributeGroup name="p_cabinetProfileExtOC">
+		<xs:annotation>
+			<xs:documentation>cabinetProfile Occupancy Meter Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="occupancyTimeOut" type="g2s:t_milliseconds" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--End of Extension.-->
+</xs:schema>

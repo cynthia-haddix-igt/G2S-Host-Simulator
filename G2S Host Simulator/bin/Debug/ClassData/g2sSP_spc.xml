@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>spc</Name>
+    <Namespace>g2sSP</Namespace>
+    <SchemaFile>g2sSPC.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>1</SchemaMode>
+    <HostOwnedDevice>false</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2s1</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sSP</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSP</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtRemoteAdjust</Prefix>
+      <Declaration>http://www.gamingstandards.com/igt/schemas/SPCRemoteAdjust</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtSPCAlias</Prefix>
+      <Declaration>http://www.gamingstandards.com/igt/schemas/SPCAlias</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>ns1</Prefix>
+      <Declaration>http://www.gamingstandards.com/igt/schemas/SPCRemoteAdjust</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getSpcAdjustmentLog</HostRequest>
+      <EgmResponse>spcAdjustmentLogList</EgmResponse>
+      <Namespace>igtRemoteAdjust</Namespace>
+      <SchemaFile>igtSPCRemoteAdjustmentExt.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getSpcAdjustmentLogStatus</HostRequest>
+      <EgmResponse>spcAdjustmentLogStatus</EgmResponse>
+      <Namespace>igtRemoteAdjust</Namespace>
+      <SchemaFile>igtSPCRemoteAdjustmentExt.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getSpcLog</HostRequest>
+      <EgmResponse>spcLogList</EgmResponse>
+      <Namespace>g2sSP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getSpcLogStatus</HostRequest>
+      <EgmResponse>spcLogStatus</EgmResponse>
+      <Namespace>g2sSP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getSpcProfile</HostRequest>
+      <EgmResponse>spcProfile</EgmResponse>
+      <Namespace>g2sSP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getSpcStatus</HostRequest>
+      <EgmResponse>spcStatus</EgmResponse>
+      <Namespace>g2sSP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setSpcState</HostRequest>
+      <EgmResponse>spcStatus</EgmResponse>
+      <Namespace>g2sSP</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>spcAdjustLevel</HostRequest>
+      <EgmResponse>spcAdjustLevelAck</EgmResponse>
+      <Namespace>igtRemoteAdjust</Namespace>
+      <SchemaFile>igtSPCRemoteAdjustmentExt.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>commitSpcLevelAdjustment</EgmRequest>
+      <HostResponse>commitSpcLevelAdjustmentAck</HostResponse>
+      <Namespace>igtRemoteAdjust</Namespace>
+      <SchemaFile>igtSPCRemoteAdjustmentExt.xsd</SchemaFile>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtRemoteAdjust:commitSpcLevelAdjustmentAck g2s:transactionId="autofill" ns1:adjustmentId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>1</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>spcLevelReset</EgmRequest>
+      <HostResponse>spcLevelResetAck</HostResponse>
+      <Namespace>g2sSP</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2sSP:spcLevelResetAck g2s:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>1</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>IGT_SPX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_SPE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE002</Name>
+      <Description>Device Not Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE004</Name>
+      <Description>Device Not Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE101</Name>
+      <Description>Level Initialized</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE102</Name>
+      <Description>Level Adjusted</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE103</Name>
+      <Description>Level Update</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE104</Name>
+      <Description>Level Hit</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE105</Name>
+      <Description>Level Reset</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_SPE106</Name>
+      <Description>Level Reset Acknowledged</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SPE100</Name>
+      <Description>Adjustment Pending</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SPE101</Name>
+      <Description>Adjustment Applied</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SPE102</Name>
+      <Description>Adjustment Committed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_SPE103</Name>
+      <Description>Adjustment Failed</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

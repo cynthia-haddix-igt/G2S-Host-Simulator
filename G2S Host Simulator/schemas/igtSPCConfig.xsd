@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:igtSPCConfig="http://www.gamingstandards.com/igt/schemas/spcConfig" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:igtSPCAlias="http://www.gamingstandards.com/igt/schemas/SPCAlias" xmlns:igtPSMD="http://www.gamingstandards.com/igt/schemas/psmdConfig" targetNamespace="http://www.gamingstandards.com/igt/schemas/spcConfig" elementFormDefault="qualified" attributeFormDefault="qualified" version="2022-02-17">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeConfig.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/igt/schemas/SPCAlias" schemaLocation="igtSPCLevelAliasExt.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/igt/schemas/psmdConfig" schemaLocation="igtPSMDConfig.xsd"/>
+	<!--Class-specific Simple Data Types.-->
+	<xs:simpleType name="t_changeType">
+		<xs:annotation>
+			<xs:documentation>Change Type - Not Extensible.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_added"/>
+			<xs:enumeration value="IGT_deleted"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_changeId">
+		<xs:annotation>
+			<xs:documentation>Standard Config Identifier Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_changeExceptions">
+		<xs:annotation>
+			<xs:documentation> Change Exception Codes.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="g2s:t_exceptionCode"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_changeStatus">
+		<xs:annotation>
+			<xs:documentation>Change Statuses - Not Extensible.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_pending"/>
+			<xs:enumeration value="IGT_applied"/>
+			<xs:enumeration value="IGT_commitAck"/>
+			<xs:enumeration value="IGT_error"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:attributeGroup name="p_spcChangeLog">
+		<xs:annotation>
+			<xs:documentation>SPC Change Log Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="changeId" type="igtSPCConfig:t_changeId" use="required"/>
+		<xs:attribute name="changeState" type="igtSPCConfig:t_changeStatus" use="required"/>
+		<xs:attribute name="changeDateTime" type="g2s:t_g2sDateTime" use="required"/>
+		<xs:attribute name="changeException" type="igtSPCConfig:t_changeExceptions" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--Class-specific Complex Data Types.-->
+	<xs:complexType name="c_spcChangeLogItem">
+		<xs:annotation>
+			<xs:documentation>Config chnage Log Item Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:sequence>
+					<xs:element name="affectedSPC" type="igtSPCConfig:c_affectedSPCGroup" minOccurs="1" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="igtSPCConfig:p_spcChangeLog"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcChangeLogList">
+		<xs:annotation>
+			<xs:documentation>SPC change Log List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtSPCConfig:spcChangeLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcGroup">
+		<xs:annotation>
+			<xs:documentation>SPC Group details</xs:documentation>
+		</xs:annotation>
+		<xs:attributeGroup ref="igtSPCAlias:p_spcGroupAliasExt"/>
+	</xs:complexType>
+	<xs:complexType name="c_deleteSPCGroup">
+		<xs:annotation>
+			<xs:documentation>SPC config Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element name="spcGroup" type="igtSPCConfig:c_spcGroup" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="changeId" type="igtSPCConfig:t_changeId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcConfigTransaction">
+		<xs:annotation>
+			<xs:documentation>Config Transaction Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseTransaction">
+				<xs:attribute name="changeId" type="igtSPCConfig:t_changeId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcDeviceSelect">
+		<xs:annotation>
+			<xs:documentation>SPC device Selection Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_deviceSelect">
+				<xs:attributeGroup ref="igtSPCAlias:p_spcGroupAliasExt"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_affectedSPCGroup">
+		<xs:annotation>
+			<xs:documentation>SPC Group Info Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="igtSPCConfig:c_spcDeviceSelect">
+				<xs:attribute name="how" type="igtSPCConfig:t_changeType" use="optional" default="IGT_deleted"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcGroupInfo">
+		<xs:annotation>
+			<xs:documentation>SPC Group Info Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="igtSPCConfig:c_spcDeviceSelect">
+				<xs:attribute name="canBeDeleted" type="xs:boolean" use="optional" default="true"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_spcGroups">
+		<xs:annotation>
+			<xs:documentation>Commit Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element name="spcGroupInfo" type="igtSPCConfig:c_spcGroupInfo" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_commitSPCConfig">
+		<xs:annotation>
+			<xs:documentation>Commit Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="igtSPCConfig:c_spcConfigTransaction">
+				<xs:sequence>
+					<xs:element name="affectedSPC" type="igtSPCConfig:c_affectedSPCGroup" minOccurs="1" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="changeStatus" type="igtSPCConfig:t_changeStatus" use="required"/>
+				<xs:attribute name="changeException" type="igtSPCConfig:t_changeExceptions" use="optional" default="0"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!-- SPC config commands -->
+	<xs:element name="getSPCGroups">
+		<xs:annotation>
+			<xs:documentation>Get SPC Groups data</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcGroups">
+		<xs:annotation>
+			<xs:documentation>Get SPC Groups data</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSPCConfig:c_spcGroups">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="deleteSPCGroup">
+		<xs:annotation>
+			<xs:documentation>Delete SPC Group data</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSPCConfig:c_deleteSPCGroup">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="commitSPCConfig">
+		<xs:annotation>
+			<xs:documentation>SPC Config Commit.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSPCConfig:c_commitSPCConfig">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcConfigAck">
+		<xs:annotation>
+			<xs:documentation>SPC Config commit</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSPCConfig:c_spcConfigTransaction">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="commitSPCConfigAck">
+		<xs:annotation>
+			<xs:documentation>SPC Config commit ack</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSPCConfig:c_spcConfigTransaction">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--PSMD change Log Commands.-->
+	<xs:element name="getSPCChangeLogStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Change Log Status Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcChangeLogStatus">
+		<xs:annotation>
+			<xs:documentation>Current Change Log Status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getSPCChangeLog">
+		<xs:annotation>
+			<xs:documentation>Change Log Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcChangeLog">
+		<xs:annotation>
+			<xs:documentation>SPC Change Log Record.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSPCConfig:c_spcChangeLogItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="spcChangeLogList">
+		<xs:annotation>
+			<xs:documentation>Current SPC Change Log List.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtSPCConfig:c_spcChangeLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Wrapper.-->
+	<xs:element name="spcConfig">
+		<xs:annotation>
+			<xs:documentation>SPC Config Class.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="igtSPCConfig:getSPCGroups"/>
+						<xs:element ref="igtSPCConfig:spcGroups"/>
+						<xs:element ref="igtSPCConfig:deleteSPCGroup"/>
+						<xs:element ref="igtSPCConfig:spcConfigAck"/>
+						<xs:element ref="igtSPCConfig:commitSPCConfig"/>
+						<xs:element ref="igtSPCConfig:commitSPCConfigAck"/>
+						<xs:element ref="igtSPCConfig:getSPCChangeLogStatus"/>
+						<xs:element ref="igtSPCConfig:spcChangeLogStatus"/>
+						<xs:element ref="igtSPCConfig:getSPCChangeLog"/>
+						<xs:element ref="igtSPCConfig:spcChangeLogList"/>
+						<xs:element ref="igtPSMD:applyPSMDConfig" id="removeMeG2SMess1"/>
+						<xs:any namespace="##other" processContents="lax"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

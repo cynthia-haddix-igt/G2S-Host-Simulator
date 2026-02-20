@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 (http://www.altova.com) by Ethan Tower (private) -->
+<!--Copyright 2009 GTECH Corporation. All Rights Reserved-->
+<!--Confidential - not to be distributed without prior written authorization from GTECH-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:GtkMR="http://www.gamingStandards.com/g2s/schemas/v1.0.3/GtkMR" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingStandards.com/g2s/schemas/v1.0.3/GtkMR" elementFormDefault="qualified" attributeFormDefault="qualified" version="2009-09-29">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeConfig.xsd"/>
+	<!--Cabinet Simple Data Types-->
+	<xs:simpleType name="t_masterResetStatesBase">
+		<xs:annotation>
+			<xs:documentation>Master Reset State Types - Base Enumerations</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_pending"/>
+			<xs:enumeration value="GTK_authorized"/>
+			<xs:enumeration value="GTK_aborted"/>
+			<xs:enumeration value="GTK_cancelled"/>
+			<xs:enumeration value="GTK_inProcess"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_masterResetStates">
+		<xs:annotation>
+			<xs:documentation>Master Reset State Types - Extensible Union</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="GtkMR:t_masterResetStatesBase g2s:t_extensibleList"/>
+	</xs:simpleType>
+	<!--Cabinet Profile Attribute Group Extension-->
+	<xs:attributeGroup name="p_cabinetProfileGtkMR">
+		<xs:annotation>
+			<xs:documentation>GTECH Cabinet Profile Extension</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="masterResetAllowed" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--Cabinet Attribute Groups-->
+	<xs:attributeGroup name="p_masterReset">
+		<xs:annotation>
+			<xs:documentation>masterReset Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_authorizeItem">
+		<xs:annotation>
+			<xs:documentation>authorizeItem Atributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="hostId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="timeoutDate" type="g2s:t_g2sDateTime" use="optional"/>
+		<xs:attribute name="timeoutAction" type="g2s:t_timeoutActionTypes" use="optional" default="G2S_ignore"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_authorizeMasterReset">
+		<xs:annotation>
+			<xs:documentation>authorizeMasterReset Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+		<xs:attribute name="authorized" type="xs:boolean" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_masterResetStatus">
+		<xs:annotation>
+			<xs:documentation>masterResetStatus Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+		<xs:attribute name="masterResetStatus" type="GtkMR:t_masterResetStates" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_authorizeStatus">
+		<xs:annotation>
+			<xs:documentation>authorizeStatus Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="hostId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="authorizeStatus" type="g2s:t_authorizationStates" use="required"/>
+		<xs:attribute name="timeoutDate" type="g2s:t_g2sDateTime" use="optional"/>
+		<xs:attribute name="timeoutAction" type="g2s:t_timeoutActionTypes" use="optional" default="G2S_ignore"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_masterResetStatusAck">
+		<xs:annotation>
+			<xs:documentation>masterResetStatusAck Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_cancelMasterReset">
+		<xs:annotation>
+			<xs:documentation>cancelMasterReset Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+	</xs:attributeGroup>
+	<!--Cabinet Complex Data Types-->
+	<xs:complexType name="c_masterReset">
+		<xs:annotation>
+			<xs:documentation>masterReset Complex Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element name="authorizeList" minOccurs="0">
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="authorizeItem" maxOccurs="unbounded">
+									<xs:complexType>
+										<xs:attributeGroup ref="GtkMR:p_authorizeItem"/>
+										<xs:anyAttribute namespace="##other"/>
+									</xs:complexType>
+								</xs:element>
+							</xs:sequence>
+							<xs:anyAttribute namespace="##other"/>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+				<xs:attributeGroup ref="GtkMR:p_masterReset"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_authorizeMasterReset">
+		<xs:annotation>
+			<xs:documentation>authorizeMasterReset Complex Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="GtkMR:p_authorizeMasterReset"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_masterResetStatus">
+		<xs:annotation>
+			<xs:documentation>masterResetStatus Complex Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element name="authorizeStatusList" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>authorizeStatusList Sub-Element.</xs:documentation>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="authorizeStatus" maxOccurs="unbounded">
+									<xs:annotation>
+										<xs:documentation>authorizeStatus Sub-Element.</xs:documentation>
+									</xs:annotation>
+									<xs:complexType>
+										<xs:attributeGroup ref="GtkMR:p_authorizeStatus"/>
+										<xs:anyAttribute namespace="##other"/>
+									</xs:complexType>
+								</xs:element>
+							</xs:sequence>
+							<xs:anyAttribute namespace="##other"/>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+				<xs:attributeGroup ref="GtkMR:p_masterResetStatus"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_masterResetStatusAck">
+		<xs:annotation>
+			<xs:documentation>masterResetStatusAck Complex Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="GtkMR:p_masterResetStatusAck"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_cancelMasterReset">
+		<xs:annotation>
+			<xs:documentation>cancelMasterReset Complex Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="GtkMR:p_cancelMasterReset"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_getMasterResetStatus">
+		<xs:annotation>
+			<xs:documentation>getMasterResetStatus Complex Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Cabinet Commands-->
+	<xs:element name="masterReset">
+		<xs:annotation>
+			<xs:documentation>masterReset Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="GtkMR:c_masterReset">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="authorizeMasterReset">
+		<xs:annotation>
+			<xs:documentation>authorizateMasterReset Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="GtkMR:c_authorizeMasterReset">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="masterResetStatus">
+		<xs:annotation>
+			<xs:documentation>masterResetStatus Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="GtkMR:c_masterResetStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="masterResetStatusAck">
+		<xs:annotation>
+			<xs:documentation>masterResetStatus Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="GtkMR:c_masterResetStatusAck">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="cancelMasterReset">
+		<xs:annotation>
+			<xs:documentation>cancelMasterReset Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="GtkMR:c_cancelMasterReset">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getMasterResetStatus">
+		<xs:annotation>
+			<xs:documentation>getMasterResetStatus Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="GtkMR:c_getMasterResetStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--End of Extension.-->
+</xs:schema>

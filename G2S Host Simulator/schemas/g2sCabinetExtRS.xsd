@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp2 (http://www.altova.com) by Justin White (SPIELO / GTECH) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2sRS="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtRS" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtRS" elementFormDefault="qualified" attributeFormDefault="qualified" version="2012-6-14 v1.0">
+	<!--cabinetProfile extended attribute group-->
+	<xs:attributeGroup name="p_cabinetProfileExtRS">
+		<xs:annotation>
+			<xs:documentation>cabinetProfile Extension</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="reelStop" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--End of Extension-->
+</xs:schema>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:g2sGRT="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtGRT" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtGRT" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:attributeGroup name="p_groupTheme">
+		<xs:annotation>
+			<xs:documentation>group theme identififer</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="groupThemeId" type="g2s:t_uniqueIdentifier64" use="optional" default="G2S_none"/>
+	</xs:attributeGroup>
+</xs:schema>

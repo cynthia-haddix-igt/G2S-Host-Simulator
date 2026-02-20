@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<xs:schema xmlns:g2sGT="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtGT" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:g2s1="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtGT" elementFormDefault="qualified" attributeFormDefault="qualified" version="2011-06-08 v2.1.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeClasses.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" schemaLocation="g2sIncludeGlobalExt1.xsd"/>
+	<!--Class-specific Attribute Group.-->
+	<xs:attributeGroup name="p_gameThemeProfile">
+		<xs:annotation>
+			<xs:documentation>gameThemeProfile Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="themeId" type="g2s:t_themeId" use="required"/>
+		<xs:attribute name="themeName" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="128"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="configurationId" type="g2s:t_configurationId" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--Class-specific Complex Daya Types.-->
+	<xs:complexType name="c_gameThemeProfile">
+		<xs:annotation>
+			<xs:documentation>gameThemeProfile Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2sGT:p_gameThemeProfile"/>
+				<xs:attributeGroup ref="g2s1:p_configurationExt1"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Game Theme Profile Elements.-->
+	<xs:element name="getGameThemeProfile">
+		<xs:annotation>
+			<xs:documentation>getGameThemeProfile Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameThemeProfile">
+		<xs:annotation>
+			<xs:documentation>gameThemeProfile Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sGT:c_gameThemeProfile">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Wrapper.-->
+	<xs:element name="gameTheme">
+		<xs:annotation>
+			<xs:documentation>Game Theme Class Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="g2sGT:getGameThemeProfile"/>
+						<xs:element ref="g2sGT:gameThemeProfile"/>
+						<xs:any namespace="##other" processContents="lax"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--End of Class.-->
+</xs:schema>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2017 sp2 (x64) (http://www.altova.com) by International Game Technology (International Game Technology) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:g2s1="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" xmlns:igtEBP="http://www.gamingstandards.com/igt/schemas/EBP" targetNamespace="http://www.gamingstandards.com/igt/schemas/EBP" elementFormDefault="qualified" attributeFormDefault="qualified" version="2023-02-03 v1.0.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" schemaLocation="g2sIncludeGlobalExt1.xsd"/>
+	<!--Class-specific Simple Data Types.-->
+	<!--Class-specific Attribute Groups.-->
+	<xs:attributeGroup name="p_ebpProfile">
+		<xs:annotation>
+			<xs:documentation>EBP Configuration Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="g2sEGMId" type="g2s:t_egmId" use="required"/>
+	</xs:attributeGroup>
+	<!--Class-specific Complex Data Types.-->
+	<xs:complexType name="c_ebpStatus">
+		<xs:annotation>
+			<xs:documentation>SPC Status  Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_deviceStatus"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_setEbpState">
+		<xs:annotation>
+			<xs:documentation>setSpcState Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_setDeviceState"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_ebpProfile">
+		<xs:annotation>
+			<xs:documentation>Identification EBP Configuration Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2s:p_deviceProfile"/>
+				<xs:attributeGroup ref="igtEBP:p_ebpProfile"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Class Status Commands.-->
+	<xs:element name="getEbpStatus">
+		<xs:annotation>
+			<xs:documentation>EBP Status Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ebpStatus">
+		<xs:annotation>
+			<xs:documentation>EBP Status Response.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtEBP:c_ebpStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setEbpState">
+		<xs:annotation>
+			<xs:documentation>Set EBP State Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtEBP:c_setEbpState">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Profile Commands.-->
+	<xs:element name="getEbpProfile">
+		<xs:annotation>
+			<xs:documentation>Request EBP Configuration.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ebpProfile">
+		<xs:annotation>
+			<xs:documentation>EBP Configuration.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtEBP:c_ebpProfile">
+					<xs:attributeGroup ref="g2s1:p_configurationExt1"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Transaction Elements.-->
+	<!--Class Log Elements.-->
+	<!--Class Wrapper.-->
+	<xs:element name="ebp">
+		<xs:annotation>
+			<xs:documentation>EGM Bank Progressive</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="igtEBP:getEbpStatus"/>
+						<xs:element ref="igtEBP:ebpStatus"/>
+						<xs:element ref="igtEBP:setEbpState"/>
+						<xs:element ref="igtEBP:getEbpProfile"/>
+						<xs:element ref="igtEBP:ebpProfile"/>
+						<xs:any namespace="##other" processContents="lax"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--End of Class.-->
+</xs:schema>

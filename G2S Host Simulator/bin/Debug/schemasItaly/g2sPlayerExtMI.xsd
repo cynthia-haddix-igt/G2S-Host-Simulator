@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<xs:schema xmlns:g2sMI="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sMI" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sMI" elementFormDefault="qualified" attributeFormDefault="qualified" version="2012-02-01 v2.2">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!--Attribute Groups-->
+	<xs:attributeGroup name="p_playerProfileExtMI">
+		<xs:annotation>
+			<xs:documentation>playerProfile Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="useMultipleIdDevices" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="failedMessage" type="g2s:t_textMessage" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_validationDevice">
+		<xs:annotation>
+			<xs:documentation>validationDevice Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+		<xs:attribute name="idReaderId" use="required">
+			<xs:simpleType>
+				<xs:restriction base="g2s:t_deviceId">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="idReaderLinked" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--Complex Data Types-->
+	<xs:complexType name="c_getValidationDevices">
+		<xs:annotation>
+			<xs:documentation>getValidationDevices Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_validationDeviceList">
+		<xs:annotation>
+			<xs:documentation>validationDeviceList Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2sMI:validationDevice" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_validationDevice">
+		<xs:annotation>
+			<xs:documentation>validationDevice Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2sMI:p_validationDevice"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Elements-->
+	<xs:element name="getValidationDevices">
+		<xs:annotation>
+			<xs:documentation>getValidationDevices Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sMI:c_getValidationDevices">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="validationDeviceList">
+		<xs:annotation>
+			<xs:documentation>validationDeviceList Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sMI:c_validationDeviceList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="validationDevice">
+		<xs:annotation>
+			<xs:documentation>validationDevice Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2sMI:c_validationDevice">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--End of Extension-->
+</xs:schema>

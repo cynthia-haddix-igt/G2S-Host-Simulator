@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<xs:schema xmlns:g2sOC="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtOC" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtOC" elementFormDefault="qualified" attributeFormDefault="qualified" version="2012-04-20 v2.1.0">
+	<xs:simpleType name="t_cabinetMetersExtOC">
+		<xs:annotation>
+			<xs:documentation>cabinetMeters Occupancy Meters Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_occupancy"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--End of Extension.-->
+</xs:schema>

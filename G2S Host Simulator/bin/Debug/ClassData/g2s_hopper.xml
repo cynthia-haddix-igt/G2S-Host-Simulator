@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>hopper</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sHopper.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getHopperProfile</HostRequest>
+      <EgmResponse>hopperProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getHopperStatus</HostRequest>
+      <EgmResponse>hopperStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setHopperState</HostRequest>
+      <EgmResponse>hopperStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented />
+  <ErrorCodes />
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_HPE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE002</Name>
+      <Description>Device Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE004</Name>
+      <Description>Device Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE099</Name>
+      <Description>Device Faults Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE101</Name>
+      <Description>Hopper Empty</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE102</Name>
+      <Description>Hopper Full</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE103</Name>
+      <Description>Hopper Jammed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE104</Name>
+      <Description>Hopper Below High Water Mark</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE105</Name>
+      <Description>Hopper Above High Water Mark</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE106</Name>
+      <Description>Hopper Below Low Water Mark</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE107</Name>
+      <Description>Hopper Above Low Water Mark</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE108</Name>
+      <Description>Hopper Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE109</Name>
+      <Description>Extra Coins Paid</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE110</Name>
+      <Description>Runaway Hopper</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE111</Name>
+      <Description>Dispenser Door Opened</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE112</Name>
+      <Description>Dispenser Door Closed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE113</Name>
+      <Description>Coins Dispensed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE901</Name>
+      <Description>Device Disconnected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE902</Name>
+      <Description>Device Connected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE903</Name>
+      <Description>Device Firmware Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE904</Name>
+      <Description>Device Mechanical Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE905</Name>
+      <Description>Device Optical Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE906</Name>
+      <Description>Device Component Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE907</Name>
+      <Description>Device Non-Volatile Memory Fault</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_HPE908</Name>
+      <Description>Illegal Activity Detected</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

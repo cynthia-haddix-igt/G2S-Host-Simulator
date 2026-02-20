@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>idReader</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sIdReader.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>idFltr</Prefix>
+      <Declaration>http://g2s.igt.com/idReader/idNumberFilter/v1.0.0</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getIdReaderProfile</HostRequest>
+      <EgmResponse>idReaderProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getIdReaderStatus</HostRequest>
+      <EgmResponse>idReaderStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setIdReaderState</HostRequest>
+      <EgmResponse>idReaderStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setIdValidation</HostRequest>
+      <EgmResponse>idReaderStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>getIdValidation</EgmRequest>
+      <HostResponse>setIdValidation</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:setIdValidation g2s:idNumber="autofill" g2s:idType="G2S_player" g2s:idValidDateTime="2014-04-30T20:26:58.117-00:00" g2s:idValidSource="G2S_host" g2s:idState="G2S_active" g2s:idPreferName="Rick" g2s:idFullName="Richard Smith" g2s:idClass="class 0" g2s:localeId="EN_US" g2s:playerId="777" g2s:idValidExpired="false" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_IDX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_IDX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_IDX003</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_IDX004</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_IDX005</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_IDX006</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_IDE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE002</Name>
+      <Description>Device Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE004</Name>
+      <Description>ID Reader Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE099</Name>
+      <Description>Device Faults Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE101</Name>
+      <Description>Valid ID Presented</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE102</Name>
+      <Description>Invalid ID Presented</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE103</Name>
+      <Description>ID Cleared From Reader</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE104</Name>
+      <Description>ID Validated Offline</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE105</Name>
+      <Description>Unable To Validate Id Offline</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE106</Name>
+      <Description>Validation Information Changed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE107</Name>
+      <Description>ID Validation Expired (ID Abandoned)</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE108</Name>
+      <Description>Invalid Validation Information Received</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE901</Name>
+      <Description>Device Disconnected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE902</Name>
+      <Description>Device Connected</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE903</Name>
+      <Description>Device Firmware Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE904</Name>
+      <Description>Device Mechanical Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE905</Name>
+      <Description>Device Optical Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE906</Name>
+      <Description>Device Component Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_IDE907</Name>
+      <Description>Device Non-Volatile Memory Failure</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_IDE101</Name>
+      <Description>ID Presented</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_IDE102</Name>
+      <Description>ID Presented Removed</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

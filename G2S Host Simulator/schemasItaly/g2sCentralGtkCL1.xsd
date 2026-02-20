@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp2 (http://www.altova.com) by Jwhite (SPIELO / GTECH) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gtkcl1="http://www.gtech.com/gtk/CentralExtv1.0" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gtech.com/gtk/CentralExtv1.0" elementFormDefault="qualified" attributeFormDefault="qualified" version="2010-01-22">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:attributeGroup name="p_gameSession">
+		<xs:annotation>
+			<xs:documentation>Game Session Attribute Group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="gameSessionId" type="g2s:t_sessionId" use="optional" default="0"/>
+	</xs:attributeGroup>
+</xs:schema>

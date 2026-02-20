@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp2 (http://www.altova.com) by Justin White (SPIELO / GTECH) -->
+<xs:schema xmlns:g2sCR="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sCR" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sCR" elementFormDefault="qualified" attributeFormDefault="qualified" version="2012-09-21 v2.2">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:attributeGroup name="p_loadContentExtCR">
+		<xs:annotation>
+			<xs:documentation>loadContent Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="emdiConnectionRequired" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="emdiReconnectTimer" type="g2s:t_milliseconds" use="optional" default="30000"/>
+	</xs:attributeGroup>
+	<!--End of Extension.-->
+</xs:schema>

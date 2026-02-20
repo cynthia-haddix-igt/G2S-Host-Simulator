@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<xs:schema xmlns:g2s2="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext2" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext2" elementFormDefault="qualified" attributeFormDefault="qualified" version="2011-06-21 v2.1.0">
+	<!--New Simple Data Types. -->
+	<xs:simpleType name="t_idReaderTypesExt2">
+		<xs:annotation>
+			<xs:documentation>idReaderTypes Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_facialScan"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--End of Extension.-->
+</xs:schema>

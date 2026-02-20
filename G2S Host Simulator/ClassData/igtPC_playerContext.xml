@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>playerContext</Name>
+    <Namespace>igtPC</Namespace>
+    <SchemaFile>igtPlayerContext.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtPC</Prefix>
+      <Declaration>http://g2s.igt.com/playerContext/v1.0.0</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>applicationData</HostRequest>
+      <EgmResponse>applicationDataAck</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>createPlayerIdStatus</HostRequest>
+      <EgmResponse>createPlayerIdStatusAck</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPlayerContextLog</HostRequest>
+      <EgmResponse>playerContextLogList</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPlayerContextLogStatus</HostRequest>
+      <EgmResponse>playerContextLogStatus</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPlayerContextProfile</HostRequest>
+      <EgmResponse>playerContextProfile</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPlayerContextStatus</HostRequest>
+      <EgmResponse>playerContextStatus</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>playerContextData</HostRequest>
+      <EgmResponse>playerContextDataAck</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>playerContextHeartbeat</HostRequest>
+      <EgmResponse>playerContextHeartbeatAck</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>playerIdUpdate</HostRequest>
+      <EgmResponse>playerIdUpdateAck</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>reprintTicketStatus</HostRequest>
+      <EgmResponse>reprintTicketStatusAck</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>secondPlayerIdPresented</HostRequest>
+      <EgmResponse>secondPlayerIdPresentedAck</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setPlayerContextState</HostRequest>
+      <EgmResponse>playerContextStatus</EgmResponse>
+      <Namespace>igtPC</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>cancelPlayerContextUpdate</EgmRequest>
+      <HostResponse>cancelPlayerContextUpdateAck</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:cancelPlayerContextUpdateAck igtPC:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>checkoutPlayerContext</EgmRequest>
+      <HostResponse>playerContextData</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:playerContextData igtPC:playerId="autofill" igtPC:applicationId="autofill" igtPC:updateCount="1" igtPC:monetaryValue="0"&gt;&lt;igtPC:playerContextData&gt;JwAYABgAEwATAAkABABjAAQABAA=&lt;/igtPC:playerContextData&gt;&lt;/igtPC:playerContextData&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>createPlayerId</EgmRequest>
+      <HostResponse>createPlayerIdStatus</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:createPlayerIdStatus igtPC:transactionId="autofill" igtPC:applicationId="autofill" igtPC:playerId="91" igtPC:playerIdCreationStatus="IGT_created" igtPC:textMessage="" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>forceUnlock</EgmRequest>
+      <HostResponse>forceUnlockAck</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:forceUnlockAck igtPC:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>forceUnlockAll</EgmRequest>
+      <HostResponse>forceUnlockAllAck</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:forceUnlockAllAck igtPC:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>gameExit</EgmRequest>
+      <HostResponse>gameExitAck</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:gameExitAck igtPC:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>lockPlayerContext</EgmRequest>
+      <HostResponse>lockPlayerContextAck</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:lockPlayerContextAck igtPC:transactionId="autofill" igtPC:playerId="autofill" igtPC:applicationId="autofill" igtPC:lockEgmId="egmId" igtPC:updateCount="0" igtPC:monetaryValue="0"&gt;&lt;igtPC:playerContextData&gt;AAAAAAAAAAAAAAAAAAAAAAAAAAA=&lt;/igtPC:playerContextData&gt;&lt;/igtPC:lockPlayerContextAck&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>reprintPlayerTicket</EgmRequest>
+      <HostResponse>reprintTicketStatus</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:reprintTicketStatus igtPC:transactionId="autofill" igtPC:ticketReprintStatus="IGT_pending" igtPC:textMessage="" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>requestApplicationData</EgmRequest>
+      <HostResponse>applicationData</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:applicationData igtPC:applicationId="autofill"&gt;&lt;igtPC:applicationData&gt;gErMSoBc1kw=&lt;/igtPC:applicationData&gt;&lt;/igtPC:applicationData&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>requestPlayerContextUpdate</EgmRequest>
+      <HostResponse>requestPlayerContextUpdateAck</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:requestPlayerContextUpdateAck igtPC:transactionid="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>unlockPlayerContext</EgmRequest>
+      <HostResponse>unlockPlayerContextAck</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:unlockPlayerContextAck igtPC:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>updatePlayerContext</EgmRequest>
+      <HostResponse>updatePlayerContextAck</HostResponse>
+      <Namespace>igtPC</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtPC:updatePlayerContextAck igtPC:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>IGT_PCX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_PCX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_PCX003</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_PCX004</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_PCX005</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_PCX006</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_PCX007</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_PCX008</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>IGT_PCE001</Name>
+      <Description>playerContext Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE002</Name>
+      <Description>playerContext Device Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE003</Name>
+      <Description>playerContext Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE004</Name>
+      <Description>playerContext Device Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE005</Name>
+      <Description>Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE006</Name>
+      <Description>Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE101</Name>
+      <Description>Player Id Pending Creation</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE102</Name>
+      <Description>Player Id Created</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE103</Name>
+      <Description>Player Context Updated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE104</Name>
+      <Description>Player Context Locked</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE105</Name>
+      <Description>Player Context Unlocked</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE106</Name>
+      <Description>Application Data Updated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE107</Name>
+      <Description>Player Context Force Unlock</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE108</Name>
+      <Description>Player Context Force Unlock All</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE109</Name>
+      <Description>Player Ticket Pending Reprint</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE110</Name>
+      <Description>Player Ticket Reprint Complete</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE111</Name>
+      <Description>Request Player Context Updates</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE112</Name>
+      <Description>Cancel Player Context Updates</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE113</Name>
+      <Description>Game Exit</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE114</Name>
+      <Description>Related Device Structure Changed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE115</Name>
+      <Description>Player Context Host Communications Lost</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE116</Name>
+      <Description>Player Context Host Communications Restored</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE117</Name>
+      <Description>Player Context Transaction Error</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE118</Name>
+      <Description>Invalid applicationData Format</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE119</Name>
+      <Description>Invalid playerContextData Format</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_PCE120</Name>
+      <Description>Heartbeat Timer Timed Out</Description>
+    </EventCode>
+  </EventCodes>
+  <Heartbeat>
+    <HeartbeatXml>&lt;igtPC:playerContextHeartbeat /&gt;</HeartbeatXml>
+  </Heartbeat>
+</HostSimClass>

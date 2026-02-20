@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2016 rel. 2 sp1 (x64) (http://www.altova.com) by International Game Technology (International Game Technology) -->
+<xs:schema xmlns:gpPCC="http://g2s.igt.com/gpPCC/v1.0.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://g2s.igt.com/gpPCC/v1.0.0" elementFormDefault="qualified" attributeFormDefault="qualified" version="0.1">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:simpleType name="t_authority">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="10"/>
+			<xs:pattern value="([-_0-9A-Za-z])*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_descriptions">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="240"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_linkId">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="64"/>
+			<xs:pattern value="([-_0-9A-Za-z])*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:attributeGroup name="p_pccActiveDenom">
+		<xs:attribute name="pccLinkId" type="gpPCC:t_linkId" use="optional" default=""/>
+		<xs:attribute name="pccAuthority" type="gpPCC:t_authority" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_pccGameDenom">
+		<xs:attribute name="pccConfigRequired" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<xs:complexType name="c_description">
+		<xs:attribute name="localeId" type="g2s:t_localeId" use="required"/>
+		<xs:attribute name="description" type="gpPCC:t_descriptions" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_descriptionList">
+		<xs:sequence>
+			<xs:element ref="gpPCC:description" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_denomination">
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_denominationList">
+		<xs:sequence>
+			<xs:element ref="gpPCC:denomination" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_pccConfiguration">
+		<xs:sequence>
+			<xs:element ref="gpPCC:descriptionList"/>
+			<xs:element ref="gpPCC:denominationList"/>
+		</xs:sequence>
+		<xs:attribute name="pccLinkId" type="gpPCC:t_linkId" use="required"/>
+		<xs:attribute name="pccAuthority" type="gpPCC:t_authority" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_pccConfigList">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="gpPCC:pccConfiguration" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="description">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gpPCC:c_description">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="descriptionList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gpPCC:c_descriptionList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="denomination">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gpPCC:c_denomination">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="denominationList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gpPCC:c_denominationList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="pccConfiguration">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gpPCC:c_pccConfiguration">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="pccConfigList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gpPCC:c_pccConfigList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getPccConfigList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

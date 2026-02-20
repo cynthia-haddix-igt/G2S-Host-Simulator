@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--chooser config Class Extension.-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gtkChooser="http://www.gtech.com/gtk/Chooser" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gtech.com/gtk/Chooser" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!-- Chooser Simple Data Type-->
+	<xs:attributeGroup name="p_chooserGameCombo">
+		<xs:attribute name="gamePlayId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="themeId" type="g2s:t_themeId" use="required"/>
+		<xs:attribute name="paytableId" type="g2s:t_paytableId" use="required"/>
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_chooserGameComboPosPriority">
+		<xs:attributeGroup ref="gtkChooser:p_chooserGameCombo"/>
+		<xs:attribute name="gameComboPosPriority" type="xs:int" use="optional"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_gameComboTag">
+		<xs:attribute name="value" type="xs:string" use="optional" default=""/>
+	</xs:attributeGroup>
+	<!-- Chooser Complex Data Types.-->
+	<xs:complexType name="c_gameComboTag">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtkChooser:p_gameComboTag"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="gameComboTag">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtkChooser:c_gameComboTag">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_gameComboData">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="gtkChooser:gameComboTag" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="gtkChooser:p_chooserGameComboPosPriority"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="gameComboData">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtkChooser:c_gameComboData">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_chooserProfile">
+		<xs:annotation>
+			<xs:documentation>Chooser Profile Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="gtkChooser:gameComboData" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="g2s:p_deviceProfile"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!-- chooser Commands.-->
+	<xs:element name="getChooserProfile">
+		<xs:annotation>
+			<xs:documentation>Request Business Logic Profile.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="chooserProfile">
+		<xs:annotation>
+			<xs:documentation>Chooser Profile.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtkChooser:c_chooserProfile">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Wrapper.-->
+	<xs:element name="chooser">
+		<xs:annotation>
+			<xs:documentation>Chooser Class.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="gtkChooser:getChooserProfile"/>
+						<xs:element ref="gtkChooser:chooserProfile"/>
+						<xs:any namespace="##other" processContents="lax"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

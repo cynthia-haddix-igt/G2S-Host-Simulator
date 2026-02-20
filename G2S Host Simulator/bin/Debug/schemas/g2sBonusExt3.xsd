@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:g2s3="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext3" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext3" elementFormDefault="qualified" attributeFormDefault="qualified" version="2014-02-14 v2.2">
+	<xs:attributeGroup name="p_bonusProfileExt3">
+		<xs:annotation>
+			<xs:documentation>bonusProfile Element Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="usePlayerIdReader" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--End of Extension.-->
+</xs:schema>

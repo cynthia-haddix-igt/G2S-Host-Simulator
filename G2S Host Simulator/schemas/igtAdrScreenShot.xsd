@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2013 rel. 2 sp1 (x64) (http://www.altova.com) by yan meunier (Spielo) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2sADR="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:igtScreenshot="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR/screenshot" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR/screenshot" elementFormDefault="qualified" attributeFormDefault="qualified" version="2017-02-20 v1.0.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" schemaLocation="g2sAdr.xsd"/>
+	<!-- Attribute Groups.-->
+	<xs:attributeGroup name="p_adrProfileScreenshotExt">
+		<xs:annotation>
+			<xs:documentation>ADR Profile Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="screenshotLife" type="xs:integer" use="optional" default="30"/>
+		<xs:attribute name="screenshotSupported" type="xs:boolean" use="optional" default="true"/>
+		<xs:attribute name="minScreenshotListEntries" use="optional" default="5">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="minScreenshotLogEntries" use="optional" default="35">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_screenshotTarget">
+		<xs:annotation>
+			<xs:documentation>Screenshot Capture Info.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="screenshotId" type="g2s:t_moduleId" use="required"/>
+		<xs:attribute name="reasonCode" type="g2s:t_reasonCodes" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_screenshotInfo">
+		<xs:annotation>
+			<xs:documentation>ADR Data Capture Info.</xs:documentation>
+		</xs:annotation>
+		<xs:attributeGroup ref="igtScreenshot:p_screenshotTarget"/>
+		<xs:attribute name="screenshotDescription" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="256"/>
+					<xs:minLength value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_screenshotStatus">
+		<xs:annotation>
+			<xs:documentation>ADR Data log parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attributeGroup ref="igtScreenshot:p_screenshotInfo"/>
+		<xs:attribute name="screenshotState" type="g2sADR:t_adrStates" use="required"/>
+		<xs:attribute name="activityDateTime" type="g2s:t_g2sDateTime" use="optional"/>
+		<xs:attribute name="screenshotException" type="g2sADR:t_adrExceptions" use="optional" default="0"/>
+		<xs:attribute name="overwrite" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!-- Complex types -->
+	<xs:complexType name="c_screenshotStatus">
+		<xs:annotation>
+			<xs:documentation>ADR Screenshot Status Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="igtScreenshot:p_screenshotStatus"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_screenshotList">
+		<xs:annotation>
+			<xs:documentation>ADR Screenshot List Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtScreenshot:screenshotStatus" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_screenshotLog">
+		<xs:annotation>
+			<xs:documentation>ADR Screenshot Log Entry Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:attributeGroup ref="igtScreenshot:p_screenshotStatus"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_screenshotLogList">
+		<xs:annotation>
+			<xs:documentation>ADR Screenshot Log List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtScreenshot:screenshotLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!-- igtGOC commands -->
+	<xs:element name="createScreenshot">
+		<xs:annotation>
+			<xs:documentation>Create a screenshot and add to the ScreenshotList.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:attributeGroup ref="igtScreenshot:p_screenshotInfo"/>
+					<xs:attribute name="overwrite" type="xs:boolean" use="optional" default="false"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="deleteScreenshot">
+		<xs:annotation>
+			<xs:documentation>Delete Data Capture and remove from the List.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:attributeGroup ref="igtScreenshot:p_screenshotTarget"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getScreenshotStatus">
+		<xs:annotation>
+			<xs:documentation>Request ADR Data Capure Status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:attribute name="screenshotId" type="g2s:t_moduleId" use="required"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="screenshotStatus">
+		<xs:annotation>
+			<xs:documentation>ADR Screenshot Status Element (also Screenshot Status Command)</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtScreenshot:c_screenshotStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="screenshotStatusAck">
+		<xs:annotation>
+			<xs:documentation>ADR Screenshot Status Ack of the screenshotStatus Command</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getScreenshotList">
+		<xs:annotation>
+			<xs:documentation>Request ADR Screenshot List</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="screenshotList">
+		<xs:annotation>
+			<xs:documentation>List of Current ADR Screenshots</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtScreenshot:c_screenshotList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getScreenshotLogStatus">
+		<xs:annotation>
+			<xs:documentation>Request ADR Screenshot Log Status</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="screenshotLogStatus">
+		<xs:annotation>
+			<xs:documentation>Current ADR Screenshot Log Status</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getScreenshotLog">
+		<xs:annotation>
+			<xs:documentation>Request ADR Screenshot Log</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="screenshotLog">
+		<xs:annotation>
+			<xs:documentation>ADR Data Log Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtScreenshot:c_screenshotLog">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="screenshotLogList">
+		<xs:annotation>
+			<xs:documentation>ADR Screenshot Log List</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtScreenshot:c_screenshotLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

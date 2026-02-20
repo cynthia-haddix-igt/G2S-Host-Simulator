@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp2 (http://www.altova.com) by Justin White (SPIELO / GTECH) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2sIT="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtIT" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtIT" elementFormDefault="qualified" attributeFormDefault="qualified" version="2013-01-30 v1.1">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!--cabinetProfile extended attribute group-->
+	<xs:attributeGroup name="p_cabinetProfileExtIT">
+		<xs:annotation>
+			<xs:documentation>cabinetProfile Extension</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="idleText" type="g2s:t_textMessage" use="optional" default="Insert Money to Play"/>
+	</xs:attributeGroup>
+	<!--End of extension-->
+</xs:schema>

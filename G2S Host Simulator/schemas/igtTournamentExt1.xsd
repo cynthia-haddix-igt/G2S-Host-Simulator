@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtTourExt1="http://g2s.igt.com/tournament/v1.0.0/Ext1" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://g2s.igt.com/tournament/v1.0.0/Ext1" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:attributeGroup name="p_countdownDuration">
+		<xs:annotation>
+			<xs:documentation>Countdown duration complex type</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="countdownDuration" type="g2s:t_milliseconds" use="optional" default="0"/>
+	</xs:attributeGroup>
+</xs:schema>

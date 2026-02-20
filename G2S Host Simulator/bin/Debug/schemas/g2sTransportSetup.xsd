@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2013 (x64) (http://www.altova.com) by IGT (International Game Technology) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" elementFormDefault="qualified" attributeFormDefault="qualified" version="1.0.3">
+	<xs:include schemaLocation="g2sCommConfig.xsd"/>
+	<xs:include schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:simpleType name="t_certType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="pem"/>
+			<xs:enumeration value="der"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_locationType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="file"/>
+			<xs:enumeration value="safestorage"/>
+			<xs:enumeration value="http"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_cabinetType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Default"/>
+			<xs:enumeration value="MJP"/>
+			<xs:enumeration value="MLP"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Class-specific Attribute Groups.-->
+	<xs:attributeGroup name="p_keyInfo">
+		<xs:attribute name="publicKeyLocation" type="xs:string" use="optional"/>
+		<xs:attribute name="publicKeyLocationType" type="g2s:t_locationType" use="optional"/>
+		<xs:attribute name="privateKeyLocation" type="xs:string" use="optional"/>
+		<xs:attribute name="privateKeyLocationType" type="g2s:t_locationType" use="optional"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_certInfo">
+		<xs:attribute name="certLocation" type="xs:string" use="optional"/>
+		<xs:attribute name="locationType" type="g2s:t_locationType" use="optional"/>
+		<xs:attribute name="certType" type="g2s:t_certType" use="optional"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_hostInfo">
+		<xs:attribute name="location" type="g2s:t_transportLocation" use="required"/>
+		<xs:attribute name="hostId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="hostIndex" type="g2s:t_deviceId"/>
+		<xs:attribute name="requiredForPlay" type="xs:boolean"/>
+		<xs:attribute name="displayCommFault" type="xs:boolean"/>
+		<xs:attribute name="transport" type="xs:string"/>
+		<xs:attribute name="ignoreCmdIDOutOfOrder" type="xs:boolean"/>
+		<xs:attribute name="notifyOfDeviceStructureChange" type="xs:boolean"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_deviceInfo">
+		<xs:attribute name="ownerHostId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="deviceClass" type="g2s:t_deviceClass" use="required"/>
+		<xs:attribute name="deviceId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="foreignDevice" type="xs:boolean" use="optional"/>
+	</xs:attributeGroup>
+	<!--Class-specific Complex Data Types.-->
+	<xs:complexType name="c_host">
+		<xs:sequence>
+			<xs:element name="compression" type="xs:boolean" minOccurs="0"/>
+			<xs:element name="ownedDevice" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="g2s:c_ownedDevice"/>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="configDevice" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="g2s:c_deviceSelect"/>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="guestDevice" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="g2s:c_deviceSelect"/>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attributeGroup ref="g2s:p_hostInfo"/>
+		<xs:attributeGroup ref="g2s:p_certInfo"/>
+	</xs:complexType>
+	<xs:complexType name="c_transportInfo">
+		<xs:attribute name="secureProtocolPrefix" type="xs:string"/>
+		<xs:attribute name="protocolPrefix" type="xs:string"/>
+		<xs:attribute name="location" type="xs:string"/>
+		<xs:attribute name="name" type="xs:string"/>
+	</xs:complexType>
+	<xs:complexType name="c_transportSetup">
+		<xs:sequence>
+			<xs:sequence>
+				<xs:element name="commConfigHost" minOccurs="0">
+					<xs:complexType>
+						<xs:complexContent>
+							<xs:extension base="g2s:c_host"/>
+						</xs:complexContent>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="host" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:complexContent>
+							<xs:extension base="g2s:c_host"/>
+						</xs:complexContent>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:element name="SSLInfo" minOccurs="0">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="g2s:c_sslInfo"/>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:sequence>
+				<xs:element name="defaultTransport" type="g2s:c_transportInfo"/>
+				<xs:element name="additionalTransports" type="g2s:c_transportInfo" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:sequence>
+		<xs:attribute name="eventHandlerLogSize" type="xs:unsignedInt" use="optional"/>
+		<xs:attribute name="maxHosts" type="xs:unsignedInt" use="optional"/>
+		<xs:attribute name="cabinetType" type="g2s:t_cabinetType" use="optional"/>
+		<xs:attribute name="egmId" type="g2s:t_egmId" use="required"/>
+		<xs:attribute name="localAddress" type="g2s:t_transportLocation" use="required"/>
+		<xs:attribute name="vendorId" type="xs:string"/>
+		<xs:attribute name="vendorName" type="xs:string"/>
+		<xs:attribute name="productId" type="xs:string"/>
+		<xs:attribute name="productName" type="xs:string"/>
+		<xs:attribute name="symmetricKey" type="xs:string"/>
+		<xs:attribute name="sbVersion" type="xs:string" use="optional"/>
+		<xs:attribute name="strictTtlChecking" type="xs:boolean"/>
+		<xs:attribute name="localPort" type="xs:unsignedInt" use="required"/>
+		<xs:attribute name="localSecurePort" type="xs:unsignedInt" use="required"/>
+		<xs:attribute name="transportNegotiationSupported" type="xs:boolean"/>
+		<xs:attribute name="serviceDiscoverySupported" type="xs:boolean"/>
+		<xs:attribute name="serialNumber" type="xs:string"/>
+	</xs:complexType>
+	<xs:complexType name="c_deviceInfo">
+		<xs:attributeGroup ref="g2s:p_deviceInfo"/>
+	</xs:complexType>
+	<xs:complexType name="c_sslInfo">
+		<xs:sequence minOccurs="0">
+			<xs:element name="caCert" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="g2s:c_cert"/>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="crl" minOccurs="0">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="g2s:c_cert"/>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attributeGroup ref="g2s:p_keyInfo"/>
+		<xs:attributeGroup ref="g2s:p_certInfo"/>
+		<xs:attribute name="caPath" type="xs:string" use="optional"/>
+		<xs:attribute name="crlPath" type="xs:string" use="optional"/>
+	</xs:complexType>
+	<xs:complexType name="c_cert">
+		<xs:attributeGroup ref="g2s:p_certInfo"/>
+	</xs:complexType>
+	<!--Class Wrapper.-->
+	<xs:element name="deviceInfo">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_deviceInfo"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="transportSetup">
+		<xs:annotation>
+			<xs:documentation>Comm Configuration Class.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_transportSetup"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

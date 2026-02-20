@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 (http://www.altova.com) by Ethan Tower (private) -->
+<xs:schema xmlns:tleIP="http://www.gamingstandards.com/g2s/schemas/v1.0.3/tleIP" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:g2s1="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/tleIP" elementFormDefault="qualified" attributeFormDefault="qualified" version="2010-03-01">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1" schemaLocation="g2sIncludeGlobalExt1.xsd"/>
+	<!--Data Types.-->
+	<xs:simpleType name="t_ipRefId">
+		<xs:annotation>
+			<xs:documentation>Message Reference Identifier.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_pinValidationId">
+		<xs:annotation>
+			<xs:documentation>PIN Validation Identifier.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:hexBinary">
+			<xs:maxLength value="1024"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Attribute Groups.-->
+	<xs:attributeGroup name="p_ipProfile">
+		<xs:annotation>
+			<xs:documentation>ipProfile Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="timeToLive" type="g2s:t_timeToLive" use="optional" default="30000"/>
+		<xs:attribute name="noMessageTimer" type="g2s:t_milliseconds" use="optional" default="30000"/>
+		<xs:attribute name="noHostText" type="g2s:t_textMessage" use="optional" default=""/>
+		<xs:attribute name="uncardedMoneyIn" type="xs:boolean" use="required"/>
+		<xs:attribute name="uncardedGamePlay" type="xs:boolean" use="required"/>
+		<xs:attribute name="sessionStartMoneyIn" type="xs:boolean" use="required"/>
+		<xs:attribute name="sessionStartGamePlay" type="xs:boolean" use="required"/>
+		<xs:attribute name="sessionStartCashOut" type="xs:boolean" use="required"/>
+		<xs:attribute name="sessionEndCashOut" type="xs:boolean" use="required"/>
+		<xs:attribute name="sessionStartPinEntry" type="xs:boolean" use="required"/>
+		<xs:attribute name="sessionStartLimit" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_authenticationDevice">
+		<xs:annotation>
+			<xs:documentation>authenticationDevice Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+		<xs:attribute name="idReaderId" use="required">
+			<xs:simpleType>
+				<xs:restriction base="g2s:t_deviceId">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="hashType" type="g2s:t_hashTypes" use="optional" default="G2S_none"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_setIpState">
+		<xs:annotation>
+			<xs:documentation>setIpState Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="enableMoneyIn" type="xs:boolean" use="required"/>
+		<xs:attribute name="enableGamePlay" type="xs:boolean" use="required"/>
+		<xs:attribute name="sessionLimit" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_ipStatus">
+		<xs:annotation>
+			<xs:documentation>ipStatus Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="hostActive" type="xs:boolean" use="optional" default="true"/>
+		<xs:attribute name="moneyInEnabled" type="xs:boolean" use="required"/>
+		<xs:attribute name="gamePlayEnabled" type="xs:boolean" use="required"/>
+		<xs:attribute name="delayValue" type="g2s:t_milliseconds" use="required"/>
+		<xs:attribute name="delayGames" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="sessionLimit" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_setIpGameDelay">
+		<xs:annotation>
+			<xs:documentation>setIpGameDelay Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="delayValue" type="g2s:t_milliseconds" use="required"/>
+		<xs:attribute name="delayGames" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_setIpMessage">
+		<xs:annotation>
+			<xs:documentation>setIpMessage Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="ipRefId" type="tleIP:t_ipRefId" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_ipMessageAck">
+		<xs:annotation>
+			<xs:documentation>ipMessageAck Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="ipRefId" type="tleIP:t_ipRefId" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_getIpKeyPair">
+		<xs:annotation>
+			<xs:documentation>getIpKeyPair Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="keyPairId" type="g2s:t_keyPairId" use="required"/>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+		<xs:attribute name="hashType" type="g2s:t_hashTypes" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_ipKeyPair">
+		<xs:annotation>
+			<xs:documentation>ipKeyPair Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="keyPairId" type="g2s:t_keyPairId" use="required"/>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+		<xs:attribute name="hashType" type="g2s:t_hashTypes" use="required"/>
+		<xs:attribute name="keyValue" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:hexBinary">
+					<xs:maxLength value="1024"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="keyPairExpiry" type="g2s:t_g2sDateTime" use="optional"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_getIpPinInfo">
+		<xs:annotation>
+			<xs:documentation>getIpPinInfo Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+		<xs:attribute name="idNumber" type="g2s:t_idNumber" use="required"/>
+		<xs:attribute name="playerId" type="g2s:t_playerId" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_ipPinInfo">
+		<xs:annotation>
+			<xs:documentation>ipPinInfo Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+		<xs:attribute name="idNumber" type="g2s:t_idNumber" use="required"/>
+		<xs:attribute name="playerId" type="g2s:t_playerId" use="required"/>
+		<xs:attribute name="requiredDevices" use="optional" default="1">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="pinEntry" type="xs:boolean" use="required"/>
+		<xs:attribute name="noPinsMsg" type="g2s:t_textMessage" use="optional" default=""/>
+		<xs:attribute name="noIdReadersMsg" type="g2s:t_textMessage" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_requiredIdReader">
+		<xs:annotation>
+			<xs:documentation>requiredIdReader Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_validateIpPin">
+		<xs:annotation>
+			<xs:documentation>validateIpPin Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+		<xs:attribute name="idNumber" type="g2s:t_idNumber" use="required"/>
+		<xs:attribute name="playerId" type="g2s:t_playerId" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_playerPin">
+		<xs:annotation>
+			<xs:documentation>playerPin Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="keyPairId" type="g2s:t_keyPairId" use="required"/>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+		<xs:attribute name="authCode" type="g2s:t_authCode" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_validateIpAck">
+		<xs:annotation>
+			<xs:documentation>validateIpAck Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="idReaderType" type="g2s:t_idReaderTypes" use="required"/>
+		<xs:attribute name="idNumber" type="g2s:t_idNumber" use="required"/>
+		<xs:attribute name="playerId" type="g2s:t_playerId" use="required"/>
+		<xs:attribute name="pinValidationId" type="tleIP:t_pinValidationId" use="optional" default=""/>
+	</xs:attributeGroup>
+	<!--Complex Data Types.-->
+	<xs:complexType name="c_ipProfile">
+		<xs:annotation>
+			<xs:documentation>ipProfile Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="tleIP:authenticationDevice" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="g2s:p_deviceProfile"/>
+				<xs:attributeGroup ref="g2s1:p_configurationExt1"/>
+				<xs:attributeGroup ref="tleIP:p_ipProfile"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_authenticationDevice">
+		<xs:annotation>
+			<xs:documentation>authenticationDevice Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="tleIP:p_authenticationDevice"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_setIpState">
+		<xs:annotation>
+			<xs:documentation>setIpState Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_setDeviceState">
+				<xs:attributeGroup ref="tleIP:p_setIpState"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_ipStatus">
+		<xs:annotation>
+			<xs:documentation>ipStatus Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_deviceStatus">
+				<xs:attributeGroup ref="g2s1:p_configurationExt1"/>
+				<xs:attributeGroup ref="tleIP:p_ipStatus"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_setIpGameDelay">
+		<xs:annotation>
+			<xs:documentation>setIpGameDelay Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="tleIP:p_setIpGameDelay"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_setIpMessage">
+		<xs:annotation>
+			<xs:documentation>setIpMessage Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_setPlayerMessage">
+				<xs:attributeGroup ref="tleIP:p_setIpMessage"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_ipMessageAck">
+		<xs:annotation>
+			<xs:documentation>ipMessageAck Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="tleIP:p_ipMessageAck"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_getIpKeyPair">
+		<xs:annotation>
+			<xs:documentation>getIpKeyPair Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="tleIP:p_getIpKeyPair"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_ipKeyPair">
+		<xs:annotation>
+			<xs:documentation>ipKeyPair Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="tleIP:p_ipKeyPair"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_getIpPinInfo">
+		<xs:annotation>
+			<xs:documentation>getIpPinInfo Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="tleIP:p_getIpPinInfo"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_ipPinInfo">
+		<xs:annotation>
+			<xs:documentation>ipPinInfo Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="tleIP:requiredIdReader" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="tleIP:p_ipPinInfo"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_requiredIdReader">
+		<xs:annotation>
+			<xs:documentation>requiredIdReader Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="tleIP:p_requiredIdReader"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_validateIpPin">
+		<xs:annotation>
+			<xs:documentation>validateIpPin Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="tleIP:playerPin" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="tleIP:p_validateIpPin"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_playerPin">
+		<xs:annotation>
+			<xs:documentation>playerPin Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="tleIP:p_playerPin"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_validateIpAck">
+		<xs:annotation>
+			<xs:documentation>validateIpAck Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="tleIP:p_validateIpAck"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Command Elements.-->
+	<xs:element name="getIpProfile">
+		<xs:annotation>
+			<xs:documentation>getIpProfile Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ipProfile">
+		<xs:annotation>
+			<xs:documentation>ipProfile Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_ipProfile">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="authenticationDevice">
+		<xs:annotation>
+			<xs:documentation>authenticationDevice Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_authenticationDevice">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setIpState">
+		<xs:annotation>
+			<xs:documentation>setIpState Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_setIpState">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getIpStatus">
+		<xs:annotation>
+			<xs:documentation>getIpStatus Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ipStatus">
+		<xs:annotation>
+			<xs:documentation>ipStatus Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_ipStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ipStatusAck">
+		<xs:annotation>
+			<xs:documentation>ipStatusAck Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setIpGameDelay">
+		<xs:annotation>
+			<xs:documentation>setIpGameDelay Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_setIpGameDelay">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setIpMessage">
+		<xs:annotation>
+			<xs:documentation>setIpMessage Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_setIpMessage">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ipMessageAck">
+		<xs:annotation>
+			<xs:documentation>ipMessageAck Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_ipMessageAck">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getIpKeyPair">
+		<xs:annotation>
+			<xs:documentation>getIpKeyPair Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_getIpKeyPair">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ipKeyPair">
+		<xs:annotation>
+			<xs:documentation>ipKeyPair Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_ipKeyPair">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getIpPinInfo">
+		<xs:annotation>
+			<xs:documentation>getIpPinInfo Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_getIpPinInfo">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ipPinInfo">
+		<xs:annotation>
+			<xs:documentation>ipPinInfo Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_ipPinInfo">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="requiredIdReader">
+		<xs:annotation>
+			<xs:documentation>requiredIdReader Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_requiredIdReader">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="validateIpPin">
+		<xs:annotation>
+			<xs:documentation>validateIpPin Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_validateIpPin">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="playerPin">
+		<xs:annotation>
+			<xs:documentation>playerPin Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_playerPin">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="validateIpAck">
+		<xs:annotation>
+			<xs:documentation>validateIpAck Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tleIP:c_validateIpAck">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Wrapper.-->
+	<xs:element name="informedPlayer">
+		<xs:annotation>
+			<xs:documentation>informedPlayer Class.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="tleIP:getIpProfile"/>
+						<xs:element ref="tleIP:ipProfile"/>
+						<xs:element ref="tleIP:setIpState"/>
+						<xs:element ref="tleIP:getIpStatus"/>
+						<xs:element ref="tleIP:ipStatus"/>
+						<xs:element ref="tleIP:ipStatusAck"/>
+						<xs:element ref="tleIP:setIpGameDelay"/>
+						<xs:element ref="tleIP:setIpMessage"/>
+						<xs:element ref="tleIP:ipMessageAck"/>
+						<xs:element ref="tleIP:getIpKeyPair"/>
+						<xs:element ref="tleIP:ipKeyPair"/>
+						<xs:element ref="tleIP:getIpPinInfo"/>
+						<xs:element ref="tleIP:ipPinInfo"/>
+						<xs:element ref="tleIP:validateIpPin"/>
+						<xs:element ref="tleIP:validateIpAck"/>
+						<xs:any namespace="##other" processContents="lax"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--End of Class.-->
+</xs:schema>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>bonusMulticast</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sBonus.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2s1</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtBonus</Prefix>
+      <Declaration>http://g2s.igt.com/bonus/limits/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtEBG</Prefix>
+      <Declaration>http://g2s.igt.com/bonus/ebg/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtMJT</Prefix>
+      <Declaration>http://g2s.igt.com/bonus/mjt/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtWM</Prefix>
+      <Declaration>http://g2s.igt.com/bonus/wm/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>GtkBL</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/bonus/GtkBL</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>bonusActivity</HostRequest>
+      <EgmResponse />
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setBonusAward</HostRequest>
+      <EgmResponse />
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setBonusMessage</HostRequest>
+      <EgmResponse />
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setBonusValue</HostRequest>
+      <EgmResponse />
+      <Namespace>GtkBL</Namespace>
+      <SchemaFile>g2sBonusGtkBL.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented />
+  <ErrorCodes />
+  <EventCodes />
+</HostSimClass>

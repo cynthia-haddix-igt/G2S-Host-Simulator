@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2013 (x64) (http://www.altova.com) by IGT (International Game Technology) -->
+<!--gameConfig Class Extension.-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gtk="http://www.gtech.com/gtk/g2sExtensions" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gtech.com/gtk/g2sExtensions" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<xs:include schemaLocation="g2sExtensions.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeConfig.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sGamePlay.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!-- gameConfig Simple Data Type-->
+	<xs:simpleType name="t_changeExceptions">
+		<xs:annotation>
+			<xs:documentation>Change Exception Codes.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="g2s:t_exceptionCode"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_gameChangeId">
+		<xs:annotation>
+			<xs:documentation>Standard Combo Change Identifier Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--gameConfig Attribute Group-->
+	<!--gameConfig Complex Data Types.-->
+	<xs:complexType name="c_gameConfigDeviceStatus">
+		<xs:annotation>
+			<xs:documentation>Game Config Device Status Type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attribute name="gameChangeId" type="gtk:t_gameChangeId" use="required"/>
+				<xs:attribute name="enabled" type="xs:boolean" use="optional" default="false"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameChangeTrans">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Transaction Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseTransaction">
+				<xs:attribute name="gameChangeId" type="gtk:t_gameChangeId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameConfigStatus">
+		<xs:annotation>
+			<xs:documentation>Game Config Status Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_deviceStatus">
+				<xs:attribute name="gameChangeId" type="gtk:t_gameChangeId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameChangeLog">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Log Record Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:sequence>
+					<xs:element ref="g2s:authorizeStatusList" minOccurs="0"/>
+					<xs:element ref="gtk:gameCombo" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="gameChangeId" type="gtk:t_gameChangeId" use="required"/>
+				<xs:attributeGroup ref="g2s:p_configChangeStatus"/>
+				<xs:attribute name="changeException" type="gtk:t_changeExceptions" use="optional" default="0"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameChangeLogList">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Log List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="gtk:gameChangeLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameChangeStatus">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Status Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="gtk:c_gameChangeTrans">
+				<xs:sequence>
+					<xs:element ref="g2s:authorizeStatusList" minOccurs="0"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="g2s:p_configChangeStatus"/>
+				<xs:attribute name="changeException" type="gtk:t_changeExceptions" use="optional" default="0"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameSelect">
+		<xs:annotation>
+			<xs:documentation>Active Game Combo Selection Complex Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attribute name="gameChangeId" type="gtk:t_gameChangeId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameChangeItem">
+		<xs:annotation>
+			<xs:documentation>Active Game Combo List Complex Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_activeDenomList">
+				<xs:attribute name="gamePlayId" type="g2s:t_deviceId" use="required"/>
+				<xs:attributeGroup ref="g2s:p_setDeviceState"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameChangeList">
+		<xs:annotation>
+			<xs:documentation>Game Config Change List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="gtk:gameCombo" maxOccurs="unbounded"/>
+					<xs:element ref="g2s:authorizeList" minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="gameChangeId" type="gtk:t_gameChangeId" use="required"/>
+				<xs:attributeGroup ref="g2s:p_configChange"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameConfigProfile">
+		<xs:annotation>
+			<xs:documentation>Game Config Profile Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_configDeviceProfile">
+				<xs:attribute name="timeToLive" type="g2s:t_timeToLive" use="optional" default="30000"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--gameConfig  Commands.-->
+	<!-- GameConfig getGameConfigProfile Command -->
+	<xs:element name="getGameConfigProfile">
+		<xs:annotation>
+			<xs:documentation>Game Configuration Profile Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig gameConfigProfile Command -->
+	<xs:element name="gameConfigProfile">
+		<xs:annotation>
+			<xs:documentation>Game Configuration Profile.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameConfigProfile">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig setGameChange Command -->
+	<xs:element name="gameCombo">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameChangeItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setGameChange">
+		<xs:annotation>
+			<xs:documentation>Set Game Configuration Changes Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameChangeList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig gameChangeStatus Command -->
+	<xs:element name="gameChangeStatus">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Request Status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameChangeStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig gameConfigStatus Command -->
+	<xs:element name="gameConfigStatus">
+		<xs:annotation>
+			<xs:documentation>Game Config Status Response.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameConfigStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig getGameConfigStatus Command -->
+	<xs:element name="getGameConfigStatus">
+		<xs:annotation>
+			<xs:documentation>Game Configuration Status Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig gameChangeStatusAck Command -->
+	<xs:element name="gameChangeStatusAck">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Receipt Acknowledgement.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameChangeTrans">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig authorizeGameChange Command -->
+	<xs:element name="authorizeGameChange">
+		<xs:annotation>
+			<xs:documentation>Authorize Game Config Change Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameChangeTrans">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig cancelAGameChange Command -->
+	<xs:element name="cancelGameChange">
+		<xs:annotation>
+			<xs:documentation>Cancel Game Config Change Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameChangeTrans">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig enterGameChangeMode Command -->
+	<xs:element name="enterGameChangeMode">
+		<xs:annotation>
+			<xs:documentation>Set Game Config Change Mode.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_setDeviceState">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig getGameChangeModeStatus Command -->
+	<xs:element name="getGameChangeModeStatus">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Mode Status Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig gameChangeModeStatus Command -->
+	<xs:element name="gameChangeModeStatus">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Mode Status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameConfigDeviceStatus">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig getGameChangeLogStatus Command -->
+	<xs:element name="getGameChangeLogStatus">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Log Status Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig getGameChangeLog Command -->
+	<xs:element name="getGameChangeLog">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Log Request.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig gameChangeLogStatus Command -->
+	<xs:element name="gameChangeLogStatus">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Log Status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!-- GameConfig gameChangeLogList Command -->
+	<xs:element name="gameChangeLog" type="gtk:c_gameChangeLog">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Log Record.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="gameChangeLogList">
+		<xs:annotation>
+			<xs:documentation>Game Config Change Log List.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameChangeLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Wrapper.-->
+	<xs:element name="gameConfig">
+		<xs:annotation>
+			<xs:documentation>gameConfig Class.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="gtk:enterGameChangeMode"/>
+						<xs:element ref="gtk:gameChangeModeStatus"/>
+						<xs:element ref="gtk:getGameChangeModeStatus"/>
+						<xs:element ref="gtk:gameChangeStatus"/>
+						<xs:element ref="gtk:gameChangeStatusAck"/>
+						<xs:element ref="gtk:cancelGameChange"/>
+						<xs:element ref="gtk:authorizeGameChange"/>
+						<xs:element ref="gtk:getGameChangeLogStatus"/>
+						<xs:element ref="gtk:gameChangeLogStatus"/>
+						<xs:element ref="gtk:getGameChangeLog"/>
+						<xs:element ref="gtk:gameChangeLogList"/>
+						<xs:element ref="gtk:setGameChange"/>
+						<xs:element ref="gtk:getGameConfigProfile"/>
+						<xs:element ref="gtk:gameConfigProfile"/>
+						<xs:element ref="gtk:getGameConfigStatus"/>
+						<xs:element ref="gtk:gameConfigStatus"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

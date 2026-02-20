@@ -1,0 +1,911 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtGs="http://g2s.igt.com/gameSet/v1.0.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://g2s.igt.com/gameSet/v1.0.0" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeConfig.xsd"/>
+	<!--Simple Data Types-->
+	<xs:simpleType name="t_authority">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="10"/>
+			<xs:pattern value="([-_0-9A-Za-z])*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_contribPercent">
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_denomSetId">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[0-9]([0-9_]*[0-9])?"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_descriptions">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="240"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_gameSetChangeExceptions">
+		<xs:restriction base="g2s:t_exceptionCode"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_gameSetId">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})|(\{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\})"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_gameSetName">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="512"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_groupTypesBase">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_multiDenom"/>
+			<xs:enumeration value="IGT_perDenom"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_groupTypes">
+		<xs:annotation>
+			<xs:documentation>Local license source data type - extensible</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="igtGs:t_groupTypesBase g2s:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_groupAlias">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="19"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_levelId">
+		<xs:restriction base="xs:int">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_limitType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_amount"/>
+			<xs:enumeration value="IGT_credits"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_linkId">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="64"/>
+			<xs:pattern value="([-_0-9A-Za-z])*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_pccControllerTypes">
+		<xs:union memberTypes="igtGs:t_pccControllerTypesBase g2s:t_extensibleList"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_pccControllerTypesBase">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_spc"/>
+			<xs:enumeration value="IGT_ipp"/>
+			<xs:enumeration value="IGT_netProgressives"/>
+			<xs:enumeration value="IGT_eIppWap"/>
+			<xs:enumeration value="IGT_eIppLocal"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_pccGroupName">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="64"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_rtpSetId">
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_maxBetSetId">
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Complex Data Types-->
+	<xs:complexType name="c_activeDenom">
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+		<xs:attribute name="activeRtp" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="activeMaxWagerCredits" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="c_activeDenomSet">
+		<xs:sequence>
+			<xs:element ref="igtGs:activeDenom" maxOccurs="unbounded"/>
+			<xs:element ref="igtGs:activePccGroup" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="denomSetId" type="igtGs:t_denomSetId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_activeDenomSetList">
+		<xs:sequence>
+			<xs:element ref="igtGs:activeDenomSet" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_activeGameSet">
+		<xs:sequence>
+			<xs:element ref="igtGs:activeDenomSet"/>
+			<xs:element ref="igtGs:activeThemeList"/>
+		</xs:sequence>
+		<xs:attribute name="gameSetId" type="igtGs:t_gameSetId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_activeGameSetChangeLog">
+		<xs:sequence>
+			<xs:element ref="g2s:authorizeStatusList" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="logSequence" type="g2s:t_logSequence" use="required"/>
+		<xs:attribute name="deviceId" type="g2s:t_deviceId" use="required"/>
+		<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+		<xs:attribute name="configurationId" type="g2s:t_configurationId" use="required"/>
+		<xs:attribute name="applyCondition" type="g2s:t_applyConditions" use="required"/>
+		<xs:attribute name="disableCondition" type="g2s:t_disableConditions" default="G2S_none"/>
+		<xs:attribute name="changeStatus" type="g2s:t_changeStatus" use="required"/>
+		<xs:attribute name="changeDateTime" type="xs:dateTime" use="required"/>
+		<xs:attribute name="changeException" type="igtGs:t_gameSetChangeExceptions" default="0"/>
+	</xs:complexType>
+	<xs:complexType name="c_activeGameSetChangeLogList">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtGs:activeGameSetChangeLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_activeGameSetChangeStatus">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2s:authorizeStatusList" minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="configurationId" type="g2s:t_configurationId" use="required"/>
+				<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+				<xs:attribute name="applyCondition" type="g2s:t_applyConditions" use="required"/>
+				<xs:attribute name="disableCondition" type="g2s:t_disableConditions" default="G2S_none"/>
+				<xs:attribute name="changeStatus" type="g2s:t_changeStatus" use="required"/>
+				<xs:attribute name="changeDateTime" type="xs:dateTime" use="required"/>
+				<xs:attribute name="changeExceptions" type="igtGs:t_gameSetChangeExceptions" default="0"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_activeGameSetChangeStatusAck">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attribute name="configurationId" type="g2s:t_configurationId" use="required"/>
+				<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_activeGameSets">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtGs:activeGameSet" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attribute name="configurationId" type="g2s:t_configurationId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_activePccGroup">
+		<xs:attribute name="pccGroupName" type="igtGs:t_pccGroupName" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_activeTheme">
+		<xs:attribute name="themeId" type="g2s:t_themeId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_activeThemeList">
+		<xs:sequence>
+			<xs:element ref="igtGs:activeTheme" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_authorizeActiveGameSetChange">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attribute name="configurationId" type="g2s:t_configurationId" use="required"/>
+				<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_cancelActiveGameSetChange">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attribute name="configurationId" type="g2s:t_configurationId" use="required"/>
+				<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_controllers">
+		<xs:sequence>
+			<xs:element ref="igtGs:controllerDefinition" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_controllerDefinition">
+		<xs:sequence>
+			<xs:element ref="igtGs:levelConfig" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="controllerType" type="igtGs:t_pccControllerTypes" use="required"/>
+		<xs:attribute name="groupAlias" type="igtGs:t_groupAlias" use="required"/>
+		<xs:attribute name="groupAuthority" type="igtGs:t_authority" use="required"/>
+		<xs:attribute name="groupType" type="igtGs:t_groupTypes" default="IGT_multiDenom"/>
+	</xs:complexType>
+	<xs:complexType name="c_description">
+		<xs:attribute name="localeId" type="g2s:t_localeId" use="required"/>
+		<xs:attribute name="description" type="igtGs:t_descriptions" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_descriptionList">
+		<xs:sequence>
+			<xs:element ref="igtGs:description" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_getActiveGameSets">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_getGameSetList">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_getPccDefinitionList">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_gameSetItem">
+		<xs:sequence>
+			<xs:element ref="igtGs:supportedDenomSetList"/>
+		</xs:sequence>
+		<xs:attribute name="gameSetId" type="igtGs:t_gameSetId" use="required"/>
+		<xs:attribute name="gameSetName" type="igtGs:t_gameSetName" use="required"/>
+		<xs:attribute name="controllerRequired" type="xs:boolean" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_gameSetList">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtGs:gameSetItem" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_levelConfig">
+		<xs:attribute name="levelId" type="igtGs:t_levelId" use="required"/>
+		<xs:attribute name="levelStartConfigurable" type="xs:boolean" use="required"/>
+		<xs:attribute name="levelStartType" type="igtGs:t_limitType" default="IGT_amount"/>
+		<xs:attribute name="levelStartAmtMin" type="g2s:t_meterValue"/>
+		<xs:attribute name="levelStartAmtMax" type="g2s:t_meterValue"/>
+		<xs:attribute name="contribPctConfigurable" type="xs:boolean" use="required"/>
+		<xs:attribute name="minContribPct" type="igtGs:t_contribPercent"/>
+		<xs:attribute name="maxContribPct" type="igtGs:t_contribPercent"/>
+		<xs:attribute name="maxLevelAmtConfigurable" type="xs:boolean" use="required"/>
+		<xs:attribute name="maxLevelAmtType" type="igtGs:t_limitType" default="IGT_amount"/>
+		<xs:attribute name="maxLevelAmt" type="g2s:t_meterValue"/>
+	</xs:complexType>
+	<xs:complexType name="c_pccDefinition">
+		<xs:sequence>
+			<xs:element ref="igtGs:descriptionList"/>
+			<xs:element ref="igtGs:controllers"/>
+		</xs:sequence>
+		<xs:attribute name="pccLinkId" type="igtGs:t_linkId" use="required"/>
+		<xs:attribute name="pccAuthority" type="igtGs:t_authority" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_pccDefinitionList">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtGs:pccDefinition" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_setActiveGameSetChange">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="igtGs:activeGameSet" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element ref="g2s:authorizeList" minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="configurationId" type="g2s:t_configurationId" use="required"/>
+				<xs:attribute name="applyCondition" type="g2s:t_applyConditions" use="required"/>
+				<xs:attribute name="disableCondition" type="g2s:t_disableConditions" use="optional" default="G2S_none"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_supportedGameSet">
+		<xs:attribute name="gameSetId" type="igtGs:t_gameSetId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedDenom">
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedDenomList">
+		<xs:sequence>
+			<xs:element ref="igtGs:supportedDenom" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_supportedDenomSet">
+		<xs:sequence>
+			<xs:element ref="igtGs:supportedDenomList"/>
+			<xs:element ref="igtGs:supportedRtpList"/>
+			<xs:element ref="igtGs:supportedMaxBetList"/>
+			<xs:element ref="igtGs:supportedPccGroupList"/>
+			<xs:element ref="igtGs:supportedThemeList"/>
+		</xs:sequence>
+		<xs:attribute name="denomSetId" type="igtGs:t_denomSetId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedDenomSetList">
+		<xs:sequence>
+			<xs:element ref="igtGs:supportedDenomSet" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_supportedGamePlayDevice">
+		<xs:attribute name="gamePlayDeviceId" type="g2s:t_deviceId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedGamePlayDeviceList">
+		<xs:sequence>
+			<xs:element ref="igtGs:supportedGamePlayDevice" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_supportedMaxBet">
+		<xs:attribute name="maxWagerCredits" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+		<xs:attribute name="paybackPct" type="g2s:t_meterValue"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedMaxBetList">
+		<xs:choice>
+			<xs:element ref="igtGs:supportedMaxBetSet" maxOccurs="unbounded"/>
+			<xs:element ref="igtGs:supportedMaxBet" maxOccurs="unbounded"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="c_supportedMaxBetSet">
+		<xs:sequence>
+			<xs:element ref="igtGs:supportedMaxBetSetItem" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="maxBetSetId" type="igtGs:t_maxBetSetId" use="required"/>
+		<xs:attribute name="rtpSetId" type="igtGs:t_rtpSetId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedMaxBetSetItem">
+		<xs:attribute name="maxWagerCredits" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedPcc">
+		<xs:attribute name="pccLinkId" type="igtGs:t_linkId" use="required"/>
+		<xs:attribute name="pccAuthority" type="igtGs:t_authority" use="required"/>
+		<xs:attribute name="denomId" type="g2s:t_denomId" default="-1"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedPccGroup">
+		<xs:sequence>
+			<xs:element ref="igtGs:supportedPcc" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="pccGroupName" type="igtGs:t_pccGroupName" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedPccGroupList">
+		<xs:sequence>
+			<xs:element ref="igtGs:supportedPccGroup" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_supportedRtp">
+		<xs:attribute name="paybackPct" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedRtpList">
+		<xs:choice>
+			<xs:element ref="igtGs:supportedRtpSet" maxOccurs="unbounded"/>
+			<xs:element ref="igtGs:supportedRtp" maxOccurs="unbounded"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="c_supportedRtpSet">
+		<xs:sequence>
+			<xs:element ref="igtGs:supportedRtp" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="rtpSetId" type="igtGs:t_rtpSetId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedTheme">
+		<xs:attribute name="themeId" type="g2s:t_themeId" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_supportedThemeList">
+		<xs:sequence>
+			<xs:element ref="igtGs:supportedTheme" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<!--Support Elements-->
+	<xs:element name="activeDenom">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeDenom">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeDenomSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeDenomSet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeDenomSetList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeDenomSetList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeGameSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeGameSet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeGameSetChangeLog">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeGameSetChangeLog">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activePccGroup">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activePccGroup">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeTheme">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeTheme">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeThemeList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeThemeList">
+					<xs:anyAttribute namespace="##local" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="controllerDefinition">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_controllerDefinition">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="controllers">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_controllers">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="description">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_description">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="descriptionList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_descriptionList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameSetItem">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_gameSetItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="levelConfig">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_levelConfig">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="pccDefinition">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_pccDefinition">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedDenom">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedDenom">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedDenomList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedDenomList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedDenomSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedDenomSet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedDenomSetList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedDenomSetList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedGamePlayDevice">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedGamePlayDevice">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedGamePlayDeviceList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedGamePlayDeviceList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedMaxBet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedMaxBet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedMaxBetList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedMaxBetList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedMaxBetSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedMaxBetSet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedMaxBetSetItem">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedMaxBetSetItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedPcc">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedPcc">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedPccGroup">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedPccGroup">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedPccGroupList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedPccGroupList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedRtp">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedRtp">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedRtpList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedRtpList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedRtpSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedRtpSet">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedTheme">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedTheme">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedThemeList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_supportedThemeList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Commands-->
+	<xs:element name="getGameSetList">
+		<xs:annotation>
+			<xs:documentation>Game set information request</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_getGameSetList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="gameSetList">
+		<xs:annotation>
+			<xs:documentation>Game set information response</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_gameSetList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getActiveGameSets">
+		<xs:annotation>
+			<xs:documentation>Request to get the list of currently active game sets on the EGM, or response to setting the active game sets</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_getActiveGameSets">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeGameSets">
+		<xs:annotation>
+			<xs:documentation>Response that provides information about the currently active game sets on the EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeGameSets">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeGameSetsAck">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getPccDefinitionList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_getPccDefinitionList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="pccDefinitionList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_pccDefinitionList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setActiveGameSetChange">
+		<xs:annotation>
+			<xs:documentation>Request to set the active game sets on the EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_setActiveGameSetChange">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeGameSetChangeStatus">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeGameSetChangeStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="authorizeActiveGameSetChange">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_authorizeActiveGameSetChange">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeGameSetChangeStatusAck">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeGameSetChangeStatusAck">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="cancelActiveGameSetChange">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_cancelActiveGameSetChange">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getActiveGameSetChangeLogStatus">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeGameSetChangeLogStatus">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getActiveGameSetChangeLogList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="activeGameSetChangeLogList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtGs:c_activeGameSetChangeLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--class wrapper-->
+	<xs:element name="gameSet">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="igtGs:getGameSetList"/>
+						<xs:element ref="igtGs:gameSetList"/>
+						<xs:element ref="igtGs:getActiveGameSets"/>
+						<xs:element ref="igtGs:activeGameSets"/>
+						<xs:element ref="igtGs:activeGameSetsAck"/>
+						<xs:element ref="igtGs:setActiveGameSetChange"/>
+						<xs:element ref="igtGs:activeGameSetChangeStatus"/>
+						<xs:element ref="igtGs:authorizeActiveGameSetChange"/>
+						<xs:element ref="igtGs:cancelActiveGameSetChange"/>
+						<xs:element ref="igtGs:getPccDefinitionList"/>
+						<xs:element ref="igtGs:pccDefinitionList"/>
+						<xs:element ref="igtGs:getActiveGameSetChangeLogStatus"/>
+						<xs:element ref="igtGs:activeGameSetChangeLogStatus"/>
+						<xs:element ref="igtGs:getActiveGameSetChangeLogList"/>
+						<xs:element ref="igtGs:activeGameSetChangeLogList"/>
+						<xs:element ref="igtGs:activeGameSetChangeStatusAck"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

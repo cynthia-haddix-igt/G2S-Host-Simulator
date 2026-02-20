@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>communications</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sCommunications.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+    <HostOwnedDevice>true</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>hV</Prefix>
+      <Declaration>http://g2s.igt.com/hostVerif/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtHVE</Prefix>
+      <Declaration>http://g2s.igt.com/communications/verification/v1.0.0</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getCommsProfile</HostRequest>
+      <EgmResponse>commsProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getCommsStatus</HostRequest>
+      <EgmResponse>commsStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getDescriptor</HostRequest>
+      <EgmResponse>descriptorList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getMcastList</HostRequest>
+      <EgmResponse>mcastList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>joinMcast</HostRequest>
+      <EgmResponse>joinMcastAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>keepAlive</HostRequest>
+      <EgmResponse>keepAliveAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>leaveMcast</HostRequest>
+      <EgmResponse>leaveMcastAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>mcastKeyUpdate</HostRequest>
+      <EgmResponse>mcastKeyAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setCommsState</HostRequest>
+      <EgmResponse>commsStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setKeepAlive</HostRequest>
+      <EgmResponse>setKeepAliveAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>commsClosing</EgmRequest>
+      <HostResponse>commsClosingAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:commsClosingAck /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>commsDisabled</EgmRequest>
+      <HostResponse>commsDisabledAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:commsDisabledAck g2s:syncTimer="15000" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>commsOnLine</EgmRequest>
+      <HostResponse>commsOnLineAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:commsOnLineAck g2s:syncTimer="15000" igtHVE:igtVerificationData="autofill" igtHVE:igtVerificationVersion="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>commsStatus</EgmRequest>
+      <HostResponse>getDescriptor</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:getDescriptor g2s:deviceClass="G2S_all" g2s:deviceId="-1" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>getMcastKeyUpdate</EgmRequest>
+      <HostResponse>mcastKeyUpdate</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:mcastKeyUpdate g2s:multicastId="autofill" g2s:securityParams="" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>keepAlive</EgmRequest>
+      <HostResponse>keepAliveAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:keepAliveAck /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_CMX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CMX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CMX003</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CMX004</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CMX005</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CMX006</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CMX007</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CMX008</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CMX009</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_CMX010</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_CME001</Name>
+      <Description>Comms Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME002</Name>
+      <Description>Comms Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME003</Name>
+      <Description>Comms Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME004</Name>
+      <Description>Comms Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME005</Name>
+      <Description>Comms Configuration Change by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME006</Name>
+      <Description>Comms Configuration Change by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME099</Name>
+      <Description>Comms All Faults Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME100</Name>
+      <Description>Comms Established</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME101</Name>
+      <Description>Comms Not Established</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME102</Name>
+      <Description>Comms Outbound Overflow</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME103</Name>
+      <Description>Comms Outbound Overflow Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME104</Name>
+      <Description>Comms Inbound Overflow</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME105</Name>
+      <Description>Comms Inbound Overflow Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME110</Name>
+      <Description>Join Multicast Group</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME111</Name>
+      <Description>Leave Multicast Group</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME112</Name>
+      <Description>Multicast Message Error</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME113</Name>
+      <Description>Security Parameters Updated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME120</Name>
+      <Description>Comms Host Unreachable</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME121</Name>
+      <Description>Comms Transport Up</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_CME122</Name>
+      <Description>Comms Transport Down</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

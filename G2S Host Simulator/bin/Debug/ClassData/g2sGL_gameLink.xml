@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>gameLink</Name>
+    <Namespace>g2sGL</Namespace>
+    <SchemaFile>g2sGameLink.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+    <HostOwnedDevice>true</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sGL</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sGL</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getGameLinkStatus</HostRequest>
+      <EgmResponse>gameLinkStatus</EgmResponse>
+      <Namespace>g2sGL</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>glHostMsg</HostRequest>
+      <EgmResponse />
+      <Namespace>g2sGL</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>glSetSub</EgmRequest>
+      <HostResponse>glSetSubAck</HostResponse>
+      <Namespace>g2sGL</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2sGL:glSetSubAck g2sGL:destinationId="autofill" g2sGL:enabled="true" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes />
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_GLE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GLE002</Name>
+      <Description>Device Not Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GLE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GLE004</Name>
+      <Description>Device Not Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GLE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GLE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GLE101</Name>
+      <Description>Invalid Login Attempt</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GLE102</Name>
+      <Description>Heartbeat Interval Failure</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtSh2="http://www.igt.com/pkg/shared/v1.0/Ext2" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.igt.com/pkg/shared/v1.0/Ext2" elementFormDefault="qualified" attributeFormDefault="qualified" version="0.1">
+	<xs:simpleType name="t_authority">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="10"/>
+			<xs:pattern value="([-_0-9A-Za-z])*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_contribPercent">
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="0"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_denomId">
+		<xs:restriction base="xs:long">
+			<xs:minInclusive value="-1"/>
+			<xs:maxInclusive value="999999999999999"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_levelId">
+		<xs:restriction base="xs:int">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_linkId">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="64"/>
+			<xs:pattern value="([-_0-9A-Za-z])*"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2015 sp1 (http://www.altova.com) by Erik Petersen (International Game Technology) -->
+<xs:schema xmlns:igtCab2="http://g2s.igt.com/cabinet/auto-play/v1" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://g2s.igt.com/cabinet/auto-play/v1" elementFormDefault="qualified" attributeFormDefault="qualified" version="2015-08-05 v1">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!--IGT cabinet extension: Auto-Play-->
+	<xs:element name="setAutoPlay">
+		<xs:annotation>
+			<xs:documentation>Indicate whether auto-play should be started or stopped</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:attribute name="autoPlayActive" type="xs:boolean" use="required"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:attributeGroup name="p_cabinetStatusExtensions">
+		<xs:annotation>
+			<xs:documentation>Indicates if auto-play mode has been started by the host</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="autoPlayActive" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_cabinetProfileExtensions">
+		<xs:annotation>
+			<xs:documentation>Indicates whether auto-play mode is enabled</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="autoPlayEnabled" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+</xs:schema>

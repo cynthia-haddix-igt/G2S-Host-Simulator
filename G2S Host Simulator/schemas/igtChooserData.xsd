@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtCh="http://www.igt.com/pkg/chooser/v1.0/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:igtSh="http://www.igt.com/pkg/shared/v1.0/" xmlns:pkg="http://www.gamingstandards.com/pkg/schemas/v1.0/" targetNamespace="http://www.igt.com/pkg/chooser/v1.0/" elementFormDefault="qualified" attributeFormDefault="qualified" version="0.1">
+	<xs:import namespace="http://www.gamingstandards.com/pkg/schemas/v1.0/" schemaLocation="pkgIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.igt.com/pkg/shared/v1.0/" schemaLocation="igtIncludeGlobal.xsd"/>
+	<!--Simple Types-->
+	<xs:simpleType name="t_chooserConfigFeature">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_required"/>
+			<xs:enumeration value="IGT_optional"/>
+			<xs:enumeration value="IGT_unknown"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_productTypesChooser">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_chooser"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_themeCategory">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="64"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_sapThemeId">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="3"/>
+			<xs:maxLength value="3"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Complex Data Types-->
+	<xs:complexType name="c_themeCategory">
+		<xs:attribute name="themeCategory" type="igtCh:t_themeCategory" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="c_themeCategoryList">
+		<xs:sequence>
+			<xs:element ref="igtCh:themeCategory" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="c_chooserAttributes">
+		<xs:attribute name="configSupport" type="igtCh:t_chooserConfigFeature" default="IGT_unknown"/>
+	</xs:complexType>
+	<!--Attribute Groups-->
+	<xs:attributeGroup name="p_chooserData">
+		<xs:annotation>
+			<xs:documentation>Data used to specify chooser data or theme data required by chooser config</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="sapThemeId" type="igtCh:t_sapThemeId" use="optional"/>
+	</xs:attributeGroup>
+	<!--Elements-->
+	<xs:element name="themeCategory">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtCh:c_themeCategory">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="themeCategoryList">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtCh:c_themeCategoryList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="chooserAttributes">
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtCh:c_chooserAttributes">
+					<xs:anyAttribute namespace="##other"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

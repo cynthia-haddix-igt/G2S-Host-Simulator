@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>handpay</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sHandpay.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2s1</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2s2</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext2</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getHandpayLog</HostRequest>
+      <EgmResponse>handpayLogList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getHandpayLogStatus</HostRequest>
+      <EgmResponse>handpayLogStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getHandpayProfile</HostRequest>
+      <EgmResponse>handpayProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getHandpayStatus</HostRequest>
+      <EgmResponse>handpayStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setHandpayState</HostRequest>
+      <EgmResponse>handpayStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setRemoteKeyOff</HostRequest>
+      <EgmResponse>remoteKeyOffAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>handpayRequest</EgmRequest>
+      <HostResponse>handpayAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:handpayAck g2s:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>keyedOff</EgmRequest>
+      <HostResponse>keyedOffAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:keyedOffAck g2s:transactionId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_JPX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_JPX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_JPX003</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_JPX004</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_JPE001</Name>
+      <Description>Handpays Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE002</Name>
+      <Description>Handpays Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE003</Name>
+      <Description>Handpays Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE004</Name>
+      <Description>Handpays Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE005</Name>
+      <Description>Handpay Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE006</Name>
+      <Description>Handpay Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE101</Name>
+      <Description>Handpay Pending</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE102</Name>
+      <Description>Handpay Request Acknowledged</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE103</Name>
+      <Description>Remote Key-Off Initiated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE104</Name>
+      <Description>Handpay Keyed Off</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE105</Name>
+      <Description>Key-Off Acknowledged</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_JPE106</Name>
+      <Description>Cancelled-Credit Request Cancelled</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

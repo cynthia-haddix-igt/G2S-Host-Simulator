@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>gamePlay</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sGamePlay.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+    <HostOwnedDevice>false</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sA</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtA</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sGRT</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtGRT</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2sPTB</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sPTB</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>gpPCC</Prefix>
+      <Declaration>http://g2s.igt.com/gpPCC/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtGO</Prefix>
+      <Declaration>http://g2s.igt.com/go/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtPKR</Prefix>
+      <Declaration>http://g2s.igt.com/pkr/v1.0.0</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getGameDenoms</HostRequest>
+      <EgmResponse>gameDenomList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getGamePlayProfile</HostRequest>
+      <EgmResponse>gamePlayProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getGamePlayStatus</HostRequest>
+      <EgmResponse>gamePlayStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getOutcomeLog</HostRequest>
+      <EgmResponse>outcomeLogList</EgmResponse>
+      <Namespace>igtGO</Namespace>
+      <SchemaFile>g2sGamePlayIgtGO.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getOutcomeLogStatus</HostRequest>
+      <EgmResponse>outcomeLogStatus</EgmResponse>
+      <Namespace>igtGO</Namespace>
+      <SchemaFile>g2sGamePlayIgtGO.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getPccConfigList</HostRequest>
+      <EgmResponse>pccConfigList</EgmResponse>
+      <Namespace>gpPCC</Namespace>
+      <SchemaFile>igtGamePlayPCC.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>1</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getRecallLog</HostRequest>
+      <EgmResponse>recallLogList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getRecallLogStatus</HostRequest>
+      <EgmResponse>recallLogStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setActiveDenoms</HostRequest>
+      <EgmResponse>gameDenomList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setGamePlayState</HostRequest>
+      <EgmResponse>gamePlayStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented />
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_GPX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_GPX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_GPX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_GPE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE002</Name>
+      <Description>Device Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE004</Name>
+      <Description>Device Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE006</Name>
+      <Description>Device Configuration Changed at EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE099</Name>
+      <Description>Device Tilts Cleared</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE101</Name>
+      <Description>Primary Game Escrow</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE102</Name>
+      <Description>Primary Game Failed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE103</Name>
+      <Description>Primary Game Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE104</Name>
+      <Description>Wager Changed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE105</Name>
+      <Description>Primary Game Ended</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE106</Name>
+      <Description>Secondary Game Choice</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE107</Name>
+      <Description>Secondary Game Escrow</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE108</Name>
+      <Description>Secondary Game Failed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE109</Name>
+      <Description>Secondary Game Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE110</Name>
+      <Description>Secondary Game Ended</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE111</Name>
+      <Description>Game Result</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE112</Name>
+      <Description>Game Ended</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE113</Name>
+      <Description>Game Idle</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE201</Name>
+      <Description>Active Denominations Changed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_GPE202</Name>
+      <Description>Device Tilt</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_GPE101</Name>
+      <Description>Initial Outcome Logged</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_GPE102</Name>
+      <Description>Initial Outcome Updated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_GPE103</Name>
+      <Description>Final Outcome Logged</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

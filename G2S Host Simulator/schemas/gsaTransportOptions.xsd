@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:tn="http://www.gamingstandards.com/xpt/schemas/negotiation" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.gamingstandards.com/xpt/schemas/negotiation" elementFormDefault="qualified" attributeFormDefault="qualified" version="2015-03-24 v2.0">
+	<xs:element name="gsaTransportOptions">
+		<xs:annotation>
+			<xs:documentation>gsaTransportOptions Elememt.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tn:c_gsaTransportOptions">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_gsaTransportOptions">
+		<xs:annotation>
+			<xs:documentation>gsaTransportOptions Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="tn:gsaService" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="gsaService">
+		<xs:annotation>
+			<xs:documentation>gsaService Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tn:c_gsaService">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_gsaService">
+		<xs:annotation>
+			<xs:documentation>gsaService Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="tn:exiDictionary" minOccurs="0"/>
+			<xs:any namespace="##other" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="gsaTransport" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="16"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="gsaTransportVersion" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="8"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="gsaProtocol" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="16"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="gsaProtocolVersion" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="8"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="gsaEncoding" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="16"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="gsaService" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="256"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:element name="exiDictionary">
+		<xs:annotation>
+			<xs:documentation>exiDictionary Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tn:c_exiDictionary">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_exiDictionary">
+		<xs:annotation>
+			<xs:documentation>exiDictionary Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element ref="tn:exiHash" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="dictionaryURI" type="xs:anyURI" use="required"/>
+		<xs:attribute name="initialXSD" type="xs:string" use="required"/>
+		<xs:attribute name="dictionaryNS" type="xs:anyURI" use="required"/>
+	</xs:complexType>
+	<xs:element name="exiHash">
+		<xs:annotation>
+			<xs:documentation>exiHash Sub-Element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="tn:c_exiHash">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_exiHash">
+		<xs:annotation>
+			<xs:documentation>exiHash Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="hashAlgorithm" type="xs:string" use="required"/>
+		<xs:attribute name="dictionaryHash" type="xs:string" use="required"/>
+	</xs:complexType>
+	<!--End of Schema.-->
+</xs:schema>

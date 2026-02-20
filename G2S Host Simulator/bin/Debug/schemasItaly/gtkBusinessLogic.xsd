@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2008 rel. 2 sp2 (http://www.altova.com) by SPIELO / GTECH (SPIELO / GTECH) -->
+<!--storage Class Extension.-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gtk="http://www.gtech.com/gtk/g2sExtensions" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gtech.com/gtk/g2sExtensions" elementFormDefault="qualified" attributeFormDefault="qualified" version="06-16-2015 v1.0">
+	<!--<xs:include schemaLocation="g2sExtensions.xsd"/>-->
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sEventHandler.xsd"/>
+	<!-- business Simple Data Type-->
+	<xs:attributeGroup name="p_getEventAssociation">
+		<xs:annotation>
+			<xs:documentation>Event Association Request Group.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="getForcedAssociation" type="xs:boolean" use="optional" default="true"/>
+		<xs:attribute name="getHostAssociation" type="xs:boolean" use="optional" default="true"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_businessLogicProfile">
+		<xs:annotation>
+			<xs:documentation>Event Association Request Group.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="logicName" type="xs:string" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_businessLogicStatus">
+		<xs:annotation>
+			<xs:documentation>Business Logic status group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="logicName" type="xs:string" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_eventAssociation">
+		<xs:annotation>
+			<xs:documentation>Event association group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="isForced" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--business Complex Data Types.-->
+	<xs:element name="forcedEventAssociation">
+		<xs:annotation>
+			<xs:documentation>Forced Event Association Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_forcedEventAssociation">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_businessLogicProfile">
+		<xs:annotation>
+			<xs:documentation>Business Logic Profile Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="gtk:forcedEventAssociation" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="g2s:p_deviceProfile"/>
+				<xs:attributeGroup ref="gtk:p_businessLogicProfile"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_setBusinessLogicState">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_setDeviceState"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_businessLogicStatus">
+		<xs:annotation>
+			<xs:documentation>Business Logic Status Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_deviceStatus">
+				<xs:attributeGroup ref="gtk:p_businessLogicStatus"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_getBusinessLogicStatus">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_setEventAssociation">
+		<xs:annotation>
+			<xs:documentation>Set event association Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2s:eventSelect" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_setEventAssociationAck">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_clearEventAssociation">
+		<xs:annotation>
+			<xs:documentation>Clear event association Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2s:eventSelect" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_clearEventAssociationAck">
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_getEventAssociation">
+		<xs:annotation>
+			<xs:documentation>Event Association Request Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2s:eventSelect" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="gtk:p_getEventAssociation"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_eventAssociation">
+		<xs:annotation>
+			<xs:documentation>Evvent association type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_eventSelect">
+				<xs:attributeGroup ref="gtk:p_eventAssociation"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_forcedEventAssociation">
+		<xs:annotation>
+			<xs:documentation>Evvent association type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_eventSelect"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_eventAssociationList">
+		<xs:annotation>
+			<xs:documentation>Event association list Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element name="eventAssociation" type="gtk:c_eventAssociation" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--xs:complexType name="c_forcedEventAssociationList">
+		<xs:annotation>
+			<xs:documentation>Forced Event association list Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element name="forcedEventAssociation" type="gtk:c_forcedEventAssociation" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType-->
+	<!--business Commands.-->
+	<!--getStorageInfo  Command-->
+	<xs:element name="getBusinessLogicProfile">
+		<xs:annotation>
+			<xs:documentation>Request Business Logic Profile.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--xs:element name="forcedEventAssociationList">
+		<xs:annotation>
+			<xs:documentation>Forced Business Logic event associations.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_forcedEventAssociationList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element-->
+	<xs:element name="businessLogicProfile">
+		<xs:annotation>
+			<xs:documentation>Business Logic Profile.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_businessLogicProfile">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setBusinessLogicState">
+		<xs:annotation>
+			<xs:documentation>Request to set the Business Logic state.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_setBusinessLogicState">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getBusinessLogicStatus">
+		<xs:annotation>
+			<xs:documentation>Request for the Business Logic status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_getBusinessLogicStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="businessLogicStatus">
+		<xs:annotation>
+			<xs:documentation>Request to set the Business Logic state.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_businessLogicStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setEventAssociation">
+		<xs:annotation>
+			<xs:documentation>Request to associate an event to a Business Logic.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_setEventAssociation">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="setEventAssociationAck">
+		<xs:annotation>
+			<xs:documentation>Response to a setEventAssociation.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_setEventAssociationAck">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="clearEventAssociation">
+		<xs:annotation>
+			<xs:documentation>Request to associate an event to a Business Logic.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_clearEventAssociation">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="clearEventAssociationAck">
+		<xs:annotation>
+			<xs:documentation>Response to a clearEventAssociation.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_clearEventAssociationAck">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="getEventAssociation">
+		<xs:annotation>
+			<xs:documentation>Request for the Business Logic event associations.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_getEventAssociation">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="eventAssociationList">
+		<xs:annotation>
+			<xs:documentation>Business Logic event associations.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_eventAssociationList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Class Wrapper.-->
+	<xs:element name="businessLogic">
+		<xs:annotation>
+			<xs:documentation>business Class.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseClass">
+					<xs:choice minOccurs="0">
+						<xs:element ref="gtk:getBusinessLogicProfile"/>
+						<xs:element ref="gtk:businessLogicProfile"/>
+						<xs:element ref="gtk:setBusinessLogicState"/>
+						<xs:element ref="gtk:getBusinessLogicStatus"/>
+						<xs:element ref="gtk:businessLogicStatus"/>
+						<xs:element ref="gtk:setEventAssociation"/>
+						<xs:element ref="gtk:setEventAssociationAck"/>
+						<xs:element ref="gtk:clearEventAssociation"/>
+						<xs:element ref="gtk:clearEventAssociationAck"/>
+						<xs:element ref="gtk:getEventAssociation"/>
+						<xs:element ref="gtk:eventAssociationList"/>
+					</xs:choice>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

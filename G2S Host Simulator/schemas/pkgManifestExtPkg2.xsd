@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2013 rel. 2 sp2 (x64) (http://www.altova.com) by IGT (International Game Technology) -->
+<xs:schema xmlns:pkg2="http://www.gamingstandards.com/pkg/schemas/v1.0/pkg2" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:pkg="http://www.gamingstandards.com/pkg/schemas/v1.0/" targetNamespace="http://www.gamingstandards.com/pkg/schemas/v1.0/pkg2" elementFormDefault="qualified" attributeFormDefault="qualified" version="2015-03-30 v1.1">
+	<xs:import namespace="http://www.gamingstandards.com/pkg/schemas/v1.0/" schemaLocation="pkgManifest.xsd"/>
+	<!--Extensions.-->
+	<xs:attributeGroup name="p_packageDependencyPkg2">
+		<xs:annotation>
+			<xs:documentation>packageDependency Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="failureMessage" type="pkg:t_uniqueIdentifier32" use="optional" default="PKG_none"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_moduleDependencyPkg2">
+		<xs:annotation>
+			<xs:documentation>moduleDependency Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="failureMessage" type="pkg:t_uniqueIdentifier32" use="optional" default="PKG_none"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_hwDependencyPkg2">
+		<xs:annotation>
+			<xs:documentation>hwDependency Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="failureMessage" type="pkg:t_uniqueIdentifier32" use="optional" default="PKG_none"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_storageDependencyPkg2">
+		<xs:annotation>
+			<xs:documentation>storageDependency Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="failureMessage" type="pkg:t_uniqueIdentifier32" use="optional" default="PKG_none"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_descriptorDependencyPkg2">
+		<xs:annotation>
+			<xs:documentation>descriptorDependency Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="failureMessage" type="pkg:t_uniqueIdentifier32" use="optional" default="PKG_none"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_optionsDependencyPkg2">
+		<xs:annotation>
+			<xs:documentation>optionsDependency Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="failureMessage" type="pkg:t_uniqueIdentifier32" use="optional" default="PKG_none"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_actionDependencyPkg2">
+		<xs:annotation>
+			<xs:documentation>actionDependency Extensions.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="failureMessage" type="pkg:t_uniqueIdentifier32" use="optional" default="PKG_none"/>
+	</xs:attributeGroup>
+	<!--New Elements.-->
+	<xs:attributeGroup name="p_message">
+		<xs:annotation>
+			<xs:documentation>message Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="locale" type="pkg:t_localeCode" use="required"/>
+		<xs:attribute name="messageString" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:maxLength value="1024"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_messageStrings">
+		<xs:annotation>
+			<xs:documentation>messageStrings Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="messageId" type="pkg:t_uniqueIdentifier32" use="required"/>
+	</xs:attributeGroup>
+	<xs:complexType name="c_message">
+		<xs:annotation>
+			<xs:documentation>message Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseExtension">
+				<xs:attributeGroup ref="pkg2:p_message"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_messageStrings">
+		<xs:annotation>
+			<xs:documentation>messageStrings Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="pkg:c_baseElement">
+				<xs:sequence>
+					<xs:element ref="pkg2:message" maxOccurs="unbounded"/>
+					<xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:attributeGroup ref="pkg2:p_messageStrings"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="message">
+		<xs:annotation>
+			<xs:documentation>message Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg2:c_message"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="messageStrings">
+		<xs:annotation>
+			<xs:documentation>messageStrings Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="pkg2:c_messageStrings"/>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--End of Extension-->
+</xs:schema>

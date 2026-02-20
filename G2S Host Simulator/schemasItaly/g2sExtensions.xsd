@@ -1,0 +1,1286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2013 (x64) (http://www.altova.com) by IGT (International Game Technology) -->
+<!--g2s Extensions-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gtk="http://www.gtech.com/gtk/g2sExtensions" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gtech.com/gtk/g2sExtensions" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:include schemaLocation="gtkGAT.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sEventHandler.xsd"/>
+	<!--CoinAcceptor Extension-->
+	<!--CoinAcceptor Attribute Group-->
+	<xs:attributeGroup name="p_disablingEventDetails">
+		<xs:annotation>
+			<xs:documentation>Event Code Related To The EGM disabled state.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="disablingEventCode" type="g2s:t_eventCode" use="optional" default="G2S_none"/>
+		<xs:attribute name="disablingEventText" type="g2s:t_egmMessage" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_acceptedCoin">
+		<xs:annotation>
+			<xs:documentation>coinAcceptor attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+		<xs:attribute name="currencyId" type="g2s:t_currencyId" use="required"/>
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+		<xs:attribute name="token" type="xs:boolean" use="required"/>
+		<xs:attribute name="baseCashableAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_coinsAcceptedLog">
+		<xs:annotation>
+			<xs:documentation>Coins Accepted Log Item Parameters.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="currencyId" type="g2s:t_currencyId" use="required"/>
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+		<xs:attribute name="token" type="xs:boolean" use="required"/>
+		<xs:attribute name="baseCashableAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="coinDateTime" type="xs:dateTime" use="optional"/>
+		<xs:attribute name="acceptedCoinAckDateTime" type="xs:dateTime" use="optional"/>
+	</xs:attributeGroup>
+	<!--coinAcceptor Complex Data Types.-->
+	<xs:complexType name="c_acceptedCoinType">
+		<xs:annotation>
+			<xs:documentation>Accepted Coin Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_acceptedCoin"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_acceptedCoinAckType">
+		<xs:annotation>
+			<xs:documentation>Accepted Coin Ack Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_coinsAcceptedLogList">
+		<xs:annotation>
+			<xs:documentation>Coins Accepted Log List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="gtk:coinsAcceptedLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_coinsAcceptedLogItem">
+		<xs:annotation>
+			<xs:documentation>Coins Accepted Log Item Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logClassRecord">
+				<xs:attributeGroup ref="gtk:p_coinsAcceptedLog"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--coinAcceptor Commands-->
+	<!--coinAcceptor acceptedCoin Command.-->
+	<xs:element name="acceptedCoin">
+		<xs:annotation>
+			<xs:documentation>Coins Accepted by EGM.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_acceptedCoinType">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--coinAcceptor acceptedCoinAck Command.-->
+	<xs:element name="acceptedCoinAck">
+		<xs:annotation>
+			<xs:documentation>acceptedCoinAck from Host.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_acceptedCoinAckType">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--getCoinsAcceptedStatus Command.-->
+	<xs:element name="getCoinsAcceptedStatus">
+		<xs:annotation>
+			<xs:documentation>Request Coin Acceptor Log Status.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--coinsAcceptedStatus Command.-->
+	<xs:element name="coinsAcceptedStatus">
+		<xs:annotation>
+			<xs:documentation>Current Status Of The Coin Acceptor Log.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--getCoinsAccepted Command.-->
+	<xs:element name="getCoinsAccepted">
+		<xs:annotation>
+			<xs:documentation>Request Last n Coins Accepted.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--CoinsAcceptedLog Command.-->
+	<xs:element name="coinsAcceptedLog">
+		<xs:annotation>
+			<xs:documentation>Coins Accepted Log Record.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_coinsAcceptedLogItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--coinsAcceptedList Command.-->
+	<xs:element name="coinsAcceptedList">
+		<xs:annotation>
+			<xs:documentation>Last n Coins Accepted Information.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_coinsAcceptedLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--noteAcceptor Extension-->
+	<!--noteAcceptor Simple Data Types.-->
+	<xs:simpleType name="t_hostNoteActions">
+		<xs:annotation>
+			<xs:documentation>Host Action Codes - Not Extensible.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_redeem"/>
+			<xs:enumeration value="GTK_reject"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_hostNoteExceptions">
+		<xs:annotation>
+			<xs:documentation>Host Exception Codes.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="g2s:t_exceptionCode"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_egmNoteActions">
+		<xs:annotation>
+			<xs:documentation>Note Action Codes - Not Extensible.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_redeemed"/>
+			<xs:enumeration value="GTK_rejected"/>
+			<xs:enumeration value="GTK_escrowed"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_egmNoteExceptions">
+		<xs:annotation>
+			<xs:documentation>EGM Exception Codes.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="g2s:t_exceptionCode"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_noteStates">
+		<xs:annotation>
+			<xs:documentation> note States</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_redeemSent"/>
+			<xs:enumeration value="GTK_redeemAuth"/>
+			<xs:enumeration value="GTK_commitSent"/>
+			<xs:enumeration value="GTK_commitAcked"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--noteAcceptor Attribute Group-->
+	<!--Extension attributes of noteAcceptorProfile command-->
+	<xs:attributeGroup name="p_hostAuthorizeInfo">
+		<xs:annotation>
+			<xs:documentation>hostAuthorizesNotes and noteHoldTime Parameter</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="hostAuthorizesNotes" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="noteHoldTime" type="g2s:t_milliseconds" use="optional" default="15000"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_redeemNote">
+		<xs:annotation>
+			<xs:documentation>redeemNote attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+		<xs:attribute name="currencyId" type="g2s:t_currencyId" use="required"/>
+		<xs:attribute name="denomId" type="g2s:t_denomId" use="required"/>
+		<xs:attribute name="baseCashableAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="egmCashableAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_hostAuthorization">
+		<xs:annotation>
+			<xs:documentation>Transfer Parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="hostAction" type="gtk:t_hostNoteActions" use="required"/>
+		<xs:attribute name="hostException" type="gtk:t_hostNoteExceptions" use="optional" default="0"/>
+		<xs:attribute name="hostCashableAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_redeemInfo">
+		<xs:annotation>
+			<xs:documentation>Stack and egmNoteAction Parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="redeemedAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="redeemDateTime" type="xs:dateTime" use="required"/>
+		<xs:attribute name="egmAction" type="gtk:t_egmNoteActions" use="optional" default="GTK_redeemed"/>
+		<xs:attribute name="egmException" type="gtk:t_egmNoteExceptions" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_noteInfo">
+		<xs:annotation>
+			<xs:documentation>note Information Parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+		<xs:attribute name="baseCashableAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<!--noteAcceptor extension Attributes for existing notesAcceptedList Command-->
+	<xs:attributeGroup name="p_notesAcceptedLogExtension">
+		<xs:attribute name="hostCashableAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="egmCashableAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="noteState" type="gtk:t_noteStates" use="required"/>
+		<xs:attribute name="hostAction" type="gtk:t_hostNoteActions" use="optional" default="GTK_redeem"/>
+		<xs:attribute name="hostException" type="gtk:t_hostNoteExceptions" use="optional" default="0"/>
+		<xs:attribute name="redeemedAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="egmAction" type="gtk:t_egmNoteActions" use="required"/>
+		<xs:attribute name="egmException" type="gtk:t_egmNoteExceptions" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--noteAcceptor Complex Data Types.-->
+	<xs:complexType name="c_noteInfoType">
+		<xs:annotation>
+			<xs:documentation>note Information Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_noteInfo"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_redeemNoteType">
+		<xs:annotation>
+			<xs:documentation>redeemNote  Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_redeemNote"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_authorizeNoteType">
+		<xs:annotation>
+			<xs:documentation>Authorize Redemption Response Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="gtk:c_noteInfoType">
+				<xs:attributeGroup ref="gtk:p_hostAuthorization"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_commitNoteType">
+		<xs:annotation>
+			<xs:documentation>commitNote command Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="gtk:c_noteInfoType">
+				<xs:attributeGroup ref="gtk:p_redeemInfo"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_commitNoteAckType">
+		<xs:annotation>
+			<xs:documentation>commitNoteAck command Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--noteAcceptor  Command.-->
+	<!--noteAcceptor redeemNote Command-->
+	<xs:element name="redeemNote">
+		<xs:annotation>
+			<xs:documentation>redeemNote Command from EGM.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_redeemNoteType">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--noteAcceptor authorizeNote Command-->
+	<xs:element name="authorizeNote">
+		<xs:annotation>
+			<xs:documentation>Authorize Note Redemption.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_authorizeNoteType">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--noteAcceptor commitNote Command-->
+	<xs:element name="commitNote">
+		<xs:annotation>
+			<xs:documentation>commitNote command after note Redemption.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_commitNoteType">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--noteAcceptor commitNoteAck Command-->
+	<xs:element name="commitNoteAck">
+		<xs:annotation>
+			<xs:documentation>Acknowledge commitNote Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_commitNoteAckType">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Cabinet Extension-->
+	<!--Cabinet Commands-->
+	<!--Cabinet Simple Data Types-->
+	<xs:simpleType name="t_masterResetStates">
+		<xs:annotation>
+			<xs:documentation>masterReset state Enumerations</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_pending"/>
+			<xs:enumeration value="GTK_authorized"/>
+			<xs:enumeration value="GTK_aborted"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_weekday">
+		<xs:annotation>
+			<xs:documentation>Week day Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_sunday"/>
+			<xs:enumeration value="GTK_monday"/>
+			<xs:enumeration value="GTK_tuesday"/>
+			<xs:enumeration value="GTK_wednesday"/>
+			<xs:enumeration value="GTK_thursday"/>
+			<xs:enumeration value="GTK_friday"/>
+			<xs:enumeration value="GTK_saturday"/>
+			<xs:enumeration value="GTK_all"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_cashoutMethods">
+		<xs:annotation>
+			<xs:documentation>Supported Payment Methods.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_payVoucher"/>
+			<xs:enumeration value="GTK_payHopper"/>
+			<xs:enumeration value="GTK_noteDispenser"/>
+			<xs:enumeration value="GTK_payHandpay"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_egmCashoutException">
+		<xs:annotation>
+			<xs:documentation>EGM Exception Codes.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="g2s:t_exceptionCode"/>
+	</xs:simpleType>
+	<!--Cabinet hostCashoutLog SimpleData Type-->
+	<xs:simpleType name="t_cashoutRequestStates">
+		<xs:annotation>
+			<xs:documentation>Cashout request state codes</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_requestReceived"/>
+			<xs:enumeration value="GTK_commitSent"/>
+			<xs:enumeration value="GTK_commitAcked"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_operatingHoursState">
+		<xs:annotation>
+			<xs:documentation>operating Hours state codes</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_enable"/>
+			<xs:enumeration value="GTK_disable"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Cabinet Attribute Group-->
+	<!--Cabinet operating Hours Attribute Group-->
+	<xs:attributeGroup name="p_operatingHours">
+		<xs:annotation>
+			<xs:documentation>operatingHours attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="weekday" type="gtk:t_weekday" use="required"/>
+		<xs:attribute name="time" type="g2s:t_milliseconds" use="required"/>
+		<xs:attribute name="state" type="gtk:t_operatingHoursState" use="required"/>
+	</xs:attributeGroup>
+	<!--Cabinet get Operating Hours Attribute Group-->
+	<xs:attributeGroup name="p_getOperatingHours">
+		<xs:annotation>
+			<xs:documentation>getOperatingHours attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="weekday" type="gtk:t_weekday" use="optional" default="GTK_all"/>
+	</xs:attributeGroup>
+	<!--Cabinet creditMeter Amt Attribute Group-->
+	<xs:attributeGroup name="p_creditMeterAmt">
+		<xs:annotation>
+			<xs:documentation>creditMeter Amt attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="hostCashableAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<!--Cabinet cashableAmt Attribute Group-->
+	<xs:attributeGroup name="p_cashableAmt">
+		<xs:annotation>
+			<xs:documentation>cashable Amt attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="egmCashableAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<!--Cabinet InitiatecashoutRequest Attribute Group-->
+	<xs:attributeGroup name="p_initiateCashoutRequest">
+		<xs:annotation>
+			<xs:documentation>InitiateCashoutRequest attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+		<xs:attribute name="hostReqCashoutAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="cashoutMethod" type="gtk:t_cashoutMethods" use="optional" default="GTK_payVoucher"/>
+	</xs:attributeGroup>
+	<!--Cabinet cashoutParameters Attribute Group-->
+	<xs:attributeGroup name="p_cashoutParameters">
+		<xs:annotation>
+			<xs:documentation>cashout Parameters attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="transactionId" type="g2s:t_transactionId" use="required"/>
+		<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+	</xs:attributeGroup>
+	<!--Cabinet commitCashoutRequest Attribute Group-->
+	<xs:attributeGroup name="p_commitCashoutRequest">
+		<xs:annotation>
+			<xs:documentation>commitCashoutRequest attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="cashoutAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="egmCashoutException" type="gtk:t_egmCashoutException" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--Cabinet cashoutInfo Attribute Group-->
+	<xs:attributeGroup name="p_cashoutInfo">
+		<xs:annotation>
+			<xs:documentation>cashoutInfo attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="cashoutRequestState" type="gtk:t_cashoutRequestStates" use="required"/>
+		<xs:attribute name="hostReqCashoutAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="cashoutMethod" type="gtk:t_cashoutMethods" use="optional" default="GTK_payVoucher"/>
+		<xs:attribute name="cashoutAmt" type="g2s:t_meterValue" use="optional" default="0"/>
+		<xs:attribute name="egmCashoutException" type="gtk:t_egmCashoutException" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--cabinet Complex data types-->
+	<!--cabinet operatingHours complex type-->
+	<xs:complexType name="c_operatingHours">
+		<xs:annotation>
+			<xs:documentation>operating Hours Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:attributeGroup ref="gtk:p_operatingHours"/>
+	</xs:complexType>
+	<!--cabinet getOperatingHours complex type-->
+	<xs:complexType name="c_getOperatingHours">
+		<xs:annotation>
+			<xs:documentation>get operating Hours Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_getOperatingHours"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet creditMeterAmt complex type-->
+	<xs:complexType name="c_creditMeterAmt">
+		<xs:annotation>
+			<xs:documentation>Host creditMeterAmt Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_creditMeterAmt"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet InitiatecashoutRequest complex type-->
+	<xs:complexType name="c_initiateCashoutRequest">
+		<xs:annotation>
+			<xs:documentation>InitiatecashoutRequest Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_initiateCashoutRequest"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet cashoutRequestPending complex type-->
+	<xs:complexType name="c_cashoutRequestPending">
+		<xs:annotation>
+			<xs:documentation>cashoutRequestPending Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_cashoutParameters"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet commitCashoutRequest complex type-->
+	<xs:complexType name="c_commitCashoutRequest">
+		<xs:annotation>
+			<xs:documentation>commitCashoutRequest Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_cashoutParameters"/>
+				<xs:attributeGroup ref="gtk:p_commitCashoutRequest"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet commitCashoutRequestAck complex type-->
+	<xs:complexType name="c_commitCashoutRequestAck">
+		<xs:annotation>
+			<xs:documentation>commitCashoutRequestAck Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_cashoutParameters"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet hostCashoutLogList complex type-->
+	<xs:complexType name="c_hostCashoutLogList">
+		<xs:annotation>
+			<xs:documentation>hostCashoutLogList Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="gtk:hostCashoutLog" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet hostCashoutLogItem complex type-->
+	<xs:complexType name="c_hostCashoutLogItem">
+		<xs:annotation>
+			<xs:documentation>hostCashoutLogItem Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="gtk:c_logCabinetRecord">
+				<xs:attributeGroup ref="gtk:p_cashoutInfo"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet logCabinetRecord complex type-->
+	<xs:complexType name="c_logCabinetRecord">
+		<xs:annotation>
+			<xs:documentation>Standard Log Record For Cabinet Logs.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_logRecord">
+				<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+				<xs:attribute name="transactionId" use="required">
+					<xs:simpleType>
+						<xs:restriction base="g2s:t_transactionId">
+							<xs:minInclusive value="1"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet masterReset complex type-->
+	<xs:complexType name="c_masterReset">
+		<xs:annotation>
+			<xs:documentation>master Reset complex type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2s:authorizeList" minOccurs="0"/>
+				</xs:sequence>
+				<xs:anyAttribute namespace="##other" processContents="lax"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet masterResetStatus complex type-->
+	<xs:complexType name="c_masterResetStatus">
+		<xs:annotation>
+			<xs:documentation>master Reset Status complex type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2s:authorizeStatusList" minOccurs="0"/>
+				</xs:sequence>
+				<xs:anyAttribute namespace="##other" processContents="lax"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--cabinet Commands-->
+	<!--cabinet setOperatingHours Command-->
+	<xs:element name="setOperatingHours">
+		<xs:annotation>
+			<xs:documentation>Set Operating Hours request from Host.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:sequence>
+						<xs:element ref="gtk:operatingHours" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet OperatingHoursList Command-->
+	<xs:element name="operatingHoursList">
+		<xs:annotation>
+			<xs:documentation>operating hours Status from EGM for a particular day</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:sequence>
+						<xs:element ref="gtk:operatingHours" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet OperatingHours Command-->
+	<xs:element name="operatingHours">
+		<xs:annotation>
+			<xs:documentation>operating hours of an EGM for a particular day</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_operatingHours">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet getOperatingHours Command-->
+	<xs:element name="getOperatingHours">
+		<xs:annotation>
+			<xs:documentation>get operating hours request from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_getOperatingHours">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet getCashableCreditMeterAmt Command-->
+	<xs:element name="getCashableCreditMeterAmt">
+		<xs:annotation>
+			<xs:documentation>getCashableCreditMeterAmt request from EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet cashableCreditMeterAmt Command-->
+	<xs:element name="cashableCreditMeterAmt">
+		<xs:annotation>
+			<xs:documentation>cashableCreditMeterAmt request from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_creditMeterAmt">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet initiatecashoutRequest Command-->
+	<xs:element name="initiateCashoutRequest">
+		<xs:annotation>
+			<xs:documentation>InitiatecashoutRequest from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_initiateCashoutRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet cashoutRequestPending Command-->
+	<xs:element name="cashoutRequestPending">
+		<xs:annotation>
+			<xs:documentation>cashoutRequestPending from EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_cashoutRequestPending">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet commitCashoutRequest Command-->
+	<xs:element name="commitCashoutRequest">
+		<xs:annotation>
+			<xs:documentation>commitCashoutRequest from EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_commitCashoutRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet commitCashoutRequestAck Command-->
+	<xs:element name="commitCashoutRequestAck">
+		<xs:annotation>
+			<xs:documentation>commitCashoutRequestAck from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_commitCashoutRequestAck">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet getHostCashoutLogStatus Command-->
+	<xs:element name="getHostCashoutLogStatus">
+		<xs:annotation>
+			<xs:documentation>getHostCashoutLogStatus from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet hostCashoutLogStatus Command-->
+	<xs:element name="hostCashoutLogStatus">
+		<xs:annotation>
+			<xs:documentation>hostCashoutLogStatus from EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet getHostCashoutLog Command-->
+	<xs:element name="getHostCashoutLog">
+		<xs:annotation>
+			<xs:documentation>getHostCashoutLog from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_logRequest">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet hostCashoutLogList Command-->
+	<xs:element name="hostCashoutLogList">
+		<xs:annotation>
+			<xs:documentation>hostCashoutLogList from EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_hostCashoutLogList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet hostCashoutLog Command-->
+	<xs:element name="hostCashoutLog">
+		<xs:annotation>
+			<xs:documentation>hostCashoutLog from EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_hostCashoutLogItem">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet master reset command-->
+	<xs:element name="masterReset">
+		<xs:annotation>
+			<xs:documentation>masterReset from host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_masterReset">
+					<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet masterResetStatusAck-->
+	<xs:element name="masterResetStatusAck">
+		<xs:annotation>
+			<xs:documentation>master Reset Status Acknowledegement"</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet authorizeMasterReset command-->
+	<xs:element name="authorizeMasterReset">
+		<xs:annotation>
+			<xs:documentation>An authorization of Host to EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:attribute name="authorized" type="xs:boolean" use="required"/>
+					<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--cabinet masterResetStatus command-->
+	<xs:element name="masterResetStatus">
+		<xs:annotation>
+			<xs:documentation>masterReset Status from EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_masterResetStatus">
+					<xs:attribute name="requestId" type="g2s:t_requestId" use="required"/>
+					<xs:attribute name="masterResetStatus" type="gtk:t_masterResetStates" use="required"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Central Extension-->
+	<!--Central Commands-->
+	<!--Central gameState Parameter Attribute Group-->
+	<xs:attributeGroup name="p_stateInformation">
+		<xs:annotation>
+			<xs:documentation>gamePlayParameter attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="stateData" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:base64Binary">
+					<xs:maxLength value="1024"/>
+					<xs:minLength value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:attributeGroup>
+	<!--Central gameState Attribute Group-->
+	<xs:attributeGroup name="p_gamePlayInformation">
+		<xs:annotation>
+			<xs:documentation>gameState attribute Group </xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="gamePlayId" type="g2s:t_deviceId" use="required"/>
+	</xs:attributeGroup>
+	<!--getCentralOutcome Extension Attribute Group-->
+	<xs:attributeGroup name="p_egmWagerInformation">
+		<xs:annotation>
+			<xs:documentation>getCentralOutcome Attribute Group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="egmPresentationData" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:base64Binary">
+					<xs:maxLength value="1024"/>
+					<xs:minLength value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="egmCashableAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<!--	Added for centralOutcome extension of Attributes-->
+	<xs:attributeGroup name="p_hostWagerInformation">
+		<xs:annotation>
+			<xs:documentation>centralOutcome Attribute Group</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="hostPresentationData" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:base64Binary">
+					<xs:maxLength value="1024"/>
+					<xs:minLength value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="hostCashableAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<!--	Added for CommitOutcome extension of Attributes-->
+	<xs:attributeGroup name="p_outcomeParameters">
+		<xs:attribute name="outcomeValueAppliedAmt" type="g2s:t_meterValue" use="required"/>
+		<xs:attribute name="outcomeData" use="optional" default="">
+			<xs:simpleType>
+				<xs:restriction base="xs:base64Binary">
+					<xs:maxLength value="1024"/>
+					<xs:minLength value="0"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="egmCashableAmt" type="g2s:t_meterValue" use="required"/>
+	</xs:attributeGroup>
+	<!--Central Complex data types-->
+	<xs:complexType name="c_centralOutcome">
+		<xs:annotation>
+			<xs:documentation>Game Outcome List Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseTransaction">
+				<xs:sequence>
+					<xs:element ref="gtk:outcomeExtn" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="centralOutcome">
+		<xs:annotation>
+			<xs:documentation>Central Determination Outcome Response.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_centralOutcome">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="c_outcomeExtn">
+		<xs:annotation>
+			<xs:documentation>Game Outcome Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2s:p_outcome"/>
+				<xs:attributeGroup ref="gtk:p_hostWagerInformation"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="outcomeExtn">
+		<xs:annotation>
+			<xs:documentation>Game Outcome Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_outcomeExtn">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Central getGameState complex type-->
+	<xs:complexType name="c_getGameState">
+		<xs:annotation>
+			<xs:documentation>getGameState Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_gamePlayInformation"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Central gameState complex type-->
+	<xs:complexType name="c_gameState">
+		<xs:annotation>
+			<xs:documentation>gameState Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_gamePlayInformation"/>
+				<xs:attributeGroup ref="gtk:p_stateInformation"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Central Commands-->
+	<!--Central getGameState command-->
+	<xs:element name="getGameState">
+		<xs:annotation>
+			<xs:documentation>getGameState from EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_getGameState">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Central gameState command-->
+	<xs:element name="gameState">
+		<xs:annotation>
+			<xs:documentation>gameState from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_gameState">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Download Extension-->
+	<!--Download Attribute Group-->
+	<!--Download packageInfo Attribute Group-->
+	<xs:attributeGroup name="p_packageInfo">
+		<xs:attribute name="pkgId" type="g2s:t_packageId" use="required"/>
+		<xs:attribute name="transferId" type="g2s:t_transferId" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--Download packageTransferStatusExtn Attribute Group-->
+	<xs:attributeGroup name="p_packageTransferStatusExtn">
+		<xs:attribute name="transferSize" type="xs:long" use="optional" default="0"/>
+		<xs:attribute name="transferProgressPct" type="g2s:t_meterValue" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--Download Complex Type-->
+	<!--Download cancelPackage complex type-->
+	<xs:complexType name="c_cancelPackage">
+		<xs:annotation>
+			<xs:documentation>CancelPackage Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_packageInfo"/>
+				<xs:attribute name="reasonCode" type="g2s:t_reasonCodes" use="optional" default=""/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Download pausePackage complex type-->
+	<xs:complexType name="c_pausePackage">
+		<xs:annotation>
+			<xs:documentation>pausePackage Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_packageInfo"/>
+				<xs:attribute name="reasonCode" type="g2s:t_reasonCodes" use="optional" default=""/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Download resumePackage complex type-->
+	<xs:complexType name="c_resumePackage">
+		<xs:annotation>
+			<xs:documentation> resumePackage Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="gtk:p_packageInfo"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Download Commands-->
+	<!--Download cancelPackage command-->
+	<xs:element name="cancelPackage">
+		<xs:annotation>
+			<xs:documentation>cancelPackage from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_cancelPackage">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Download pausePackage command-->
+	<xs:element name="pausePackage">
+		<xs:annotation>
+			<xs:documentation>pausePackage from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_pausePackage">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Download resumePackage command-->
+	<xs:element name="resumePackage">
+		<xs:annotation>
+			<xs:documentation>resumePackage from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_resumePackage">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--GAT Extensions-->
+	<!--GAT Simple Data Types-->
+	<xs:element name="rawData">
+		<xs:annotation>
+			<xs:documentation>GAT Raw Data Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:base64Binary">
+					<xs:attribute name="fragmentIndex" type="xs:int" use="required"/>
+					<xs:attribute name="fragmentMore" type="xs:boolean" use="required"/>
+					<xs:attribute name="fragmentSize" type="xs:int" use="required"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:simpleType name="t_functionStates">
+		<xs:annotation>
+			<xs:documentation>functionStatus state Enumerations</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTK_running"/>
+			<xs:enumeration value="GTK_finished"/>
+			<xs:enumeration value="GTK_aborted"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_fragmentIndex">
+		<xs:annotation>
+			<xs:documentation>index of the current fragment.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:int">
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--GAT Attribute groups-->
+	<xs:attributeGroup name="p_specialFunctionStatus">
+		<xs:attribute name="verificationId" type="g2s:t_verificationId" use="optional" default="0"/>
+		<xs:attribute name="feature" type="g2s:t_gatFeature" use="required"/>
+		<xs:attribute name="gatExec" type="g2s:t_gatExec" use="optional" default=""/>
+		<xs:attribute name="functionStatus" type="gtk:t_functionStates" use="required"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_specialFunctionResultAck">
+		<xs:attribute name="pkgId" type="g2s:t_packageId" use="required"/>
+		<xs:attribute name="transferId" type="g2s:t_transferId" use="optional" default="0"/>
+	</xs:attributeGroup>
+	<!--GAT Complex data types -->
+	<xs:complexType name="c_specialFunctionStatus">
+		<xs:annotation>
+			<xs:documentation>specialFunctionStatus Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseTransaction">
+				<xs:attributeGroup ref="gtk:p_specialFunctionStatus"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_specialFunctionResult">
+		<xs:annotation>
+			<xs:documentation>specialFunctionResult Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseTransaction">
+				<xs:sequence>
+					<xs:element ref="gtk:rawData"/>
+				</xs:sequence>
+				<xs:attribute name="verificationId" type="g2s:t_verificationId" use="optional" default="0"/>
+				<xs:attributeGroup ref="g2s:p_function"/>
+				<xs:attribute name="functionStatus" type="gtk:t_functionStates" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--GAT Commands-->
+	<!--GAT specialFunctionStatus command-->
+	<xs:element name="specialFunctionStatus">
+		<xs:annotation>
+			<xs:documentation>specialFunctionStatus from EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_specialFunctionStatus">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--GAT specialFunctionResult command -->
+	<xs:element name="specialFunctionResult">
+		<xs:annotation>
+			<xs:documentation>specialFunctionResult from EGM</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="gtk:c_specialFunctionResult">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--GAT specialFunctionResultAck command -->
+	<xs:element name="specialFunctionResultAck">
+		<xs:annotation>
+			<xs:documentation>specialFunctionResultAck from Host</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="centralSourceRef">
+		<xs:annotation>
+			<xs:documentation>Transaction Cross Reference Item.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_transactionReference">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

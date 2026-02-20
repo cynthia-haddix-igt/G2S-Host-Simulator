@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:g2sSTM="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sSTM" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sSTM" elementFormDefault="qualified" attributeFormDefault="qualified" version="2013-08-08 v2.2">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!--Class-specific Attribute Groups-->
+	<xs:attributeGroup name="p_smartCardStatus_ExtSTM">
+		<xs:annotation>
+			<xs:documentation>smartCardStatus Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="stmSerialNumber" type="g2s:t_idNumber" use="optional" default=""/>
+		<xs:attribute name="stmAuthorized" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="stmBlocked" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="stmNearWriteMax" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--End of Extension.-->
+</xs:schema>

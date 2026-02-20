@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>bonus</Name>
+    <Namespace>g2s</Namespace>
+    <SchemaFile>g2sBonus.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>g2s1</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext1</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>GtkBL</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3/bonus/GtkBL</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtBonus</Prefix>
+      <Declaration>http://g2s.igt.com/bonus/limits/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtEBG</Prefix>
+      <Declaration>http://g2s.igt.com/bonus/ebg/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtMJT</Prefix>
+      <Declaration>http://g2s.igt.com/bonus/mjt/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtWM</Prefix>
+      <Declaration>http://g2s.igt.com/bonus/wm/v1.0.0</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>bonusActivity</HostRequest>
+      <EgmResponse>bonusStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>cancelBonusAward</HostRequest>
+      <EgmResponse>cancelBonusAwardAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>exitExternalBonusGameMode</HostRequest>
+      <EgmResponse />
+      <Namespace>igtEBG</Namespace>
+      <SchemaFile>igtBonus-EBG.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getBonusLog</HostRequest>
+      <EgmResponse>bonusLogList</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getBonusLogStatus</HostRequest>
+      <EgmResponse>bonusLogStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getBonusProfile</HostRequest>
+      <EgmResponse>bonusProfile</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getBonusStatus</HostRequest>
+      <EgmResponse>bonusStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setBonusAward</HostRequest>
+      <EgmResponse>bonusAwardAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setBonusLockOut</HostRequest>
+      <EgmResponse>bonusStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setBonusMessage</HostRequest>
+      <EgmResponse>bonusMessageAck</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setBonusState</HostRequest>
+      <EgmResponse>bonusStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setBonusValue</HostRequest>
+      <EgmResponse>bonusValueAck</EgmResponse>
+      <Namespace>GtkBL</Namespace>
+      <SchemaFile>g2sBonusGtkBL.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>2</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setGameDelay</HostRequest>
+      <EgmResponse>bonusStatus</EgmResponse>
+      <Namespace>g2s</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>commitBonus</EgmRequest>
+      <HostResponse>commitBonusAck</HostResponse>
+      <Namespace>g2s</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;g2s:commitBonusAck g2s:transactionId="autofill" g2s:bonusId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>seePays</EgmRequest>
+      <HostResponse>seePays</HostResponse>
+      <Namespace>igtEBG</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtEBG:seePays igtEBG:URI="localhost" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>G2S_BNX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_BNX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_BNX007</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>G2S_BNX008</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>GTK_BNX100</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>GTK_BNX101</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>GTK_BNX102</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_BNX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_BNX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>G2S_BNE001</Name>
+      <Description>Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE002</Name>
+      <Description>Device Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE003</Name>
+      <Description>Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE004</Name>
+      <Description>Device Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE005</Name>
+      <Description>Device Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE006</Name>
+      <Description>Device Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE007</Name>
+      <Description>EGM Locked by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE008</Name>
+      <Description>EGM Unlocked by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE101</Name>
+      <Description>Bonus Period Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE102</Name>
+      <Description>Bonus Period Ended</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE103</Name>
+      <Description>Bonus Award Pending</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE104</Name>
+      <Description>Bonus Award Paid</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE105</Name>
+      <Description>Bonus Award Failed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE106</Name>
+      <Description>Bonus Award Canceled</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE107</Name>
+      <Description>Bonus Award Acknowledged</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE108</Name>
+      <Description>Bonus Host Communications Lost</Description>
+    </EventCode>
+    <EventCode>
+      <Name>G2S_BNE109</Name>
+      <Description>Bonus Host Communications Restored</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE001</Name>
+      <Description>MJT Bonus Mode Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE002</Name>
+      <Description>Free Spin Bonus Mode Started</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE003</Name>
+      <Description>Display Limit Exceeded</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE004</Name>
+      <Description>WM Limit Exceeded</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE005</Name>
+      <Description>Partial Bonus Award</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE100</Name>
+      <Description>External Bonus Game Mode Entered</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE101</Name>
+      <Description>External Bonus Game Mode Exited</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE103</Name>
+      <Description>Bonus Award Pending</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE104</Name>
+      <Description>Bonus Award Paid</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE105</Name>
+      <Description>Bonus Award Failed</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE106</Name>
+      <Description>Bonus Award Canceled</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_BNE107</Name>
+      <Description>Bonus Award Acknowledged</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2011 rel. 3 sp1 (x64) (http://www.altova.com) by Erik Petersen (International Game Technology) -->
+<xs:schema xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:igtMediaDisplay="http://g2s.igt.com/mediaDisplay/v1.0.0" xmlns:g2sHW="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtHW" xmlns:g2sSP="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSP" xmlns:g2sMP="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtMP" xmlns:g2sADR="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" xmlns:igtGs="http://g2s.igt.com/gameSet/v1.0.0" xmlns:igtPSMD="http://www.gamingstandards.com/igt/schemas/psmdConfig" xmlns:igtSPCConfig="http://www.gamingstandards.com/igt/schemas/spcConfig" xmlns:igtEBP="http://www.gamingstandards.com/igt/schemas/EBP" xmlns:g2sGT="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtGT" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" elementFormDefault="qualified" attributeFormDefault="qualified" version="2009-10-26 v1.0.3">
+	<xs:include schemaLocation="g2sCommunications.xsd"/>
+	<xs:include schemaLocation="g2sCabinet.xsd"/>
+	<xs:include schemaLocation="g2sMeters.xsd"/>
+	<xs:include schemaLocation="g2sGamePlay.xsd"/>
+	<xs:include schemaLocation="g2sCommConfig.xsd"/>
+	<xs:include schemaLocation="g2sOptionConfig.xsd"/>
+	<xs:include schemaLocation="g2sDownload.xsd"/>
+	<xs:include schemaLocation="g2sHandpay.xsd"/>
+	<xs:include schemaLocation="g2sCoinAcceptor.xsd"/>
+	<xs:include schemaLocation="g2sNoteAcceptor.xsd"/>
+	<xs:include schemaLocation="g2sHopper.xsd"/>
+	<xs:include schemaLocation="g2sNoteDispenser.xsd"/>
+	<xs:include schemaLocation="g2sPrinter.xsd"/>
+	<xs:include schemaLocation="g2sProgressive.xsd"/>
+	<xs:include schemaLocation="g2sIdReader.xsd"/>
+	<xs:include schemaLocation="g2sBonus.xsd"/>
+	<xs:include schemaLocation="g2sPlayer.xsd"/>
+	<xs:include schemaLocation="g2sVoucher.xsd"/>
+	<xs:include schemaLocation="g2sWAT.xsd"/>
+	<xs:include schemaLocation="g2sGAT.xsd"/>
+	<xs:include schemaLocation="g2sCentral.xsd"/>
+	<xs:import namespace="http://g2s.igt.com/mediaDisplay/v1.0.0" schemaLocation="igtMediaDisplay.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtHW" schemaLocation="g2sHardware.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSP" schemaLocation="g2sSPC.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtMP" schemaLocation="g2sMystery.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtADR" schemaLocation="g2sImportExtADR.xsd"/>
+	<xs:import namespace="http://g2s.igt.com/gameSet/v1.0.0" schemaLocation="igtGameSet.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/igt/schemas/spcConfig" schemaLocation="igtSPCConfig.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/igt/schemas/EBP" schemaLocation="igtEBP.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtGT" schemaLocation="g2sGameTheme.xsd"/>
+</xs:schema>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HostSimClass xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <BasicInfo>
+    <Name>licensing</Name>
+    <Namespace>igtLicensing</Namespace>
+    <SchemaFile>igtLicensing.xsd</SchemaFile>
+    <ClassSupported>true</ClassSupported>
+    <SendResponses>true</SendResponses>
+    <FilterVisible>true</FilterVisible>
+    <SchemaMode>0</SchemaMode>
+    <HostOwnedDevice>false</HostOwnedDevice>
+  </BasicInfo>
+  <Namespaces>
+    <NamespaceList>
+      <Prefix>g2s</Prefix>
+      <Declaration>http://www.gamingstandards.com/g2s/schemas/v1.0.3</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtLicensing</Prefix>
+      <Declaration>http://g2s.igt.com/licensing/v1.0.0</Declaration>
+    </NamespaceList>
+    <NamespaceList>
+      <Prefix>igtLicLoc</Prefix>
+      <Declaration>http://g2s.igt.com/licensing/local/v1.0.0</Declaration>
+    </NamespaceList>
+  </Namespaces>
+  <RequestsImplemented>
+    <RequestCommand>
+      <HostRequest>getCurrentLicenseList</HostRequest>
+      <EgmResponse>currentLicenseList</EgmResponse>
+      <Namespace>igtLicensing</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getLicensingLog</HostRequest>
+      <EgmResponse>licensingLogList</EgmResponse>
+      <Namespace>igtLicensing</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getLicensingLogStatus</HostRequest>
+      <EgmResponse>licensingLogStatus</EgmResponse>
+      <Namespace>igtLicensing</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getLicensingProfile</HostRequest>
+      <EgmResponse>licensingProfile</EgmResponse>
+      <Namespace>igtLicensing</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getLicensingStatus</HostRequest>
+      <EgmResponse>licensingStatus</EgmResponse>
+      <Namespace>igtLicensing</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>getLocalLicenseList</HostRequest>
+      <EgmResponse>localLicenseList</EgmResponse>
+      <Namespace>igtLicLoc</Namespace>
+      <SchemaFile>igtLicensing-local.xsd</SchemaFile>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>revokeLicense</HostRequest>
+      <EgmResponse>revokeLicenseAck</EgmResponse>
+      <Namespace>igtLicensing</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>setLicensingState</HostRequest>
+      <EgmResponse>licensingStatus</EgmResponse>
+      <Namespace>igtLicensing</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+    <RequestCommand>
+      <HostRequest>updateLicensingConfig</HostRequest>
+      <EgmResponse>updateLicensingConfigAck</EgmResponse>
+      <Namespace>igtLicensing</Namespace>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmResponse>true</FilterVisibleEgmResponse>
+      <SchemaMode>0</SchemaMode>
+    </RequestCommand>
+  </RequestsImplemented>
+  <ResponsesImplemented>
+    <ResponseCommand>
+      <EgmRequest>getLicense</EgmRequest>
+      <HostResponse>licenseResponse</HostResponse>
+      <Namespace>igtLicensing</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtLicensing:licenseResponse igtLicensing:licenseId="autofill" igtLicensing:featureId="autofill" igtLicensing:version="autofill" igtLicensing:transactionId="autofill"&gt;&lt;igtLicensing:payload igtLicensing:value="autofill" /&gt;&lt;/igtLicensing:licenseResponse&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>getLicensingConfig</EgmRequest>
+      <HostResponse>licensingConfig</HostResponse>
+      <Namespace>igtLicensing</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtLicensing:licensingConfig&gt;&lt;igtLicensing:payload igtLicensing:value="autofill" /&gt;&lt;/igtLicensing:licensingConfig&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>getSecurityData</EgmRequest>
+      <HostResponse>securityData</HostResponse>
+      <Namespace>igtLicensing</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtLicensing:securityData&gt;&lt;igtLicensing:payload igtLicensing:value="autofill" /&gt;&lt;/igtLicensing:securityData&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>licenseHeartbeat</EgmRequest>
+      <HostResponse>licenseHeartbeatAck</HostResponse>
+      <Namespace>igtLicensing</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtLicensing:licenseHeartbeatAck&gt;&lt;igtLicensing:payload igtLicensing:value="autofill" /&gt;&lt;/igtLicensing:licenseHeartbeatAck&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>queryLicenseAvailability</EgmRequest>
+      <HostResponse>licenseAvailability</HostResponse>
+      <Namespace>igtLicensing</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtLicensing:licenseAvailability&gt;&lt;igtLicensing:featureAvailability igtLicensing:featureId="autofill" igtLicensing:version="autofill" igtLicensing:featureAvailable="true" /&gt;&lt;/igtLicensing:licenseAvailability&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+    <ResponseCommand>
+      <EgmRequest>releaseLicense</EgmRequest>
+      <HostResponse>releaseLicenseAck</HostResponse>
+      <Namespace>igtLicensing</Namespace>
+      <SendResponse>true</SendResponse>
+      <FilterVisible>true</FilterVisible>
+      <FilterVisibleEgmRequest>true</FilterVisibleEgmRequest>
+      <ResponseXml>&lt;igtLicensing:releaseLicenseAck igtLicensing:transactionId="autofill" igtLicensing:licenseId="autofill" /&gt;</ResponseXml>
+      <SchemaMode>0</SchemaMode>
+    </ResponseCommand>
+  </ResponsesImplemented>
+  <ErrorCodes>
+    <ErrorCode>
+      <Name>IGT_LSX001</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_LSX002</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_LSX003</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_LSX004</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+    <ErrorCode>
+      <Name>IGT_LSX005</Name>
+      <FilterVisible>true</FilterVisible>
+    </ErrorCode>
+  </ErrorCodes>
+  <EventCodes>
+    <EventCode>
+      <Name>IGT_LSE001</Name>
+      <Description>Licensing Device Disabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE002</Name>
+      <Description>Licensing Device Enabled by EGM</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE003</Name>
+      <Description>Licensing Device Disabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE004</Name>
+      <Description>Licensing Device Enabled by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE005</Name>
+      <Description>Configuration Changed by Host</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE006</Name>
+      <Description>Configuration Changed by Operator</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE101</Name>
+      <Description>License Pending Verification</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE102</Name>
+      <Description>License Verified</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE103</Name>
+      <Description>License Failed Verification</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE104</Name>
+      <Description>License Active</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE105</Name>
+      <Description>License Expired</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE106</Name>
+      <Description>License Released</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE107</Name>
+      <Description>License Revoked</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE108</Name>
+      <Description>License Pending Release</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE109</Name>
+      <Description>Licensing Configuration Update Requested</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE110</Name>
+      <Description>Licensing Configuration Updated</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE111</Name>
+      <Description>Valid Security Data Obtained</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE112</Name>
+      <Description>Invalid Security Data Obtained</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE113</Name>
+      <Description>License Denied</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE114</Name>
+      <Description>License Pending Response</Description>
+    </EventCode>
+    <EventCode>
+      <Name>IGT_LSE115</Name>
+      <Description>Local License List Updated</Description>
+    </EventCode>
+  </EventCodes>
+</HostSimClass>

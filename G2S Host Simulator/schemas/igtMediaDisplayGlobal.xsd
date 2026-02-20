@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:igtMediaDisplay="http://g2s.igt.com/mediaDisplay/v1.0.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://g2s.igt.com/mediaDisplay/v1.0.0" elementFormDefault="qualified" attributeFormDefault="qualified">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:simpleType name="t_mediaDisplayTypes">
+		<xs:annotation>
+			<xs:documentation>The type of the mediaDisplay.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="g2s:t_extensibleList igtMediaDisplay:t_mediaDisplayTypesBase"/>
+	</xs:simpleType>
+	<xs:simpleType name="t_mediaDisplayTypesBase">
+		<xs:annotation>
+			<xs:documentation>The type of the mediaDisplay - base enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_scale"/>
+			<xs:enumeration value="IGT_overlay"/>
+			<xs:enumeration value="IGT_primaryScale" id="mdAw2"/>
+			<xs:enumeration value="IGT_primaryOverlay" id="mdAw3"/>
+			<xs:enumeration value="IGT_linkedScale" id="mdAw4"/>
+			<xs:enumeration value="IGT_linkedOverlay" id="mdAw5"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

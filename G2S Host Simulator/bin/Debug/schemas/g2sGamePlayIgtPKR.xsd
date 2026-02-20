@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<!-- Copyright 2011 IGT.  All Rights Reserved -->
+<!-- NOTE: Implementing this specification may require the use of one or more patents owned by IGT.  RELIANCE ON OR IMPLEMENTATION OF THIS SPECIFICATION SHALL NOT CREATE ANY LICENSE, IMPLIED OR OTHERWISE, TO ANY SUCH PATENTS AND/OR OTHER INTELLECTUAL PROPERTY.  Please contact IGT and/or any other appropriate owner in the event that a license to any patents and/or other intellectual property might be needed.-->
+<xs:schema xmlns:igtPKR="http://g2s.igt.com/pkr/v1.0.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:g2sOV="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sOV" targetNamespace="http://g2s.igt.com/pkr/v1.0.0" elementFormDefault="qualified" attributeFormDefault="qualified" version="2012-01-27 v2.2">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/g2sOV" schemaLocation="g2sGamePlayExtOV.xsd"/>
+	<!--Class-specific Simple Data Types.-->
+	<xs:simpleType name="t_cardSuits">
+		<xs:annotation>
+			<xs:documentation>Card suits - not extensible</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_spades"/>
+			<xs:enumeration value="IGT_clubs"/>
+			<xs:enumeration value="IGT_hearts"/>
+			<xs:enumeration value="IGT_diamonds"/>
+			<xs:enumeration value="IGT_other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_cardRanks">
+		<xs:annotation>
+			<xs:documentation>Card ranks - not extensible</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_two"/>
+			<xs:enumeration value="IGT_three"/>
+			<xs:enumeration value="IGT_four"/>
+			<xs:enumeration value="IGT_five"/>
+			<xs:enumeration value="IGT_six"/>
+			<xs:enumeration value="IGT_seven"/>
+			<xs:enumeration value="IGT_eight"/>
+			<xs:enumeration value="IGT_nine"/>
+			<xs:enumeration value="IGT_ten"/>
+			<xs:enumeration value="IGT_jack"/>
+			<xs:enumeration value="IGT_queen"/>
+			<xs:enumeration value="IGT_king"/>
+			<xs:enumeration value="IGT_ace"/>
+			<xs:enumeration value="IGT_joker"/>
+			<xs:enumeration value="IGT_other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_pkrOptimalPlay">
+		<xs:annotation>
+			<xs:documentation>Optimal play types - not extensible</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="IGT_unknown"/>
+			<xs:enumeration value="IGT_discard"/>
+			<xs:enumeration value="IGT_hold"/>
+			<xs:enumeration value="IGT_other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<!--Class-specific Attribute Groups.-->
+	<xs:attributeGroup name="p_pkrInitialHand">
+		<xs:annotation>
+			<xs:documentation>Poker initial hand parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="winningHand" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="winLevelIndex" type="g2s:t_winLevelIndex" use="optional" default="0"/>
+		<xs:attribute name="winLevelCombo" type="g2s:t_winLevelCombo" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_pkrInitialCard">
+		<xs:annotation>
+			<xs:documentation>Poker initial card parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="position" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="suit" type="igtPKR:t_cardSuits" use="required"/>
+		<xs:attribute name="rank" type="igtPKR:t_cardRanks" use="required"/>
+		<xs:attribute name="wild" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="optimalPlay" type="igtPKR:t_pkrOptimalPlay" use="optional" default="IGT_unknown"/>
+		<xs:attribute name="discarded" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_pkrFinalHand">
+		<xs:annotation>
+			<xs:documentation>Poker final hand parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="winningHand" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="winLevelIndex" type="g2s:t_winLevelIndex" use="optional" default="0"/>
+		<xs:attribute name="winLevelCombo" type="g2s:t_winLevelCombo" use="optional" default=""/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_pkrFinalCard">
+		<xs:annotation>
+			<xs:documentation>Poker final card parameters</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="position" use="required">
+			<xs:simpleType>
+				<xs:restriction base="xs:int">
+					<xs:minInclusive value="1"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="suit" type="igtPKR:t_cardSuits" use="required"/>
+		<xs:attribute name="rank" type="igtPKR:t_cardRanks" use="required"/>
+		<xs:attribute name="wild" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--Class-specific Complex Data Types.-->
+	<xs:complexType name="c_pkrInitialCard">
+		<xs:annotation>
+			<xs:documentation>Poker initial card data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="igtPKR:p_pkrInitialCard"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_pkrFinalCard">
+		<xs:annotation>
+			<xs:documentation>Poker final card data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="igtPKR:p_pkrFinalCard"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_pkrInitialHand">
+		<xs:annotation>
+			<xs:documentation>Poker initial hand data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="igtPKR:p_pkrInitialHand"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_pkrFinalHand">
+		<xs:annotation>
+			<xs:documentation>Poker final hand data type</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="igtPKR:p_pkrFinalHand"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Poker Elements-->
+	<xs:element name="pkrInitialCard">
+		<xs:annotation>
+			<xs:documentation>Poker initial card element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPKR:c_pkrInitialCard">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="pkrFinalCard">
+		<xs:annotation>
+			<xs:documentation>Poker final card element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPKR:c_pkrFinalCard">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--Game Outcome Log Sub-Elements-->
+	<xs:element name="pkrInitialHand">
+		<xs:annotation>
+			<xs:documentation>Poker initial hand element (0-1 occurrences)</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPKR:c_pkrInitialHand">
+					<xs:sequence>
+						<xs:element ref="igtPKR:pkrInitialCard" maxOccurs="unbounded"/>
+					</xs:sequence>
+					<xs:attributeGroup ref="g2sOV:p_pkrInitialHandExtOV"/>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="pkrFinalHand">
+		<xs:annotation>
+			<xs:documentation>Poker final hand element (0-unbounded occurrences)</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="igtPKR:c_pkrFinalHand">
+					<xs:sequence>
+						<xs:element ref="igtPKR:pkrFinalCard" maxOccurs="unbounded"/>
+					</xs:sequence>
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29411.108
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "G2S Host Simulator", "G2S Host Simulator\G2S Host Simulator.csproj", "{EB3ACD03-297A-4050-B90F-AC1C8FE70A0D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XMLEditor", "..\supporting\XML Editor\XMLEditor\XMLEditor.csproj", "{4D7F9DA0-E40B-43A6-9C56-EB822BF6787A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EB3ACD03-297A-4050-B90F-AC1C8FE70A0D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB3ACD03-297A-4050-B90F-AC1C8FE70A0D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB3ACD03-297A-4050-B90F-AC1C8FE70A0D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB3ACD03-297A-4050-B90F-AC1C8FE70A0D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D7F9DA0-E40B-43A6-9C56-EB822BF6787A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D7F9DA0-E40B-43A6-9C56-EB822BF6787A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D7F9DA0-E40B-43A6-9C56-EB822BF6787A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D7F9DA0-E40B-43A6-9C56-EB822BF6787A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {373748F4-A97B-4336-B79F-DCBDF6854762}
+	EndGlobalSection
+EndGlobal

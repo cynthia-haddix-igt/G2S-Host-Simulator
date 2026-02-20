@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2010 rel. 3 (http://www.altova.com) by Ethan Tower (Tower Consuilting) -->
+<xs:schema xmlns:g2s2="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext2" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" targetNamespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3/Ext2" elementFormDefault="qualified" attributeFormDefault="qualified" version="2011-06-21 v2.1.0">
+	<xs:import namespace="http://www.gamingstandards.com/g2s/schemas/v1.0.3" schemaLocation="g2sIncludeGlobal.xsd"/>
+	<!--Simple Data Types.-->
+	<xs:simpleType name="t_transferProtocolsBase">
+		<xs:annotation>
+			<xs:documentation>transferProtocols Data Type - Base Enumerations.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="G2S_http"/>
+			<xs:enumeration value="G2S_https"/>
+			<xs:enumeration value="G2S_ftp"/>
+			<xs:enumeration value="G2S_ftps"/>
+			<xs:enumeration value="G2S_sftp"/>
+			<xs:enumeration value="G2S_scp"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="t_transferProtocols">
+		<xs:annotation>
+			<xs:documentation>transferProtocols Data Type - Extensible List.</xs:documentation>
+		</xs:annotation>
+		<xs:union memberTypes="g2s:t_extensibleList g2s2:t_transferProtocolsBase"/>
+	</xs:simpleType>
+	<!--Attribute Groups.-->
+	<xs:attributeGroup name="p_downloadStatusExt2">
+		<xs:annotation>
+			<xs:documentation>downloadStatus Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="lastProtocolChange" type="g2s:t_g2sDateTime" use="optional"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_downloadProfileExt2">
+		<xs:annotation>
+			<xs:documentation>downloadProfile Extension.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="protocolListSupport" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<xs:attributeGroup name="p_supportedProtocol">
+		<xs:annotation>
+			<xs:documentation>supportedProtocol Attributes.</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="transferProtocol" type="g2s2:t_transferProtocols" use="required"/>
+		<xs:attribute name="uploadSupported" type="xs:boolean" use="optional" default="false"/>
+		<xs:attribute name="downloadSupported" type="xs:boolean" use="optional" default="false"/>
+	</xs:attributeGroup>
+	<!--Complex Data Types.-->
+	<xs:complexType name="c_supportedProtocolList">
+		<xs:annotation>
+			<xs:documentation>supportedProtocolList Data Type.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:sequence>
+					<xs:element ref="g2s2:supportedProtocol" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="c_supportedProtocol">
+		<xs:annotation>
+			<xs:documentation>supportedProtocol Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="g2s:c_baseCommand">
+				<xs:attributeGroup ref="g2s2:p_supportedProtocol"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!--Commands.-->
+	<xs:element name="getSupportedProtocols">
+		<xs:annotation>
+			<xs:documentation>getSupportedProtocols Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s:c_baseCommand">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedProtocolList">
+		<xs:annotation>
+			<xs:documentation>supportedProtocolList Command.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s2:c_supportedProtocolList">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supportedProtocol">
+		<xs:annotation>
+			<xs:documentation>supportedProtocol Sub-Element.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:complexContent>
+				<xs:extension base="g2s2:c_supportedProtocol">
+					<xs:anyAttribute namespace="##other" processContents="lax"/>
+				</xs:extension>
+			</xs:complexContent>
+		</xs:complexType>
+	</xs:element>
+	<!--End of Extension.-->
+</xs:schema>
